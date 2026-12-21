@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>SavingsFor.me · Coming Soon · Layout B</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --canvas:#f7f8f4; --paper:#fff; --ink:#123932; --muted:#51645e;
+  --line:#d6e0d9; --pine:#083c34; --leaf:#006751; --wash:#e2f4ea;
+  --sun:#ffdc65; --banner:#ffe68d; --banner-ink:#103f34; --error:#8d1727;
+  --gutter:clamp(14px,3.15vw,46px); --gap:clamp(16px,1.7vw,26px);
+  --radius:1.25rem;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --canvas:#0e1c1a; --paper:#172926; --ink:#f2f9f4; --muted:#bdcfc8;
+    --line:#36534c; --pine:#082e28; --leaf:#90e9bb; --wash:#22483c;
+    --banner:#224439; --banner-ink:#ffebac; --error:#ffbbae;
+  }
+}
+* {box-sizing:border-box}
+body {
+  margin:0; color:var(--ink); background:var(--canvas); overflow-wrap:anywhere;
+  font:1rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:where(h1,h2,h3,p) {margin:0}
+:where(h1,h2,h3) {line-height:1.13; letter-spacing:-.035em; text-wrap:balance}
+:where(a,button,input,summary) {touch-action:manipulation; color:inherit; font:inherit}
+:where(a,button,summary) {cursor:pointer}
+:where(a,summary,button,input):focus-visible {
+  outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 7px #1747aa;
+}
+[hidden] {display:none!important}
+:target {scroll-margin-block-start:1.25rem}
+svg {display:block; flex-shrink:0; max-width:100%}
+.icon {
+  width:1.32rem; height:1.32rem; fill:none; stroke:currentColor;
+  stroke-linecap:round; stroke-linejoin:round; stroke-width:1.9;
+}
+.wrap {width:min(100% - 2 * var(--gutter), 1370px); margin-inline:auto}
+.sr,.skip:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+.skip:focus {position:absolute; z-index:5; left:1rem; top:1rem; padding:.8rem; background:var(--paper)}
+header {color:#fff; background:var(--pine)}
+.mast,.brand,nav,nav a,.sample,.heading,summary,button,.zip-field,.end {display:flex; align-items:center}
+.mast {min-height:5.25rem; gap:clamp(12px,3.5vw,54px); padding-block:.8rem; flex-wrap:wrap}
+.brand {font-weight:850; font-size:clamp(1.4rem,2.15vw,1.8rem); letter-spacing:-.052em; gap:.38rem}
+.brand svg {width:1.5em; height:1.5em}
+.brand b {color:var(--sun)}
+nav {gap:clamp(16px,2.5vw,38px); margin-left:auto}
+nav a {min-height:44px; font-size:.94rem; font-weight:680; text-decoration:none; border-radius:4px}
+nav a:hover, .end a:hover {text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px}
+.sample {
+  gap:.5rem; color:#fff2ba; font-size:.84rem; font-weight:650;
+  border-inline-start:1px solid #ffffff4d; padding-inline-start:1.35rem;
+}
+.sample::before {content:""; background:var(--sun); width:.48rem; height:.48rem; border-radius:50%}
+main {
+  display:grid; grid-template-columns:minmax(0,2.06fr) minmax(18rem,1fr);
+  grid-template-areas:"finder guide" "local national";
+  align-items:start; gap:calc(var(--gap) + .5rem) var(--gap); margin-block:var(--gap) 2.4rem;
+}
+main > * {min-width:0}
+.finder {
+  grid-area:finder; align-self:stretch; border-radius:var(--radius);
+  background:var(--banner); color:var(--banner-ink);
+  display:grid; grid-template-columns:minmax(0,1.23fr) minmax(0,1fr); align-items:center;
+  padding:clamp(24px,2.65vw,44px) 0 clamp(24px,2.65vw,44px) clamp(24px,2.65vw,44px);
+}
+.finder-copy {min-width:0; position:relative; z-index:1}
+h1 {font-size:clamp(2.55rem,4.25vw,4.1rem); font-weight:850; line-height:1.01; letter-spacing:-.055em}
+h1 span {display:inline-block; position:relative}
+h1 svg {position:absolute; width:100%; left:0; bottom:-.15em; color:#dc613f}
+.lede {font-size:1rem; margin-block:1.25rem; max-width:36ch; font-weight:510}
+.basket {width:100%; max-height:23rem; justify-self:center}
+#zip-form {
+  display:flex; background:#fff; color:#113931; padding:5px; align-items:center;
+  gap:6px; border-radius:14px; box-shadow:0 3px 12px #442f1214;
+}
+.zip-field {gap:.55rem; padding-left:.72rem; min-width:0; flex:1}
+#zip {
+  color:#123931; background:#fff; width:100%; min-width:0; height:44px;
+  font-size:1rem; font-variant-numeric:tabular-nums; padding:3px; border:none; border-radius:4px;
+}
+#zip::placeholder {color:#546a65; opacity:1}
+#zip[aria-invalid=true] {border-block-end:3px solid #a61c2d}
+button {
+  border:1px solid transparent; padding:.68rem 1rem; border-radius:.65rem;
+  justify-content:center; gap:.5rem; font-size:.94rem; font-weight:730; min-height:44px;
+  line-height:1.2; background:#075344; color:#fff;
+}
+button:hover {background:#0d3d33}
+#zip-status {font-size:.875rem; margin-block-start:.85rem; font-weight:550; line-height:1.45}
+.finder:has([aria-invalid=true]) #zip-status {color:var(--error); font-weight:750}
+#local {grid-area:local}
+#national {grid-area:national}
+.heading {gap:.65rem; margin:0 0 1rem; font-size:clamp(1.3rem,2vw,1.6rem); font-weight:790}
+.heading .icon {color:var(--leaf); width:1.08em; height:1.08em}
+.heading::after {content:""; height:1px; background:var(--line); flex:auto; margin-left:.35rem}
+.shelf {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+#national-deals {grid-template-columns:minmax(0,1fr)}
+.deal-card,.deal-detail,.guide,.hint {
+  color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+}
+.hint {padding:1.2rem 1.35rem; color:var(--muted); font-size:.95rem; line-height:1.55}
+.hint strong {color:var(--ink); display:block; margin-bottom:.3rem; font-weight:750}
+.shelf:has(.deal-card:not([hidden])) + .hint {display:none}
+.deal-card {
+  min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:.8rem;
+  padding:1.35rem; box-shadow:0 3px 7px #042d1d06;
+}
+.deal-card h3 {font-size:1.2rem; line-height:1.24; letter-spacing:-.02em}
+.deal-card p {color:var(--leaf); font-size:.98rem; font-weight:690}
+.deal-card button {margin-top:auto; color:var(--leaf); background:var(--wash)}
+.deal-card button::after {
+  content:""; width:.4rem; height:.4rem; border-top:2px solid; border-right:2px solid; transform:rotate(45deg);
+}
+.deal-card button:hover {border-color:var(--leaf)}
+.deal-detail {
+  width:min(28rem,100% - 2rem); max-height:calc(100% - 3rem); padding:clamp(22px,4vw,34px);
+  box-shadow:0 18px 64px #051f2659; overflow:auto;
+}
+.deal-detail::backdrop {background:#041e1bc2}
+.deal-detail h2 {font-size:1.5rem; margin-bottom:1rem}
+.deal-detail p {margin-bottom:.7rem}
+.deal-detail p:has(time) {color:var(--muted); font-size:.91rem}
+.deal-detail button {width:100%; margin-top:1.6rem; color:var(--pine); background:var(--sun)}
+.deal-detail button:hover {background:#ffeb9b}
+.guide {grid-area:guide; padding:1.4rem clamp(16px,1.7vw,25px) .65rem; align-self:stretch}
+.guide h2 {font-size:1.35rem; font-weight:800; margin-bottom:.72rem}
+details + details {border-top:1px solid var(--line)}
+summary {
+  gap:.8rem; min-height:4.25rem; padding-block:.65rem; list-style:none;
+  font-size:1rem; font-weight:680; letter-spacing:-.01em;
+}
+summary::-webkit-details-marker {display:none}
+summary::after {
+  content:""; flex:none; width:.48rem; height:.48rem; border-inline-end:2px solid;
+  border-bottom:2px solid; transform:rotate(45deg) translate(-1px,-1px); margin:0 .4rem 0 auto;
+}
+details[open] summary::after {transform:rotate(225deg)}
+summary:hover,details[open] summary {color:var(--leaf)}
+summary svg {width:2.65rem; height:2.65rem}
+details p {font-size:.93rem; color:var(--muted); margin-block:.2rem 1.12rem; line-height:1.55}
+.end {
+  flex-wrap:wrap; gap:.6rem 1rem; justify-content:space-between; padding:1rem 0 2rem;
+  font-size:.88rem; color:var(--muted); border-top:1px solid var(--line);
+}
+.end a {font-weight:680; color:var(--leaf); display:inline-flex; align-items:center; min-height:44px}
+@media (min-width:58rem) and (max-width:70rem) {
+  .finder {grid-template-columns:minmax(0,1.47fr) minmax(0,1fr)}
+  #zip-form button {padding-inline:.7rem}
+  #zip-form .icon {display:none}
+  .zip-field {padding-left:.4rem}
+}
+@media (max-width:58rem) {
+  .mast {gap:.4rem 1.2rem; justify-content:space-between}
+  .sample {border:0; padding:0}
+  nav {order:1; width:100%; border-top:1px solid #ffffff30; justify-content:space-between}
+  .mast {padding:.8rem 0 .2rem}
+  main {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"finder finder" "local local" "national national" "guide guide";
+  }
+  .finder {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .basket {max-height:18rem}
+  .guide {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.75rem}
+  .guide h2 {grid-column:1 / -1}
+  details:nth-of-type(2) {border-top:none}
+}
+@media (max-width:41rem) {
+  .finder {
+    position:relative; display:block; padding:1.4rem clamp(16px,4.75vw,26px) 1.25rem;
+  }
+  .basket {position:absolute; right:.25rem; top:.55rem; width:39%; max-height:9.2rem}
+  h1 {font-size:clamp(2rem,7.8vw,2.7rem); max-width:61%; min-height:2.3em}
+  .lede {margin:.85rem 0 1rem; max-width:59%; font-size:.94rem}
+  .finder-copy {z-index:1}
+  .shelf {grid-template-columns:minmax(0,1fr)}
+  .deal-card {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.6rem .85rem; align-items:center}
+  .deal-card button {grid-row:1 / 3; grid-column:2; margin:auto 0; padding-inline:.8rem}
+  #national-deals button {grid-row:1}
+  .deal-card h3 {font-size:1.1rem}
+  .deal-card p {font-size:.95rem}
+  .guide {display:block}
+  details:nth-of-type(2) {border-top:1px solid var(--line)}
+}
+@media (max-width:28rem) {
+  .brand {font-size:1.26rem; gap:.25rem}
+  .sample {font-size:.75rem; gap:.35rem; max-width:6.1rem}
+  nav {gap:.6rem}
+  nav a {font-size:.84rem}
+  #zip-form .icon {display:none}
+  #zip-form button {padding-inline:.8rem}
+  .zip-field {padding-left:.25rem}
+  .deal-card {display:flex; align-items:stretch; padding:1.15rem}
+  .heading {margin-bottom:.8rem}
+  .hint {padding:1rem 1.1rem}
+}
+@media (max-width:21rem) {
+  .brand {font-size:1.14rem}
+  .sample {max-width:4rem}
+  h1 {font-size:1.75rem}
+  #zip-form button {font-size:.88rem; padding-inline:.6rem}
+  .lede {max-width:none}
+  .basket {max-height:5.6rem}
+}
+@media (forced-colors:active) {
+  button,.finder,#zip-form,.deal-card,.deal-detail {border:1px solid ButtonText}
+  :focus-visible {outline:3px solid Highlight}
+}
+
+#compare{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;background:#101d2e;color:white;font:600 14px/1.3 system-ui;flex-wrap:wrap}
+#compare strong{font-size:16px;margin-right:6px}#compare span{color:#cbd7e8;margin-right:6px}
+#compare a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #98aabf;color:white;border-radius:30px;text-decoration:none}
+#compare a[aria-current]{color:#102139;background:#fff;border-color:white}#compare a:focus-visible{outline:3px solid #ffbd49;outline-offset:2px}
+#zip-form button:disabled,#zip-form input:disabled{opacity:1;cursor:default}#zip-form input:disabled{-webkit-text-fill-color:#435566}
+@media(max-width:620px){#compare span{display:none}#compare strong{font-size:14px;margin:0}#compare a{padding:0 9px;font-size:13px}}
+</style>
+
+
+</head>
+<body>
+<div id="compare" role="navigation" aria-label="Homepage designs">
+<strong>Coming Soon</strong><span>Compare homepages</span>
+<a href="./index.html" >A · Local</a>
+<a href="./b.html" aria-current="page">B · Market</a></div>
+<a class="skip" href="#compare">Compare layouts</a>
+<header id="top">
+  <div class="wrap mast">
+    <div class="brand">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <path fill="#ffdc65" d="M22 42C17 38 4 27 4 18a18 18 0 1 1 36 0c0 9-13 20-18 24Z"/>
+        <path d="m16 25 12-14" stroke="#083c34" stroke-linecap="round" stroke-width="3.7"/>
+        <g fill="#083c34"><circle cx="16" cy="12" r="3.5"/><circle cx="28" cy="24" r="3.5"/></g>
+      </svg>
+      <span>SavingsFor<b>.Me</b></span>
+    </div>
+    <nav aria-label="Marketplace">
+      <a href="#local">Near me</a>
+      <a href="#national">Nationwide</a>
+      <a href="#guide">Savings guide</a>
+    </nav>
+    <span class="sample">Layout B</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="finder" aria-labelledby="headline">
+    <div class="finder-copy">
+      <h1 id="headline">Find deals<br><span>near you.
+        <svg viewBox="0 0 214 15" aria-hidden="true">
+          <path fill="currentColor" d="M1 11C49-3 157-1 204 7c13 2 13 7 2 6-69-6-141-7-202 2-4 0-5-2-3-4Z"/>
+        </svg>
+      </span></h1>
+      <p class="lede">Search by U.S. ZIP for local ads and nationwide offers.</p>
+      <div id="zip-form">
+        <label class="zip-field" for="zip">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span class="sr">Five-digit U.S. ZIP code</span>
+          <input disabled id="zip" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="5-digit ZIP" aria-describedby="zip-status">
+        </label>
+        <button type="button" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          Find deals
+        </button>
+      </div>
+      <p id="zip-status">ZIP search opens at launch. This preview does not send a ZIP code.</p>
+      
+    </div>
+    
+    <svg class="basket" viewBox="0 0 410 365" aria-hidden="true" focusable="false">
+      <ellipse cx="205" cy="327" rx="153" ry="13" fill="#83480d" opacity=".18"/>
+      <circle cx="204" cy="178" r="155" fill="#fff2bb"/>
+      <path fill="#ffd361" d="M27 225Q146 134 377 195L357 250Q137 191 37 271Z" opacity=".64"/>
+      <g fill="#075344">
+        <path d="M60 62q1 22 21 22-20 2-21 23-2-21-20-23 18-1 20-22Z"/>
+        <path d="M345 53q2 16 16 17-14 1-16 18-1-17-15-18 14-1 15-17Z"/>
+      </g>
+      <path fill="#e95734" d="M306 15q1 15 14 16-13 1-14 16-2-15-14-16 12-1 14-16ZM53 262q0 12 12 13-12 2-12 15-1-13-13-15 12-1 13-13Z"/>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        
+        <rect x="61" y="177" width="268" height="23" rx="9" fill="#074735"/>
+        <path stroke="#075344" stroke-width="15" d="M79 182 177 72q11-11 23 0l114 110" fill="none"/>
+        
+        <g transform="rotate(-18 135 130)">
+          <rect x="100" y="24" width="67" height="219" rx="33.5" fill="#b55a2d"/>
+          <rect x="96" y="20" width="63" height="212" rx="31.5" fill="#e88c3a"/>
+          <path fill="#ffc572" d="M110 76q-6-21 34-16-8 17-34 16Zm-2 36q-6-21 34-16-8 17-34 16Zm1 36q-6-21 34-16-8 17-34 16Z"/>
+          <path d="M104 54q0-21 21-26" stroke="#ffd187" stroke-width="4" fill="none"/>
+        </g>
+        
+        <g transform="rotate(12 245 151)">
+          <path fill="#75bcda" d="M193 95h111v129H193z"/>
+          <path fill="#fff" d="M193 95h78v129h-78z"/>
+          <path fill="#a7dbef" d="m193 95 15-36h77l-14 36Z"/>
+          <path fill="#347ea6" d="m271 95 14-36 19 36Z"/>
+          <rect x="208" y="50" width="77" height="11" rx="3" fill="#fff"/>
+          <path fill="#3382ad" d="M193 168q17-12 39-2t39-2v60h-78Z"/>
+          <path fill="#3382ad" d="M232 107q-15 19-15 26a15 15 0 1 0 30 0q0-7-15-26Z"/>
+          <path fill="none" stroke="#a7dbef" stroke-width="4" d="M224 133q0 6 5 7"/>
+        </g>
+        
+        <g fill="#298b5a">
+          <path d="M306 206q-34-48 1-103 37 28-1 103Z"/>
+          <path d="M308 201q-4-58 51-83 10 52-51 83Z"/>
+          <path d="M118 196q-56-8-67-66 52-3 67 66Z"/>
+        </g>
+        <path d="M73 148q20 15 30 39m207 9 32-55m-39 33 6-47" stroke="#095342" fill="none" stroke-width="4"/>
+        <path fill="#ec5037" d="M173 152c45-29 79 24 45 71-13 18-30 16-43 12-17 6-33 3-45-17-28-50 8-87 43-66Z"/>
+        <path fill="none" d="M174 153q-1-20 6-26" stroke="#673b23" stroke-width="6"/>
+        <path fill="#117650" d="M175 141q-30-3-32-31 30 2 32 31Z"/>
+        <path d="M138 175q1-10 11-13" stroke="#ffac89" stroke-width="6" fill="none"/>
+        
+        <path fill="#073e33" d="m72 202 20 105q3 17 20 17h171q16 0 19-17l20-105Z"/>
+        <path fill="#127858" d="m72 202 20 103q3 13 20 13h151q12 0 15-14l21-102Z"/>
+        <path fill="none" stroke="#053e35" stroke-width="15" d="m112 242 8 48m27-48 5 48m30-48 1 48m32-48-3 48m36-48-6 48m42-48-9 48"/>
+        <rect x="54" y="186" width="282" height="34" fill="#065042" rx="10"/>
+        <rect x="54" y="186" width="249" height="29" fill="#218e64" rx="9"/>
+        <path d="M67 194h220" stroke="#71c994" stroke-width="4"/>
+        
+        <path d="M287 202c6-35 39-31 46 7" fill="none" stroke="#fff6dc" stroke-width="4"/>
+        <g transform="rotate(17 323 247)">
+          <path d="M280 239 311 209h25l30 30v66q0 9-9 9h-68q-9 0-9-9Z" fill="#af3623"/>
+          <path d="M278 234 309 204h25l30 30v66q0 9-9 9h-68q-9 0-9-9Z" fill="#ed5236"/>
+          <circle cx="321" cy="221" r="6" fill="#8d3124"/>
+          <path d="M321 221q4-12-1-18" stroke="#fff6dc" stroke-width="4" fill="none"/>
+          <g stroke="#fff9e5" stroke-width="7.5" fill="none">
+            <path d="m304 285 34-41"/><circle cx="305" cy="252" r="8"/><circle cx="337" cy="278" r="8"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <section id="local" aria-labelledby="local-title">
+    <h2 id="local-title" class="heading">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 9 2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Zm2 3v9h14v-9m-9 9v-6h4v6"/>
+      </svg>
+      Near me
+    </h2>
+    <div id="local-deals" class="shelf"></div>
+    <div class="hint">
+      <strong>Check the store before you go.</strong>
+      A ZIP helps narrow the search. It doesn’t confirm a store’s price or what’s in stock.
+    </div>
+  </section>
+
+  <section id="national" aria-labelledby="national-title">
+    <h2 id="national-title" class="heading">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/>
+      </svg>
+      Nationwide
+    </h2>
+    <div id="national-deals" class="shelf"></div>
+    <div class="hint">
+      <strong>No local match?</strong>
+      Nationwide offers can still appear. Check the terms for eligibility.
+    </div>
+  </section>
+
+  <aside class="guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Savings guide</h2>
+    <details>
+      <summary>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#ffedb6"/>
+          <g transform="rotate(-8 24 24)">
+            <rect x="10" y="11" width="29" height="27" rx="3" fill="#ad5935"/>
+            <rect x="10" y="9" width="26" height="27" rx="3" fill="#fff"/>
+            <path d="M14 15h18m-18 5h18" stroke="#dd6235" stroke-width="3"/>
+            <path d="M14 24h8v8h-8z" fill="#ffd461"/><path d="M25 25h7m-7 5h7" stroke="#185649" stroke-width="2"/>
+          </g>
+        </svg>
+        Weekly ads
+      </summary>
+      <p>Match the store name and ad dates. Two branches in the same ZIP can have different prices.</p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#e2f6e7"/>
+          <g transform="rotate(9 24 24)">
+            <path d="M7 13h34v8a3 3 0 0 0 0 6v8H7v-8a3 3 0 0 0 0-6Z" fill="#147253"/>
+            <path d="M30 14v20" stroke="#b6ebc4" stroke-width="2" stroke-dasharray="3 2"/>
+            <path d="m15 29 9-10" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="15" cy="20" r="2.4" fill="#fff"/><circle cx="24" cy="28" r="2.4" fill="#fff"/>
+          </g>
+        </svg>
+        Coupons &amp; rebates
+      </summary>
+      <p>A coupon can lower the checkout price. A rebate comes later and may require a receipt or a separate claim.</p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#d8edff"/>
+          <path fill="#984827" d="m10 17 14-6 14 6-14 6Z"/>
+          <path fill="#e89449" d="m10 17 14 6v16l-14-7Z"/><path fill="#bd622e" d="m24 23 14-6v15l-14 7Z"/>
+          <path fill="#ffca79" d="m10 17-5 6 14 6 5-6Zm14 6 5 6 14-6-5-6Z"/>
+          <path stroke="#fff5e0" stroke-width="2" d="m13 29 5 2"/>
+        </svg>
+        Outlet &amp; clearance
+      </summary>
+      <p>Check whether the item is new, open-box or refurbished. Compare the warranty, accessories and return window, too.</p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#ffe0d8"/>
+          <circle cx="25" cy="26" r="15" fill="#933e22"/><circle cx="23" cy="23" r="15" fill="#e57642"/>
+          <circle cx="23" cy="23" r="11.8" stroke="#ffb783" stroke-width="1.6" fill="none"/>
+          <path d="M28 19a6 6 0 1 0 0 8m-5-12v16" stroke="#fff2ce" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+        </svg>
+        Penny finds
+      </summary>
+      <p>A one-cent listing is a lead. A receipt shows what a shopper paid at that store, not a price you’re guaranteed today.</p>
+    </details>
+  </aside>
+</main>
+<footer class="wrap end">
+  <p>Coming soon. This design preview has no live offers or stock information.</p>
+  <a href="#compare">Compare layouts</a>
+</footer>
+</body>
+</html>

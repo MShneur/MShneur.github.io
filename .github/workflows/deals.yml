@@ -1,0 +1,32 @@
+# Refreshes the deals on Demo D. It runs only when someone presses "Run workflow" under Actions.
+# A daily schedule needs the owner's approval first; the lines for it are below.
+# tools/deals.py keeps the old list if the new one looks wrong, so a bad run changes nothing.
+name: Refresh deals
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '20 11 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: refresh-deals
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow==11.3.0
+      - run: python3 tools/deals.py
+      - name: Save the new list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- d-deals.js && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add d-deals.js
+          git commit -m 'Refresh deals'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

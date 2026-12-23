@@ -98,7 +98,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px 60px;padding-block:32px 36px}f
 .banner{position:relative;display:flex;align-items:center;min-height:168px;padding:24px 0 24px 34px;border-radius:12px;overflow:hidden;color:#232A30;margin-bottom:22px}
 .banner h1{font-size:42px;font-weight:300;letter-spacing:-.035em;line-height:1.05}.banner h1 b{font-weight:800}
 .banner p{margin-top:8px;max-width:31em}.banner .t{position:relative;z-index:1;max-width:60%}
-.banner img{position:absolute;height:116%;top:-6%;mix-blend-mode:multiply;object-fit:contain}
+.banner .cut{position:absolute;right:16px;bottom:14px}
 .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
 .tools select{height:42px;border:0;background:var(--soft);border-radius:21px;padding:0 16px;font-weight:600}
 .none{padding:46px 0;text-align:center;font-size:18px}
@@ -152,7 +152,7 @@ dialog::backdrop{background:rgba(15,18,21,.62)}
 h1:focus,#vsh:focus{outline:0}
 footer .wrap{align-items:flex-start}.lo{display:none}
 @media(max-width:720px){#dark{display:none}.lo{display:inline-block}.logo{min-height:40px}
-.banner h1{font-size:29px}.banner .t{max-width:63%}.banner img{height:84%;top:auto;bottom:-4%;max-width:42%}}
+.banner h1{font-size:29px}.banner .t{max-width:63%}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* prices are set like a shelf tag: heavy, narrow, small raised cents */
 .amt{font:800 1em/1 Archivo,"Arial Narrow",sans-serif;font-stretch:80%;letter-spacing:-.02em;white-space:nowrap}
@@ -196,7 +196,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .pair{display:grid;grid-template-columns:1fr 1fr;margin-inline:calc(50% - 50vw)}.pair .bay{margin:0;min-width:0}.pair .row{padding-inline:16px}.pair .cap{padding-inline:20px}
 
 .hd h2,.share h2,.share h2 b,.banner h1,.banner h1 b{font-family:Archivo,sans-serif;font-weight:800;font-stretch:105%;letter-spacing:-.03em}
-.btn{border-radius:5px}.banner.c5{background:conic-gradient(from 90deg at 2px 2px,#EEF2F2 90deg,#D5DDDE 0) 0 0/76px 34px}.banner img{mix-blend-mode:normal;filter:url(#cut)}
+.btn{border-radius:5px}.banner.c5{background:conic-gradient(from 90deg at 2px 2px,#EEF2F2 90deg,#D5DDDE 0) 0 0/76px 34px}
 /* aisle list */
 .aisles{display:grid;grid-template-columns:repeat(8,1fr);border-bottom:1px solid var(--line)}
 .aisles button{display:flex;flex-direction:column;justify-content:center;min-height:74px;padding:8px 14px;box-shadow:1px 1px 0 var(--line);font:750 19px/1.1 Archivo,sans-serif;font-stretch:88%;letter-spacing:-.01em}
@@ -293,7 +293,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .mem .sign p{max-width:24em;margin-inline:auto}.mem .sign .btn{margin-top:14px;width:100%}.mem .sign .link{color:#fff}
 .mem .sign h2{font-size:clamp(29px,10vw,60px);white-space:nowrap}.mem .signrow{--pat:radial-gradient(circle,#A35F3B 0 2.6px,transparent 3.2px) 0 100%/27px 27px #CD8D66}.itemx.on .aside{visibility:hidden}
 .mem .row{--h:176px}.mem .it{min-width:132px}.mem svg.art{display:block;height:calc(var(--g)*1px);width:auto;overflow:visible}
-.soft .stand svg{filter:blur(6px)}.soft .lab{filter:blur(4px)}.soft .tag{filter:blur(1.300px)}.soft .tag s{filter:blur(2px)}.soft{pointer-events:none;user-select:none}
+.soft .stand svg{filter:blur(6px)}.soft .lab{filter:blur(4px)}.soft .tag{filter:blur(1.300px)}.soft .tag s{filter:blur(2px)}.soft{pointer-events:none;user-select:none}.mem .row{content-visibility:auto;contain-intrinsic-size:auto 356px}
 .mem .cap2{padding:0 16px 24px;text-align:center;font-size:13px;color:var(--mute);background:var(--bg)}
 .back.rc{width:190px;margin-left:-95px;padding:28px 14px 16px;background:#FDFCF8;color:#2B333B;font:12.500px/1.6 ui-monospace,Menlo,monospace;border-radius:9px 9px 0 0}.back.rc dt{color:#4C555D}
 .back.rc .hit{margin:7px -6px;padding:3px 6px;background:var(--tag);display:flex;justify-content:space-between;font-weight:700}
@@ -391,7 +391,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 </main>
 
 <main id="clearance" class="wrap pg" data-page hidden>
-<header class="cathead"><h1>Clearance</h1><p>62 of more than 6,400 Home Depot markdowns this week</p></header>
+<header class="cathead"><h1>Clearance</h1><p id="made"></p></header>
 <div class="catalog"><nav class="depts" id="chips" aria-label="Departments"></nav><div>
 <div class="bar3"><span id="count" aria-live="polite"></span><select id="price" aria-label="Price"><option value="0,1e9">Any price</option><option value="0,1000">Under $10</option><option value="1000,5000">$10 to $50</option><option value="5000,20000">$50 to $200</option><option value="20000,1e9">$200 and up</option></select><select id="sort" aria-label="Sort by"><option value="stores">Most stores</option><option value="off">Biggest markdown</option><option value="low">Lowest price</option><option value="new">Newest</option></select></div>
 <div class="shop" id="grid"></div><div class="more" id="more" hidden><p class="mute" id="morep"></p><button class="btn k" data-do="more">Show more items</button></div>
@@ -420,71 +420,12 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 </nav>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="sheet" id="sheet"></div></dialog>
 
+<script src="./d-deals.js"></script>
 <script>
-// id, name, department, lowest, most stores, regular, stores, first seen, first seen (sortable), picture id, photo crop, how it is shown (s stands, c clipped, p framed)
-const D=[
-["nutcrackers-coir-doormat","Nutcrackers coir doormat","Holiday",640,640,1288,338,"Dec 15","2026-12-15","544c078e-18d2-4024-beaf-ddc9bd292c79",[0,119,600,362],"c",0],
-["joy-wreath-coir-doormat","Joy wreath coir doormat","Holiday",640,640,1288,387,"Dec 14","2026-12-14","7033d800-97ea-4373-9a3a-2e881e889d90",[0,119,600,361],"c",0],
-["holiday-trio-coir-doormat","Holiday Trio coir doormat","Holiday",640,640,1288,340,"Dec 14","2026-12-14","2842bc34-d23a-4602-b813-e643eb444c49",[0,119,600,362],"c",0],
-["snowflakes-coir-doormat","Snowflakes coir doormat","Holiday",640,640,1288,409,"Dec 15","2026-12-15","e752fa24-05df-43ff-80d4-29926742bc3f",[0,119,600,361],"c",0],
-["three-trees-coir-doormat","Three Trees coir doormat","Holiday",640,640,1288,427,"Dec 14","2026-12-14","85d7ed91-f9db-4e58-81ca-d8c774c34342",[0,120,600,360],"c",0],
-["candy-canes-coir-doormat","Candy Canes coir doormat","Holiday",640,640,1288,384,"Dec 15","2026-12-15","dbff056b-1e8c-413c-968b-e135de8b4e0c",[0,119,600,362],"c",0],
-["santa-doodle-coir-doormat","Santa Doodle coir doormat","Holiday",640,640,1288,211,"Dec 14","2026-12-14","ccbf2d80-f89c-4764-9564-a7a703308dd5",[0,119,600,362],"c",0],
-["gingerbread-house-layering-mat-24","Gingerbread House layering mat, 24 x 36 in.","Holiday",740,740,1488,253,"Dec 15","2026-12-15","03020f80-9259-4af3-9241-0f4a95341649",[0,96,600,408],"c",0],
-["christmas-trees-layering-mat-24","Christmas Trees layering mat, 24 x 36 in.","Holiday",740,740,1488,235,"Dec 14","2026-12-14","48fa4395-a783-458e-b675-90102348e2ad",[0,96,600,408],"c",0],
-["portable-propane-pizza-oven-with","Portable propane pizza oven with case and peel, 12 in.","Grilling",8950,8950,17900,302,"Dec 6","2026-12-06","da72d1f9-1131-4d15-9c35-16a1df6d62e9",[52,180,504,315],"s",1],
-["traeger-westwood-wifi-pellet-grill","Traeger Westwood Wi-Fi pellet grill and smoker","Grilling",34950,34950,69999,147,"Dec 6","2026-12-06","9d9373e3-781f-4b07-8916-b5bee9fd9485",[112,158,374,366],"s",1],
-["kamado-grill-cover-18-in","Kamado grill cover, 18 in.","Grilling",1011,1516,4493,884,"Dec 7","2026-12-07","806034f0-5d29-4ba2-aa8d-f252d8936f2b",[128,27,331,541],"s",1],
-["daytona-smash-burger-kit","Daytona smash burger kit","Grilling",599,998,3499,348,"Dec 10","2026-12-10","455a805e-b794-40e4-a1e1-f5bcf3cd7003",[29,32,547,518],"s",0],
-["chicken-roaster-for-grills","Chicken roaster for grills","Grilling",195,375,799,708,"Dec 13","2026-12-13","9b50e7c0-d8f3-4be8-a142-967bfab28e09",[131,120,340,351],"s",1],
-["dewalt-atomic-20v-extended-reach","DEWALT ATOMIC 20V extended reach die grinder, tool only","Tools",17450,17450,34900,436,"Dec 16","2026-12-16","839256a2-7b8e-4c16-803a-79e219290622",[4,235,563,147],"s",1],
-["dewalt-20v-max-xr-18","DEWALT 20V MAX XR 18 in. bandfile, tool only","Tools",14950,14950,29900,383,"Dec 12","2026-12-12","d10a97da-825f-40c4-8898-8c01b9d7521c",[16,136,564,319],"s",1],
-["dewalt-atomic-20v-4-in","DEWALT ATOMIC 20V 4 in. extended cut-off tool, tool only","Tools",17450,17450,34900,350,"Dec 11","2026-12-11","7e349106-6894-41c3-a506-0e01c0cc0091",[3,241,591,191],"s",1],
-["dewalt-flexvolt-60v-7-in","DEWALT FLEXVOLT 60V 7 in. angle grinder, tool only","Tools",14950,14950,29900,65,"Dec 16","2026-12-16","54ceec43-fe1e-414f-83cf-99a918ddda9e",[29,184,547,218],"s",1],
-["dewalt-20v-max-xr-40","DEWALT 20V MAX XR 4.0 Ah batteries, 2-pack","Tools",8950,8950,26900,156,"Dec 6","2026-12-06","d2bfad3d-8a46-4e5c-b8ea-7f959b39865c",[31,43,552,499],"s",0],
-["ridgid-18v-brushless-multitool-tool","RIDGID 18V brushless multi-tool, tool only","Tools",7450,7450,14900,120,"Dec 16","2026-12-16","47492a05-910b-49e2-b9df-581c6d6b33d0",[36,48,531,502],"s",1],
-["ridgid-18v-20-ah-battery","RIDGID 18V 2.0 Ah battery","Tools",4450,4450,8986,240,"Nov 25","2026-11-25","d6441b19-f258-40b2-8ac2-ddcd3f1c15f0",[32,177,535,290],"s",1],
-["husky-medium-stroke-air-hammer","Husky medium stroke air hammer","Tools",3999,3999,7998,257,"Dec 6","2026-12-06","d590a8f9-f23f-4a09-85e2-765363f3c8d9",[15,47,567,511],"s",1],
-["husky-ratcheting-screwdriver-set-10piece","Husky ratcheting screwdriver set, 10-piece","Tools",259,799,1799,143,"Dec 16","2026-12-16","9669b3fa-5dc3-4c83-8b64-ee1bac9ccf42",[28,163,561,295],"s",0],
-["screwdriver-set-22piece","Screwdriver set, 22-piece","Tools",675,1265,4497,123,"Dec 16","2026-12-16","aebcff01-5044-4c83-a0c0-a40bef11f10c",[125,136,349,323],"s",1],
-["husky-connect-cantilever-tool-organizer","Husky Connect cantilever tool organizer","Tools",2349,2349,4698,101,"Dec 22","2026-12-22","258cd91d-d47f-4496-81cf-bd946768e056",[29,105,546,392],"s",1],
-["firm-grip-work-gloves-3pack","Firm Grip work gloves, 3-pack","Tools",744,744,1988,115,"Dec 22","2026-12-22","64067e50-3307-4ce9-bd54-b2bee89a4732",[32,106,516,462],"s",0],
-["elevated-garden-bed-with-storage","Elevated garden bed with storage shelf","Garden",3725,4299,14900,292,"Nov 25","2026-11-25","1c11e140-3a21-4682-9f12-f2ab737d01bf",[52,17,496,566],"s",1],
-["gray-spruce-raised-garden-bed","Gray spruce raised garden bed, 47 in.","Garden",3975,3975,14999,116,"Dec 16","2026-12-16","a128a608-5728-4f99-8466-783f387c8c25",[20,34,564,531],"s",1],
-["selfwatering-planter-on-wheels","Self-watering planter on wheels","Garden",999,999,3997,205,"Nov 25","2026-11-25","7c539d49-804d-4886-b859-6a90674b8244",[27,34,546,525],"s",1],
-["cedar-raised-bed-frame-with","Cedar raised bed frame with 2 buckets","Garden",1000,1749,5484,235,"Nov 25","2026-11-25","dd5e205a-460d-4302-965c-3f8b701374c8",[114,16,374,568],"s",1],
-["white-vinyl-raised-garden-bed","White vinyl raised garden bed, 48 in.","Garden",2499,2499,9997,98,"Nov 25","2026-11-25","d069fa62-5a11-4045-a862-c09ef23e675a",[31,210,510,254],"s",1],
-["milwaukee-bypass-hand-pruner","Milwaukee bypass hand pruner","Garden",1574,1574,4498,178,"Dec 6","2026-12-06","3a3c7315-2db9-4496-9eed-2c3650079bb8",[17,208,554,373],"s",0],
-["thumb-control-watering-wand-33","Thumb control watering wand, 33 in.","Garden",524,524,1498,927,"Dec 7","2026-12-07","411c0024-d32a-4996-83ec-8326419fecb5",[42,125,488,356],"s",1],
-["scotts-turf-builder-healthy-plus","Scotts Turf Builder Healthy Plus lawn food, 8,000 sq. ft.","Garden",700,1749,6997,351,"Dec 7","2026-12-07","5089f963-5661-456d-9ba0-ad55813f08d7",[144,27,312,548],"s",1],
-["echo-21-in-selfpropelled-gas","ECHO 21 in. self-propelled gas mower","Yard power",27450,27450,56554,83,"Nov 25","2026-11-25","f42c2036-d3c4-4e69-8a09-13eb34238d4b",[8,168,530,399],"s",0],
-["dewalt-flexvolt-60v-hedge-trimmer","DEWALT FLEXVOLT 60V hedge trimmer, 26 in., tool only","Yard power",11900,11900,24900,261,"Dec 16","2026-12-16","7023e30b-09d8-466b-93bc-900924b4aed5",[9,216,542,135],"s",1],
-["ryobi-40v-1200-psi-pressure","RYOBI 40V 1200 PSI pressure washer, tool only","Yard power",9950,9950,19900,75,"Dec 15","2026-12-15","8e8a8615-7435-4fba-a698-07575f105977",[17,181,566,354],"s",1],
-["ryobi-40v-hp-ezclean-power","RYOBI 40V HP EZClean power cleaner, tool only","Yard power",6450,6450,12900,81,"Dec 16","2026-12-16","63e00fb5-61e1-4403-acc4-40bacdd293c3",[59,115,481,460],"s",1],
-["ryobi-one-18v-9-in","RYOBI ONE+ 18V 9 in. edger, tool only","Yard power",4900,4900,12255,102,"Dec 16","2026-12-16","4d65f28d-eea0-42c1-af54-a8a1c88b4786",[164,27,276,557],"s",1],
-["ryobi-one-18v-pole-hedge","RYOBI ONE+ 18V pole hedge trimmer, tool only","Yard power",7450,7450,16197,151,"Dec 16","2026-12-16","ea847221-f2e4-4e6d-889a-50748fa5c8c6",[9,209,585,180],"s",1],
-["ryobi-expandit-blower-attachment","RYOBI Expand-It blower attachment","Yard power",3900,3900,10890,216,"Dec 16","2026-12-16","4e56a5ea-6b91-4e39-b094-1d38daf33ed1",[201,134,188,452],"s",1],
-["224cc-walkbehind-leaf-blower","224cc walk-behind leaf blower","Yard power",31450,31450,62900,119,"Dec 12","2026-12-12","57b414b8-5e8c-47b6-bd3d-c2d5e5820dd7",[45,23,453,563],"s",0],
-["echo-56v-50-ah-battery","ECHO 56V 5.0 Ah battery","Yard power",9900,9900,32900,531,"Nov 25","2026-11-25","86c6644a-5b9b-4679-9577-d2b6126e1902",[58,175,486,352],"s",1],
-["paige-pulldown-kitchen-faucet-stainless","Paige pull-down kitchen faucet, stainless steel","Kitchen and bath",2475,3712,16500,203,"Nov 25","2026-11-25","0c777e21-ac49-4a13-8f94-7ad5ba11f435",[160,21,300,551],"s",1],
-["moen-doherty-pulldown-kitchen-faucet","Moen Doherty pull-down kitchen faucet","Kitchen and bath",3475,4475,13538,256,"Nov 25","2026-11-25","242513e2-c529-4a6c-ba0e-dca9f590b2af",[123,26,457,553],"s",0],
-["ryden-singlehole-bathroom-faucet-chrome","Ryden single-hole bathroom faucet, chrome","Kitchen and bath",2475,4633,9900,113,"Dec 16","2026-12-16","997ec443-a590-45e7-8b27-704ff41345de",[65,66,399,490],"s",1],
-["rumson-2handle-bathroom-faucet-brushed","Rumson 2-handle bathroom faucet, brushed nickel","Kitchen and bath",2975,5950,16329,103,"Dec 13","2026-12-13","cf0c2c21-60b9-4e35-b16f-064e1223d399",[15,92,571,418],"s",0],
-["cleanspa-handheld-bidet","CleanSpa handheld bidet","Kitchen and bath",1998,2472,4945,628,"Nov 25","2026-11-25","99b294a4-500d-4bec-b7c7-3d01c8d6d840",[0,0,600,600],"p",0],
-["frigidaire-countertop-microwave-09-cu","Frigidaire countertop microwave, 0.9 cu. ft.","Home",4499,4499,9344,303,"Dec 6","2026-12-06","6d76c72c-a6bd-4164-bbc8-3b46876d56b8",[40,169,519,280],"s",1],
-["ryobi-one-hp-18v-cordless","RYOBI ONE+ HP 18V cordless pet stick vacuum kit","Home",12900,12900,27900,143,"Dec 21","2026-12-21","98132532-80b5-452a-b7cf-c100b058225d",[113,96,479,498],"s",0],
-["ryobi-one-18v-telescoping-power","RYOBI ONE+ 18V telescoping power scrubber, tool only","Home",3950,4950,9900,112,"Nov 25","2026-11-25","d889a476-85ab-4828-91e8-0574129ea7dd",[84,45,420,519],"s",1],
-["ryobi-one-18v-hybrid-fan","RYOBI ONE+ 18V hybrid fan kit, 30th anniversary","Home",4950,4950,9900,82,"Dec 7","2026-12-07","783ef5fd-b622-4c7a-a2f1-600351b172ad",[91,18,373,558],"s",0],
-["large-pet-bed-blue-flannel","Large pet bed, blue flannel","Home",990,990,1988,322,"Dec 6","2026-12-06","872d6797-9899-4534-8302-9c506a576b86",[15,225,571,189],"s",1],
-["antique-bottle-hummingbird-feeder","Antique bottle hummingbird feeder","Home",431,785,1700,104,"Dec 10","2026-12-10","217d8d8b-b8ad-4578-8f13-d17d834c02ee",[165,24,270,552],"s",1],
-["rechargeable-colorchanging-chick-night-light","Rechargeable color-changing chick night light","Lighting",507,524,1498,213,"Dec 6","2026-12-06","94bde6e3-e560-4df7-80a1-6ef623b50191",[123,120,337,446],"s",1],
-["lifx-color-smart-bulb-75w","LIFX color smart bulb, 75W equivalent","Lighting",625,1405,2965,332,"Dec 6","2026-12-06","521b06fb-fca5-40bb-b8c4-ee7d0a426d84",[46,64,494,424],"s",0],
-["philips-gradient-light-strip-kit","Philips gradient light strip kit, 6.6 ft.","Lighting",3745,6821,18999,232,"Nov 25","2026-11-25","674343cc-4101-4982-ab32-3069e57305f5",[44,92,530,432],"s",1],
-["philips-smart-vintage-edison-bulb","Philips smart vintage Edison bulb","Lighting",421,842,2998,524,"Dec 6","2026-12-06","85c4e890-85ba-4301-85cd-ab1452d65fc5",[83,131,471,395],"s",1],
-["lifx-beam-smart-light-kit","LIFX Beam smart light kit with corner","Lighting",3225,6450,12998,147,"Dec 6","2026-12-06","8128b613-11e4-4847-9428-ced8a50946a8",[33,131,535,351],"s",1],
-["recessed-led-lights-6-in","Recessed LED lights, 6 in., 12-pack","Lighting",1634,2421,18668,165,"Dec 6","2026-12-06","6a2f9b44-cf2b-42f1-b39d-260e1bf00948",[18,28,565,542],"s",0],
-["hubspace-smart-surge-protector-4outlet","Hubspace smart surge protector, 4-outlet","Lighting",375,1248,2497,343,"Nov 25","2026-11-25","a1d44c87-9c84-43cb-a56d-cb05d5413f16",[220,123,136,444],"s",1],
-["5outlet-adapter-with-usb","5-outlet adapter with USB","Lighting",221,394,788,64,"Dec 8","2026-12-08","71064018-1522-402c-aa3f-b1aced786be0",[110,88,383,424],"s",1]].map(([id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean])=>({id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,W:600,H:600}));
+// The deals come from d-deals.js, which tools/deals.py rebuilds from the public clearance list.
+// id, name, department, lowest, most stores, regular, stores, first seen, first seen (sortable), picture id, photo crop, how it is shown (s stands, c clipped, p framed), one clean object, shelf label
+const LIST=typeof DEALS==='undefined'?{made:'',total:0,items:[]}:DEALS;
+const D=LIST.items.map(([id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,lab])=>({id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,lab,W:600,H:600}));
 // Online deals: store, item, price, store's regular price, store page, picture, store logo
 const SH1='https://cdn.shopify.com/s/files/1/',LOGO=n=>`https://app.impact.com/display-logo-via-campaign/${n}.gif`;
 const O=[
@@ -500,11 +441,12 @@ const PIC={item:(p,n)=>`https://images.thdstatic.com/productImages/${p}/svn/item
 const src=(x,px)=>{const f=x.shop?PIC.online:PIC.item,n=x.shop?[400,800]:[300,400,600,1000];return `src="${f(x.pic,n[1])}" srcset="${n.map(k=>f(x.pic,k)+' '+k+'w').join(',')}" sizes="${Math.round(px)}px"`};
 const BARS='M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h2v40h-2zM24 0h3v40h-3zM28 0h1v40h-1zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM49 0h2v40h-2zM54 0h3v40h-3zM58 0h3v40h-3zM62 0h2v40h-2zM65 0h1v40h-1zM69 0h2v40h-2zM72 0h3v40h-3zM76 0h1v40h-1zM80 0h2v40h-2zM83 0h1v40h-1zM87 0h1v40h-1zM89 0h1v40h-1zM92 0h2v40h-2zM98 0h2v40h-2zM103 0h3v40h-3zM107 0h1v40h-1zM109 0h2v40h-2z';
 const $=i=>document.getElementById(i),money=c=>'$'+(c/100).toFixed(2),off=x=>Math.floor((1-x.low/x.was)*100),esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const get=s=>D.find(x=>x.id.startsWith(s)),KEY='sfm-demo-d',fresh=()=>({member:false,penny:false,saved:[],zip:'',dark:null,name:''});
+const KEY='sfm-demo-d',fresh=()=>({member:false,penny:false,saved:[],zip:'',dark:null,name:''});
 let S=fresh();try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}
-let dept='All',openId='',page='home',vsId='portable-propane',mine='',photo='',shown=11,drawn='',peek='',seen='Home',draft={kind:'Broken',text:''};
+S.saved=S.saved.filter(id=>D.some(x=>x.id===id));
+let dept='All',openId='',page='home',vsId=(D.find(x=>x.clean&&x.was>9900)||D[0]||{}).id,mine='',photo='',shown=11,listed=0,drawn='',peek='',seen='Home',draft={kind:'Broken',text:''};
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}},has=id=>S.saved.includes(id);
-const DEPTS=[['Holiday','w-door'],['Tools','w-peg'],['Grilling','w-brick'],['Garden','w-fence'],['Yard power','w-siding'],['Kitchen and bath','w-tile'],['Home','w-room'],['Lighting','w-glow']],wall=x=>x.shop?'w-kraft':DEPTS.find(d=>d[0]===x.dept)[1];
+const DEPTS=[['Holiday','w-door'],['Tools','w-peg'],['Grilling','w-brick'],['Garden','w-fence'],['Yard power','w-siding'],['Kitchen and bath','w-tile'],['Home','w-room'],['Lighting','w-glow']].filter(([n])=>D.some(x=>x.dept===n)),wall=x=>x.shop?'w-kraft':DEPTS.find(d=>d[0]===x.dept)?.[1]||'w-peg';
 const HEART='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2.200A4.300 4.300 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
 const heart=x=>`<button class="heart" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}" aria-label="Save ${esc(x.name)}">${HEART}</button>`;
 // prices look like a shelf tag, and read as plain text to a screen reader
@@ -523,31 +465,38 @@ const it=(x,h,label,k)=>{const w=h*x.box[2]/x.box[3];return `<div class="it" dat
 // How tall something stands: dearer things are usually bigger, and wide things sit lower.
 const rise=(x,H)=>{const a=x.box[2]/x.box[3],k=Math.min(1,.54+.25*Math.log10(Math.max(x.was,1000)/1000))*(/batter|bulb|night light|adapter|surge|gloves/i.test(x.name)?.66:1),h=H*k*Math.min(1,.98/Math.sqrt(a));return Math.min(h,H*1.25/a)};
 const shelf=(l,w)=>`<div class="row wall auto ${w}" tabindex="0" role="region" aria-label="Shelf">${l.map((x,k)=>it(x,rise(x,148),'',k)).join('')}</div>`;
-const card=(x,k)=>{const big=!x.shop&&k%11===0;return `<article class="card${big?' wide':''}" data-card="${x.id}"><span class="shot ${big?wall(x):''}${up(x)}">${cut(x,big?250:130)}</span>${x.shop?'':heart(x)}<div class="inf"><h3>${go(x,'',esc(x.name))}</h3><p class="by">${x.shop?(x.logo?`<img class="logo2" src="${PIC.logo(x.logo)}" alt="" loading="lazy" data-letter="">`:'')+`Sold by ${esc(x.shop)}`:`The Home Depot, ${x.stores} stores`}</p><div class="cost">${x.shop?'':`<small>as low as${x.low<x.now?', at some stores':''}</small>`}${pr(x.low)}<b>${off(x)}% off</b></div>${x.shop?'':`<p>Most stores ${money(x.now)}</p>`}<p>Regular <s>${money(x.was)}</s></p></div></article>`};
+const card=(x,k)=>{const big=!x.shop&&k%11===0&&(!k||listed-k>3);return `<article class="card${big?' wide':''}" data-card="${x.id}"><span class="shot ${big?wall(x):''}${up(x)}">${cut(x,big?250:130)}</span>${x.shop?'':heart(x)}<div class="inf"><h3>${go(x,'',esc(x.name))}</h3><p class="by">${x.shop?(x.logo?`<img class="logo2" src="${PIC.logo(x.logo)}" alt="" loading="lazy" data-letter="">`:'')+`Sold by ${esc(x.shop)}`:`The Home Depot, ${x.stores} stores`}</p><div class="cost">${x.shop?'':`<small>as low as${x.low<x.now?', at some stores':''}</small>`}${pr(x.low)}<b>${off(x)}% off</b></div>${x.shop?'':`<p>Most stores ${money(x.now)}</p>`}<p>Regular <s>${money(x.was)}</s></p></div></article>`};
 
 /* parts that never change */
 $('qd').innerHTML='<option value="All">All departments</option>'+DEPTS.map(d=>`<option>${d[0]}</option>`).join('');
-$('fh').textContent='Faucets from '+money(Math.min(...D.filter(x=>/faucet/.test(x.name)).map(x=>x.low)));
+const day=t=>new Date(t+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+$('made').textContent=D.length?`${D.length} picks from more than ${(Math.floor(LIST.total/100)*100).toLocaleString('en-US')} Home Depot markdowns. Updated ${day(LIST.made)}.`:'The deal list did not load. Please refresh the page.';
 $('aisles').innerHTML=DEPTS.map(([n])=>`<button data-do="dept" data-id="${n}">${n}<small>${D.filter(x=>x.dept===n).length} items</small></button>`).join('');
-// Each shelf was laid out by hand: item, its height on the shelf on a phone, and the short name on the shelf edge.
-// Home shelves are picked and sized by rule from the deals above. LBL only shortens a few long names.
-const LBL={"portable-propane":"Pizza oven kit","traeger":"Traeger pellet grill","rechargeable":"Chick night light","philips-smart":"Smart bulb","gray-spruce":"Raised planter","ridgid-18v-brushless":"RIDGID multi-tool","frigidaire":"Microwave, 0.9 cu. ft.","ryobi-one-18v-hybrid":"RYOBI fan","antique":"Hummingbird feeder","husky-connect":"Husky tool box","large-pet":"Large pet bed","paige":"Pull-down kitchen","ryden":"Single-hole bath","moen":"Moen pull-down","rumson":"Two-handle bath","dewalt-flexvolt":"DEWALT 60V grinder","dewalt-20v-max-xr-18":"DEWALT bandfile","husky-medium":"Air hammer","firm-grip":"Work gloves, 3 pairs","ridgid-18v-20":"RIDGID battery","screwdriver-set":"22 screwdrivers","chicken":"Chicken roaster","thumb":"Watering wand","selfwatering":"Rolling planter","husky-ratcheting":"Ratchet screwdriver","daytona":"Smash burger kit","online0":"Patio umbrella","online1":"Office chair","online3":"Dutch oven","online2":"Doctor kit","online4":"Electric mop","online5":"Bistro set"},label=x=>LBL[x.id]||LBL[Object.keys(LBL).find(k=>x.id.startsWith(k))]||'';
+// Home shelves are picked and sized by rule from the deals above, and a shelf with too little to show stays off the page.
+const LBL=['Patio umbrella','Office chair','Doctor kit','Dutch oven','Electric mop','Bistro set'],label=x=>x.lab||LBL[x.id.slice(6)]||'';
 const drop=x=>x.was-x.low,best=(l,n)=>{const c={},r=new Map(l.map(x=>[x,c[x.dept]=(c[x.dept]||0)+1]));return [...l].sort((a,b)=>r.get(a)-r.get(b)||drop(b)-drop(a)).slice(0,n)}; // the biggest drop in every department first, then the runners-up
 const SHELF={main:[216,best([...D].filter(x=>x.clean).sort((a,b)=>drop(b)-drop(a)),10)],bath:[196,D.filter(x=>/faucet/.test(x.name)).sort(by.off)],tools:[150,D.filter(x=>x.dept==='Tools'&&x.clean).sort(by.off).slice(0,7)],ten:[158,D.filter(x=>x.low<1000&&x.clean).sort(by.low).slice(0,9)],online:[160,O]};
-document.querySelectorAll('[data-shelf]').forEach(n=>n.innerHTML=SHELF[n.dataset.shelf][1].map((x,k)=>it(x,rise(x,SHELF[n.dataset.shelf][0]),label(x),k)).join(''));
-document.querySelector('.tag').classList.add('sway');
-const M=D.filter(x=>x.dept==='Holiday'&&x.now===get('nutcrackers').now);
-$('mats').innerHTML=`<div class="tag"><span class="up">as low as</span>${pr(M[0].low)}<s>${money(M[0].was)}</s><span style="font-size:12.5px;font-weight:700">each</span><em>${off(M[0])}% off</em></div>`+M.map(x=>`<button class="mat" data-do="open" data-id="${x.id}">${cut(x,186,186)}${esc(x.name.replace(' coir doormat',''))}</button>`).join('');
+const FEW={main:3,bath:3,tools:3,ten:4,online:1};
+document.querySelectorAll('[data-shelf]').forEach(n=>{const [H,l]=SHELF[n.dataset.shelf];if(l.length<FEW[n.dataset.shelf])n.closest('.bay').hidden=n.dataset.shelf!=='main';else n.innerHTML=l.map((x,k)=>it(x,rise(x,H),label(x),k)).join('')});
+document.querySelector('.pair').classList.toggle('one',document.querySelectorAll('.pair .bay:not([hidden])').length===1);
+document.querySelector('.tag')?.classList.add('sway');
+if(SHELF.bath[1].length)$('fh').textContent='Faucets from '+money(Math.min(...SHELF.bath[1].map(x=>x.low)));
+// doormats that share one price hang together; out of season there are none
+const mats=D.filter(x=>x.dept==='Holiday'&&/doormat/.test(x.name)),same=c=>mats.filter(x=>x.low===c),M=mats.map(x=>same(x.low)).sort((a,b)=>b.length-a.length)[0]||[];
+if(M.length<4)$('mats').closest('.bay').hidden=true;
+else $('mats').innerHTML=`<div class="tag"><span class="up">as low as</span>${pr(M[0].low)}<s>${money(M[0].was)}</s><span style="font-size:12.5px;font-weight:700">each</span><em>${off(M[0])}% off</em></div>`+M.map(x=>`<button class="mat" data-do="open" data-id="${x.id}">${cut(x,186,186)}${esc(x.name.replace(/ (coir )?doormat/,''))}</button>`).join('');
 $('oshop').innerHTML=O.map(card).join('');
-$('xban').innerHTML=`<div class="t"><h1>Is it <b>cheaper?</b></h1><p>Pick the item in your hand. We'll put the shelf price next to it.</p></div><img ${src({pic:get('frigidaire').pic},300)} alt="" style="right:-2%" data-letter="">`;
+{const x=D.find(x=>/microwave/i.test(x.name)&&x.clean)||D.find(x=>x.clean&&x.box[2]>x.box[3]*1.2&&x.box[2]<x.box[3]*2)||D.find(x=>x.clean);
+$('xban').innerHTML=`<div class="t"><h1>Is it <b>cheaper?</b></h1><p>Pick the item in your hand. We'll put the shelf price next to it.</p></div>${x?cut(x,130,innerWidth<721?104:210):''}`}
 
 // The catalog loads 11 items at a time and is only rebuilt when the search, department or order changes.
 function drawGrid(add){
  const q=$('q').value.toLowerCase().trim(),w=q.split(/\s+/).filter(Boolean),[lo,hi]=$('price').value.split(',').map(Number),k=[dept,q,$('price').value,$('sort').value].join('|');
- const l=D.filter(x=>(dept==='All'||x.dept===dept)&&x.low>=lo&&x.low<hi&&w.every(t=>(x.name+' '+x.dept).toLowerCase().includes(t))).sort(by[$('sort').value]),n=l.length;
+ const l=D.filter(x=>(dept==='All'||x.dept===dept)&&x.low>=lo&&x.low<hi&&w.every(t=>(x.name+' '+x.dept).toLowerCase().includes(t))).sort(by[$('sort').value]),n=listed=l.length;
+ if(!add&&k!==drawn)shown=11;if(n-shown<4)shown=Math.max(shown,n); // never leave one or two behind a button
  if(add){const from=$('grid').children.length;$('grid').insertAdjacentHTML('beforeend',l.slice(from,shown).map((x,i)=>card(x,from+i)).join(''));$('grid').children[from]?.querySelector('h3 button').focus({preventScroll:true})}
- else if(k!==drawn){shown=11;drawn=k;$('grid').innerHTML=l.slice(0,shown).map(card).join('');
-  $('chips').innerHTML=['All',...DEPTS.map(d=>d[0])].map(n=>{const m=D.filter(x=>n==='All'||x.dept===n),f=m.find(x=>x.clean&&(n!=='All'||x.was>50000))||m[0];return `<button data-do="dept" data-id="${n}" aria-pressed="${n===dept}"><span class="shot${up(f)}">${cut(f,50)}</span><b>${n}</b><small>${m.length}</small></button>`}).join('');const on=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=on.offsetLeft-$('chips').offsetLeft-20}
+ else if(k!==drawn){drawn=k;$('grid').innerHTML=l.slice(0,shown).map(card).join('');
+  if(D.length){$('chips').innerHTML=['All',...DEPTS.map(d=>d[0])].map(n=>{const m=D.filter(x=>n==='All'||x.dept===n),f=m.find(x=>x.clean&&(n!=='All'||x.was>50000))||m[0];return `<button data-do="dept" data-id="${n}" aria-pressed="${n===dept}"><span class="shot${up(f)}">${cut(f,50)}</span><b>${n}</b><small>${m.length}</small></button>`}).join('');const on=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=on.offsetLeft-$('chips').offsetLeft-20}}
  $('none').hidden=!!n;$('grid').hidden=!n;$('count').textContent=`${n} item${n===1?'':'s'}`;$('qd').value=dept;
  $('more').hidden=n<=shown;$('morep').textContent=`Showing ${Math.min(shown,n)} of ${n}`;
 }
@@ -582,7 +531,7 @@ function drawVs(){
  if(l.length&&!l.some(x=>x.id.startsWith(vsId)))vsId=l[0].id;const x=l.find(d=>d.id.startsWith(vsId));if(x)vsId=x.id;
  $('picks').innerHTML=(w.length?l:[...(x?[x]:[]),...l.filter(d=>d!==x).sort(by.stores)]).slice(0,16).map(d=>`<button class="pick" data-do="pick" data-id="${d.id}" aria-pressed="${d.id===vsId}"><span class="scene ${wall(d)}${up(d)}">${cut(d,110)}</span><span class="nm">${esc(d.name)}</span></button>`).join('');
  $('vs').innerHTML=x?`<div class="duelhead" id="vsh" tabindex="-1"><span class="scene ${wall(x)}${up(x)}">${cut(x,120)}</span><span>${esc(x.name)}</span></div><div class="duel"><div class="side y"><span>On the shelf</span><strong>${pr(x.now)}</strong><span>most of ${x.stores} stores</span></div><span class="vsb" aria-hidden="true">vs</span><label class="side"><span>In front of you</span><input class="big-in" id="mine" inputmode="decimal" autocomplete="off" placeholder="$0.00" value="${esc(mine)}"><span class="mute">any store, any site</span></label></div><p class="verdict" id="verdict" aria-live="polite"></p><p class="center">${amz(x.name)}</p><p class="center mute" style="font-size:13px;margin-top:8px">We have not checked Amazon's price.</p>`
- :`<div class="center" style="padding:40px 0"><h2 style="font-weight:300;font-size:26px;margin-bottom:14px">No shelf price for "${esc(t)}" in this demo</h2>${amz(t)}</div>`;
+ :`<div class="center" style="padding:40px 0"><h2 style="font-weight:300;font-size:26px;margin-bottom:14px">${t?`No shelf price for "${esc(t)}" in this demo`:'Type the item you are holding'}</h2>${amz(t)}</div>`;
  if(x)verdict();
 }
 const NAMES={home:'Home',clearance:'Clearance',item:'Item page',cheaper:'Is it cheaper?',me:'Profile'};
@@ -591,7 +540,8 @@ const IC={cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.
 const RANKS=[['Scout',0,'<path d="M32 8c-9 0-16 7-16 16 0 12 16 31 16 31s16-19 16-31c0-9-7-16-16-16Z"/><circle cx="32" cy="24" r="5"/>'],['Tracker',25,'<path d="M14 42c8-16 14-21 25-21h8"/><path d="m42 14 7 7-7 7"/><circle cx="18" cy="40" r="4"/><circle cx="29" cy="28" r="3"/><path d="M18 50h28"/>'],['Hunter',75,'<circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="6"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10"/>'],['Pathfinder',150,'<path d="m32 6 7 19 19 7-19 7-7 19-7-19-19-7 19-7 7-19Z"/><circle cx="32" cy="32" r="6"/>']];
 const clean=t=>String(t||'').replace(/[^\p{L}\p{N} _.-]/gu,'').trim().slice(0,20),who=()=>S.name||'Demo member',uname=l=>`<label><b>${l}</b><input class="u" id="uname" maxlength="20" autocomplete="off" autocapitalize="off" placeholder="Up to 20 letters or numbers" value="${esc(S.name)}"></label>`;
 const KINDS=['Works','Confusing','Broken','Idea'],TYPE={Works:'Something works well',Confusing:'Something is confusing',Broken:'Bug / error',Idea:'Idea / suggestion'};
-const report=()=>`Type: ${TYPE[draft.kind]}\nTitle: Demo D, ${seen}\n\n${draft.text}\n\nPage: ${seen}\nScreen: ${innerWidth} x ${innerHeight}, ${document.documentElement.dataset.dark==='on'?'dark':'light'}\nSigned in to the demo: ${S.member?'yes':'no'}`;
+const report=()=>`Type: ${TYPE[draft.kind]}\n\n${draft.text}\n\nPage: ${seen}\nScreen: ${innerWidth} x ${innerHeight}, ${document.documentElement.dataset.dark==='on'?'dark':'light'}\nSigned in to the demo: ${S.member?'yes':'no'}`;
+const reportLink=()=>'https://penny.mstep.org/#/messages?'+new URLSearchParams({tab:'feedback',kind:{Works:'praise',Confusing:'confusing',Broken:'bug',Idea:'idea'}[draft.kind],subject:'SavingsFor.me Demo D, '+seen,message:report()});
 const desk=()=>`<section class="desk" id="desk"><div><form novalidate><h2>Tell us what to fix</h2><p>What works, what doesn't, or what you wish it did.</p><fieldset class="kinds"><legend class="vh">What kind of report</legend>${KINDS.map(k=>`<label><input type="radio" name="kind" value="${k}"${k===draft.kind?' checked':''}>${k}</label>`).join('')}</fieldset><label class="f">Which page<select id="dpage">${[...Object.values(NAMES),'Member finds','Other'].map(n=>`<option${n===seen?' selected':''}>${n}</option>`).join('')}</select></label><label class="f">What happened<textarea id="dtext" rows="4" maxlength="2000" placeholder="I tapped… I expected… I saw…">${esc(draft.text)}</textarea></label><button class="btn">Make my report</button><p id="dnote" aria-live="polite"></p></form><div><h2 style="font-size:23px;color:#fff">What happens to it</h2><ol class="steps"><li><b>Received</b><span>You get a ticket number right away.</span></li><li><b>Working</b><span>Someone has picked it up, and may ask you one question.</span></li><li><b>Fixed</b><span>Marked only after the fix has been checked. Still broken? Reply and it opens again.</span></li></ol></div></div></section>`;
 function drawMe(){
  const r=RANKS.find(x=>x[0]===(peek||'Scout')),ini=esc(who().split(/[ _.-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
@@ -632,7 +582,7 @@ const SH={
  join:()=>`<h2 id="dlgh">Join</h2><p>Members get store lists, SKUs and barcodes, a track list, and the choice to see Penny Deals.</p>${uname('Pick a username')}<p class="mute">This is a demo. There is no email or password, and the name stays on this device.</p><button class="btn" data-do="joined">Continue as a demo member</button><button class="btn o" data-do="close">Not now</button>`,
  ask:()=>`<h2 id="dlgh">You're in. See Penny Deals?</h2><p>These are clearance items that rang up for a penny. Stores often pull them, so not every trip pays off.</p><p>You can change this any time under Me.</p><button class="btn" data-do="opt">Yes, turn them on</button><button class="btn o" data-do="close">No thanks</button>`,
  rename:()=>`<h2 id="dlgh">Change your username</h2>${uname('Username')}<button class="btn" data-do="named">Save name</button>${CL}`,
- report:()=>`<h2 id="dlgh">Your report is ready</h2><div class="rep" id="rep" tabindex="0">${esc(report())}</div><p style="margin-top:14px">Send it in the Penny Clearance Message Center, so you get a ticket number and replies. You need to be signed in there.</p><a class="btn" data-do="copy" href="https://penny.mstep.org/#/messages?tab=feedback" target="_blank" rel="noopener noreferrer">Copy and open Message Center</a><p class="mute" id="copied" aria-live="polite">Nothing has been sent yet.</p>${CL}`,
+ report:()=>`<h2 id="dlgh">Your report is ready</h2><div class="rep" id="rep" tabindex="0">${esc(report())}</div><p style="margin-top:14px">It opens in the Penny Clearance Message Center. Log in there and press Submit ticket, and you get a ticket number and replies. The text is copied too, in case the form opens empty.</p><a class="btn" data-do="copy" href="${esc(reportLink())}" target="_blank" rel="noopener noreferrer">Open in Message Center</a><p class="mute" id="copied" aria-live="polite">Nothing has been sent yet.</p>${CL}`,
  proofs:()=>`<h2 id="dlgh">My receipts</h2><p>Nothing sent in yet. When you share a find, its receipt and status show here.</p><button class="btn" data-do="scan">Share a find</button>${CL}`,
  inbox:()=>`<h2 id="dlgh">Messages</h2><p>No messages. Replies, alerts on tracked items and support tickets will arrive here.</p>${CL}`,
  guide:()=>`<h2 id="dlgh">Field guide</h2><p><b>What is a penny item?</b><br>Clearance a store has finished selling. If one is still on the shelf, it can ring up for a penny.</p><p><b>Is it a sure thing?</b><br>No. Stores often pull them first, and a cashier can decline the sale.</p><p><b>What helps other hunters?</b><br>A clear photo of the receipt line and the barcode.</p>${CL}`,
@@ -650,7 +600,7 @@ const DO={
  turnback(_,b){const it=b.closest('[data-turn]');shut();it.querySelector('[data-do=turn]').focus({preventScroll:true})},
  vs(id){vsId=id;mine='';$('cq').value='';nav('cheaper')},pick(id){vsId=id;mine='';const y=$('picks').scrollLeft;drawVs();if($('cq').value)$('picks').scrollLeft=y;else $('picks').scrollLeft=0;$('vsh').focus({preventScroll:true})},
  dark(){S.dark=document.documentElement.dataset.dark!=='on';draw()},info(id){sheet(SH[id]())},join(){sheet(SH.join())},joined(){S.name=clean($('uname')?.value);S.member=true;draw();sheet(SH.ask())},rename(){sheet(SH.rename())},named(){S.name=clean($('uname').value);dlg.close();draw()},peek(id){peek=peek===id||id==='Scout'?'':id;drawMe();document.querySelector(`.ranks .tag[data-id=${id}]`).focus({preventScroll:true})},
- async copy(){try{await navigator.clipboard.writeText($('rep').textContent);$('copied').textContent='Copied. Paste it into the Description box.'}catch{getSelection().selectAllChildren($('rep'));$('copied').textContent='Press and hold the text above to copy it.'}},
+ async copy(){try{await navigator.clipboard.writeText($('rep').textContent);$('copied').textContent='Copied too. It is sent when you press Submit ticket there.'}catch{getSelection().selectAllChildren($('rep'));$('copied').textContent='Press and hold the text above to copy it.'}},
  opt(){S.penny=true;dlg.close();nav('home','finds')},optout(){S.penny=false;draw()},me(){S.member?nav('me'):sheet(SH.join())},scan(){photo='';sheet(SH.scan())},
  gozip(){nav('home');setTimeout(()=>{$('zip').scrollIntoView({block:'center'});$('zip').focus({preventScroll:true})},60)},reset(){S=fresh();if(dlg.open)dlg.close();DO.home()},close(){dlg.close()}
 };

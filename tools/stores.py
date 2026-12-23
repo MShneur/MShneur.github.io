@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Rebuild d-stores.js, the online deals Demo D shows next to the clearance list.
+
+  big     deals at Walmart, Target and other large stores, from DealNews' public RSS feeds. Their terms allow public use
+          when DealNews is named and the text and links are left alone, so titles, pictures and links are copied as they are.
+  online  deals from partner stores, from the public deal list on Penny Clearance.
+
+Each half is kept as it was if the new one looks wrong. The page hides a half that is too old, and every deal past its end date.
+
+  python3 tools/stores.py [--only big|online]
+"""
+import argparse, collections, concurrent.futures as cf, datetime as dt, email.utils, io, json, os, re, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from PIL import Image
+from deals import CAPS, look
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-stores.js')
+NEWS, PICS, SHOPIFY = 'https://www.dealnews.com/', 'https://d.dlnws.com/', 'https://cdn.shopify.com/s/files/1/'
+BIG = [('Walmart', 's321/Walmart'), ('Target', 's318/Target'), ('Best Buy', 's560/Best-Buy'), ('Amazon', 's313/Amazon'), ("Lowe's", 's1308/Lowes'),
+       ('Home Depot', 's958/Home-Depot'), ('Costco', 's897/Costco'), ("Sam's Club", 's857/Sams-Club'), ("Kohl's", 's1009/Kohls'), ("Macy's", 's288/Macys'),
+       ('Walgreens', 's289/Walgreens'), ('Staples', 's274/Staples'), ('eBay', 's50/eBay'), ('Woot', 's1692/Woot-An-Amazon-Company')]
+PER_STORE, FRESH_DAYS, OLDEST_DAYS = 16, 10, 30  # a deal with no end date counts as over after 10 days
+PENNY = 'https://thtliteakxkqkcejncpm.supabase.co/functions/v1/'
+NOW = dt.datetime.now(dt.timezone.utc)
+
+
+class Stay(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a):
+        return None
+
+
+def get(url, opener=urllib.request.build_opener()):
+    return opener.open(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; feed reader)'}), timeout=25)
+
+
+def when(text):
+    t = email.utils.parsedate_to_datetime(text) if ',' in text else dt.datetime.fromisoformat(text)
+    return t.astimezone(dt.timezone.utc)
+
+
+def store(xml):
+    """One store's feed as [title, link, picture, posted, ends], newest first."""
+    ns, out, seen = {'d': 'dn', 'm': 'http://search.yahoo.com/mrss/'}, [], set()
+    root = ET.fromstring(xml)
+    ns['d'] = next((e.tag[1:].split('}')[0] for e in root.iter() if e.tag.endswith('}retailer')), 'none')
+    for i in root.iter('item'):
+        title, link, posted = ((i.findtext(k) or '').strip() for k in ('title', 'link', 'pubDate'))
+        m = i.find('m:content', ns)
+        pic, ends = m.get('url', '') if m is not None else '', (i.findtext('d:expires', '', ns) or '').strip()
+        if not title or not posted or title.startswith('Upcoming') or not link.startswith(NEWS) or not pic.startswith(PICS) or link in seen:
+            continue
+        posted, ends = when(posted), when(ends) if ends else None
+        if (ends and ends < NOW) or (NOW - posted).days >= (OLDEST_DAYS if ends else FRESH_DAYS):
+            continue
+        seen.add(link)
+        out.append([title, link[len(NEWS):], pic[len(PICS):], f'{posted:%Y-%m-%dT%H:%MZ}', f'{ends:%Y-%m-%dT%H:%MZ}' if ends else ''])
+    return sorted(out, key=lambda x: x[3], reverse=True)[:PER_STORE]
+
+
+def big(old):
+    out, was = [], dict(old or [])
+    for n, (name, path) in enumerate(BIG):
+        time.sleep(2 if n else 0)  # the pace their robots.txt asks for
+        try:
+            deals = store(get(f'{NEWS}{path}/?rss=1').read())
+        except Exception as e:
+            print('no feed today:', name, type(e).__name__, e, file=sys.stderr)
+            deals = [x for x in was.get(name, []) if not x[4] or when(x[4].replace('Z', '+00:00')) > NOW]
+        if len(deals) >= 3:
+            out.append([name, deals])
+    if len(out) < 5 or sum(len(d) for _, d in out) < 40:
+        raise ValueError(f'only {len(out)} stores with deals')
+    return out
+
+
+def words(title, shop):
+    """A partner store's long title, cut down to what the thing is."""
+    n = re.sub(r'[™®©]|\s*\([^)]*\)?', '', title).replace('’', "'")
+    n = re.sub(r'^%s\s+' % re.escape(shop), '', n, flags=re.I)
+    n = re.split(r'\s+[-–]\s+|\s+with\s+|\s+w/\s*|\s+for\s+|,\s+', n, flags=re.I)[0].strip(' ,.-')
+    w = [x.lower() if re.fullmatch(r"(?:\d+-)?[A-Z][a-z']+(?:-[A-Z]?[a-z]+)*", x) and x.lower() not in CAPS else x for x in n.split()] or ['']
+    w = w[:-1] if w[-1] == 'toy' and len(w) > 3 else w
+    w[0] = w[0][:1].upper() + w[0][1:]
+    short = ' '.join(w[-2:])
+    return ' '.join(w), short[:1].upper() + short[1:]
+
+
+def online():
+    """Up to 12 partner deals at 30% off or more: one of each kind of thing, at most five from one store."""
+    rows, shops = {}, []
+    ask = lambda q: json.load(get(f'{PENNY}deal-feed?{q}'))['items']
+    for q in ('sort=discount', 'sort=fresh', 'min_discount=50'):
+        for x in ask(q):
+            rows[x['id']] = x
+    shops = sorted({x['retailer_slug'] for x in rows.values()})[:8]
+    for s in shops:
+        for x in ask('sort=discount&retailer=' + urllib.parse.quote(s)):
+            rows[x['id']] = x
+    picked, kind, per = [], set(), collections.Counter()
+    for x in sorted(rows.values(), key=lambda x: (x['price_cents'] or 0) / (x['regular_price_cents'] or 1)):
+        now, was = x['price_cents'] or 0, x['regular_price_cents'] or 0
+        aff = urllib.parse.urlparse(x['url'])
+        page = urllib.parse.urlparse(urllib.parse.parse_qs(aff.query).get('u', [''])[0])
+        name, short = words(x['title'], x['retailer_name'])
+        if x['historical'] or x['availability'] != 'in_stock' or not 500 <= now <= was * .7 or page.scheme != 'https' or re.match(r'/[a-z]{2}-(?!us)[a-z]{2}/', page.path) or not 2 <= len(name.split()) <= 9 or len(name) > 62 or re.search(r'&|decor', name):
+            continue
+        thing = short.lower().split()[-1].rstrip('s')
+        if thing in kind or per[x['retailer_slug']] >= 5:
+            continue
+        try:
+            get(f'{PENNY}public-offer-image?offer_id={x["id"]}&size=thumb', urllib.request.build_opener(Stay))
+            continue
+        except urllib.error.HTTPError as e:
+            pic = e.headers.get('location') or ''
+        if not pic.startswith(SHOPIFY) or '?' not in pic:
+            continue
+        pic = re.sub(r'&(width|height)=\d+', '', pic)
+        try:
+            im = Image.open(io.BytesIO(get(pic + '&width=400').read()))
+        except Exception as e:
+            print('no photo:', name, type(e).__name__, file=sys.stderr)
+            continue
+        square = Image.new('RGB', [max(im.size)] * 2, 'white')
+        square.paste(im.convert('RGB'))
+        mode, box, clean = look(square)
+        box = [0, 0, *im.size] if mode == 'p' else box
+        kind.add(thing)
+        per[x['retailer_slug']] += 1
+        keep = '&'.join(p for p in page.query.split('&') if p.startswith('variant='))
+        logo = re.fullmatch(r'/c/\d+/\d+/(\d+)', aff.path)
+        picked.append([x['retailer_name'], name, now, was, f'https://{page.netloc}{page.path}' + (f'?{keep}' if keep else ''), pic[len(SHOPIFY):],
+                       int(logo[1]) if logo else 0, box, mode, *im.size, short if len(short) <= 22 else short.split()[-1].capitalize()])
+        if len(picked) == 12:
+            break
+    if len(picked) < 5:
+        raise ValueError(f'only {len(picked)} partner deals')
+    return picked
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--only', choices=['big', 'online'])
+    a = a.parse_args()
+    data = {'bigMade': '', 'big': [], 'onlineMade': '', 'online': []}
+    if os.path.exists(OUT):
+        data.update(json.loads(re.search(r'const STORES=(\{.*\});', open(OUT).read(), re.S)[1]))
+    failed = []
+    for part, make in (('big', lambda: big(data['big'])), ('online', online)):
+        if a.only and part != a.only:
+            continue
+        try:
+            data[part], data[part + 'Made'] = make(), f'{NOW:%Y-%m-%dT%H:%MZ}'
+        except Exception as e:
+            failed.append(part)
+            print(f'kept the old {part} deals: {type(e).__name__} {e}', file=sys.stderr)
+    J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    rows = lambda l: '[\n' + ',\n'.join(map(J, l)) + '\n]'
+    text = ('// Made by tools/stores.py. Do not edit by hand. "big" comes from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
+            + f'"bigMade":{J(data["bigMade"])},"onlineMade":{J(data["onlineMade"])},"online":{rows(data["online"])},\n"big":[\n'
+            + ',\n'.join(f'[{J(n)},{rows(d)}]' for n, d in data['big']) + '\n]};\n')
+    if 'sjv.io' in text or 'supabase' in text:
+        sys.exit('kept the old file: it held a tracking link or an internal address')
+    open(OUT, 'w').write(text)
+    print(len(data['online']), 'partner deals,', {n: len(d) for n, d in data['big']}, len(text) // 1024, 'KB')
+    if failed:
+        sys.exit('not refreshed: ' + ', '.join(failed))
+
+
+if __name__ == '__main__':
+    main()

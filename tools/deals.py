@@ -247,7 +247,7 @@ def main():
         sys.exit(f'kept the old list: only {len(rows)} usable items ({dict(per)})')
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     text = ('// Made by tools/deals.py. Do not edit by hand.\n'
-            f'const DEALS={{made:{J(feed["made"][:10])},total:{int(feed["counts"]["items"])},items:[\n' + ',\n'.join(map(J, rows)) + '\n]};\n')
+            f'const DEALS={{made:{J(feed["made"][:10])},total:{int(feed["counts"]["items"])},kinds:{J({d: "|".join(n.strip() for n in l.split(",")) for d, l in NOUNS.items()})},items:[\n' + ',\n'.join(map(J, rows)) + '\n]};\n')
     if re.search(r'"\d{9,}"|@[a-z]+\.', text):
         sys.exit('kept the old list: it held something that looks like an item number or an address')
     open(OUT, 'w').write(text)

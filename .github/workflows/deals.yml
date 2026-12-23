@@ -1,11 +1,12 @@
-# Refreshes the deals on Demo D every morning, when the job itself changes, and when someone presses "Run workflow" under Actions.
-# The owner approved the daily run on 2026-12-23. It costs nothing, because this repository is public,
+# Refreshes the deals on Demo D four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
+# The owner asked for automatic updates on 2026-12-23. It costs nothing, because this repository is public,
 # and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
-# tools/deals.py keeps the old list if the new one looks wrong, so a bad run changes nothing on the site.
+# tools/deals.py makes the clearance picks and tools/stores.py the online deals. Each keeps its old list if the new one looks wrong,
+# and one failing does not stop the other: what worked is saved, and the run still shows as failed.
 name: Refresh deals
 on:
   schedule:
-    - cron: '20 11 * * *'
+    - cron: '20 5,11,17,23 * * *'
   workflow_dispatch:
   push:            # also right after the job itself changes, so a mistake shows the same day
     branches: [main]
@@ -22,15 +23,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pillow==11.3.0
-      - run: python3 tools/deals.py
-      - name: Save the new list
+      - id: clearance
+        continue-on-error: true
+        run: python3 tools/deals.py
+      - id: stores
+        continue-on-error: true
+        run: python3 tools/stores.py
+      - name: Save the new lists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet -- d-deals.js && exit 0
+          [ -z "$(git status --porcelain -- d-deals.js d-stores.js)" ] && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add d-deals.js
+          git add d-deals.js d-stores.js
           git commit -m 'Refresh deals'
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Say so if a list could not be refreshed
+        if: steps.clearance.outcome == 'failure' || steps.stores.outcome == 'failure'
+        run: echo "clearance ${{ steps.clearance.outcome }}, online deals ${{ steps.stores.outcome }}"; exit 1

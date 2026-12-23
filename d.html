@@ -30,15 +30,15 @@ button{cursor:pointer;touch-action:manipulation}
 .btn.tag{background:var(--tag);color:var(--blk);border-color:var(--tag)}
 .btn.penny{background:#FF8A3D;color:var(--blk);border-color:#FF8A3D}
 .link{min-height:48px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#compare{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:9px 10px;background:#101d2e;color:#fff;font:600 14px/1.3 system-ui}
-#compare strong{font-size:16px;margin-right:6px}#compare span{color:#cbd7e8;margin-right:6px}
-#compare a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #98aabf;border-radius:30px;text-decoration:none}
-#compare a[aria-current]{color:#102139;background:#fff;border-color:#fff}
+#compare{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:9px 10px;background:#14171A;color:#fff;font:600 14px/1.3 system-ui}
+#compare strong{font-size:16px;margin-right:6px}#compare span{color:#D7DCE0;margin-right:6px}
+#compare a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #8C969E;border-radius:30px;text-decoration:none}
+#compare a[aria-current]{color:#14171A;background:#fff;border-color:#fff}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-top:14px}
 .logo{display:flex;align-items:center;padding:0;border:0;background:none;min-height:48px;font-size:32px}
-.logo b{display:flex;align-items:center;gap:7px;margin-left:6px;padding:4px 11px 6px 8px;background:var(--tag);color:var(--blk);border-radius:5px}
-.logo b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blk)}
+.logo i{flex:none;position:relative;width:.6em;height:.94em;margin:0 .1em 0 .12em;background:var(--tag);border-radius:.09em}
+.logo i::before{content:"";position:absolute;left:50%;bottom:.12em;width:.36em;height:.36em;margin-left:-.18em;border-radius:50%;background:var(--blk)}
 .find{flex:1 1 300px;display:flex;min-width:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
 .find input{flex:1;min-width:0;height:46px;border:0;padding:0 14px;background:#fff;color:var(--blk)}
 input::placeholder{color:#5D666E;opacity:1}
@@ -49,7 +49,8 @@ input::placeholder{color:#5D666E;opacity:1}
 nav.main{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-weight:600}
 nav.main::-webkit-scrollbar{display:none}
 nav.main a{display:flex;align-items:center;min-height:48px;text-decoration:none}
-nav.main a:first-child{color:var(--penny)}
+nav.main a[aria-current]{box-shadow:inset 0 -4px var(--tag)}
+#navfinds{color:var(--penny)}
 .hero{background:var(--tag);color:var(--blk)}
 .hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:32px 64px;padding-block:44px 48px}
 .hero .say{flex:1 1 340px;min-width:0}
@@ -63,6 +64,7 @@ nav.main a:first-child{color:var(--penny)}
 .herotag::before{content:"";display:block;width:22px;height:22px;margin:0 auto 12px;border-radius:50%;background:var(--tag);box-shadow:inset 0 2px 3px rgba(70,55,0,.45)}
 .herotag span{display:block;font-weight:600}
 .herotag .big{font-size:clamp(84px,24vw,104px);font-weight:800;margin:8px 0 6px}
+.herotag .pic{display:grid;height:120px;margin-bottom:8px}
 .herotag .cut{margin-top:12px;padding-top:12px;border-top:2px dashed var(--blk);font-weight:400}
 .finds{background:var(--blk);color:#fff}
 .finds .wrap{padding-block:34px 36px}
@@ -88,8 +90,11 @@ select{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:6px
 .card::before{content:"";height:18px;background:var(--rail)}
 .finds .card::before{background:#59636C}
 .card>div{flex:1;display:flex;flex-direction:column;margin:0 9px;background:var(--card);border-radius:0 0 8px 8px;overflow:hidden;box-shadow:0 8px 16px rgba(20,23,26,.12)}
-.card .name{flex:1;display:flex;gap:14px;min-height:92px;padding:16px 18px;width:100%;border:0;background:none;text-align:left}
-.card svg{flex:none}
+.card .name{flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0 0 14px;width:100%;border:0;background:none;text-align:left}
+.pic{display:grid;place-items:center;background:#fff;color:#14171A;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.card .pic{height:190px;padding:12px;margin-bottom:12px}
+.card h3{padding:0 18px}
 .card h3{font-size:18px;font-weight:600;line-height:1.28}
 .pr{padding:12px 18px 14px;background:var(--tag);color:var(--blk);font-weight:600}
 .pr .big{font-size:62px}
@@ -98,6 +103,43 @@ select{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:6px
 .card .two{display:flex;gap:8px;padding:6px 10px 12px}
 .card .two .btn{min-height:46px;padding:0 14px}.card .two .btn:first-child{flex:1}
 .sample{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--blk);color:#fff;font-size:14px;font-weight:600}
+.online{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:14px}
+.on{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none}
+.on .pic{height:160px;padding:8px}
+.on div{flex:1;display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}
+.on h3{flex:1;font-size:16px;font-weight:600;line-height:1.28}
+.on .big{font-size:34px}
+.on em{font-style:normal;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.rec{padding:0;border:0;background:#fff;color:#14171A;text-align:left;border-radius:0 0 8px 8px;overflow:hidden;width:100%}
+.rec .pic{height:250px;padding:0}.rec .pic img{object-fit:cover;object-position:top}
+.rec span.t{display:block;padding:12px 16px 14px;font-weight:600}
+.page{padding-block:28px 56px}
+.page>h1{font-size:clamp(46px,7vw,68px);margin-bottom:8px}
+.page>h2{font-size:42px;margin:36px 0 12px}
+.cq{display:flex;gap:10px;max-width:640px;margin:18px 0}
+.cq input{flex:1;min-width:0;height:52px;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--blk)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.pick{display:flex;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:left;font-weight:600;line-height:1.25}
+.pick[aria-pressed=true]{border:3px solid var(--ink);padding:6px 12px 6px 6px}
+.pick .pic{flex:none;width:68px;height:68px;border-radius:5px;padding:3px}
+.vs{max-width:640px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.vs h2{font-size:25px;font-family:inherit;font-weight:600;letter-spacing:0;line-height:1.2;margin-bottom:10px}
+.vs p.l{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;border-top:1px solid var(--line)}
+.vs p.l strong{font-size:22px;white-space:nowrap}.vs p.l small{display:block;font-size:15px;color:var(--soft)}
+.vs p.hit{background:var(--tag);color:var(--blk);margin-inline:-20px;padding:6px 20px;border:0}.vs p.hit small{color:var(--blk)}
+.say2{margin-top:12px;font-weight:600}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.who>span{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--tag);color:var(--blk);font-size:40px}
+.who h1{font-size:46px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.stats p{padding:14px 16px;box-shadow:0 0 0 1px var(--line)}.stats strong{display:block;font-size:34px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.quick button{min-height:76px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:left;font-weight:600}
+.quick small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.set{max-width:640px}.set p{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;border-top:1px solid var(--line)}
+.lg{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:12px;border-radius:6px;background:#fff;color:#14171A;border:1px solid var(--line);font-weight:600;font-size:16px;overflow:hidden}
+.lg img{width:24px;height:24px;object-fit:contain}
+.dock [aria-current]{box-shadow:inset 0 4px var(--tag)}
 .held{display:grid;place-content:center;justify-items:center;gap:8px;min-height:100%;padding:28px 22px;text-align:center}
 .held strong{font-size:30px}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:32px 48px;margin-top:22px}
@@ -121,6 +163,7 @@ footer p{max-width:46em}
 .bigtag .big{font-size:clamp(88px,25vw,140px)}
 .bigtag .b{padding:16px 24px;background:#fff;border-top:2px dashed var(--blk)}
 .bigtag svg{display:block;width:100%;max-width:340px;height:70px;margin-bottom:6px}
+.bigtag .pic{height:300px;padding:16px}
 .more{flex:1 1 420px;min-width:0;padding-top:22px}
 .more h2{font-size:36px;margin-bottom:14px}
 .bar{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-bottom:14px}
@@ -142,11 +185,11 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
 .file:focus-within{outline:3px solid #1769E0;outline-offset:2px}
 @media(max-width:720px){
  #compare span{display:none}#compare{gap:5px;padding:8px 6px}#compare strong{font-size:13px;margin:0;width:min-content;line-height:1.1}#compare a{padding:0 8px;font-size:12px;white-space:nowrap}
- .top{gap:4px 6px}.logo{font-size:clamp(23px,7vw,28px)}.logo b{padding:3px 8px 5px 6px;gap:5px;margin-left:4px}.acts{margin-left:auto;gap:0}.acts button{padding:0 8px}.acts .hide{display:none}.acts .btn.dark{min-height:44px;padding:0 11px}
+ .top{gap:4px 6px}.logo{font-size:clamp(23px,7vw,28px)}.acts{margin-left:auto;gap:0}.acts button{padding:0 8px}.acts .hide{display:none}.acts .btn.dark{min-height:44px;padding:0 11px}
  .find{flex-basis:100%;order:3}
  .hero .wrap{padding-block:30px 40px}.hero p.lead{font-size:18px}
  .ghosts{grid-template-columns:1fr 1fr}.ghosts i:nth-child(n+3){display:none}.ghosts i{height:290px}
- .sec{padding-block:38px 18px}.sec h2,.share h2{font-size:44px}
+ .page{padding-block:20px 40px}.online{grid-template-columns:1fr 1fr;gap:10px}.on .pic{height:140px}.sec{padding-block:38px 18px}.sec h2,.share h2{font-size:44px}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:5;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
  .dock button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;padding:0;border:0;background:none;font-size:13px;font-weight:600}
@@ -167,38 +210,34 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
 
 <header>
 <div class="wrap top">
-<button class="logo big" data-do="home" aria-label="SavingsFor.me home">SavingsFor<b>.me</b></button>
+<button class="logo big" data-do="home" aria-label="SavingsFor.me home">SavingsFor<i aria-hidden="true"></i>Me</button>
 <div class="find"><input id="q" type="search" aria-label="Search deals by name" placeholder="Search deals"><button data-do="scan"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M11 8v8M14 8v8M17 8v8"/></svg>Scan</button></div>
 <div class="acts"><button data-do="dark" id="dark">Dark</button><button class="hide" data-do="saved" id="saved">Saved (0)</button><button class="btn dark" data-do="me" id="me">Join free</button></div>
 </div>
-<nav class="wrap main" aria-label="Main"><a href="#finds" id="navfinds">Member finds</a><a href="#clearance">Clearance</a><a href="#ads">Weekly ads</a><a href="#ads">Coupons</a><a href="#ads">Outlets</a><a href="#share">Share a find</a></nav>
+<nav class="wrap main" aria-label="Main"><a href="#/home">Home</a><a href="#/clearance">Clearance</a><a href="#/cheaper">Is it cheaper?</a><a href="#/home" data-to="finds" id="navfinds">Member finds</a><a href="#/home" data-to="ads">Weekly ads and coupons</a><a href="#/home" data-to="share">Share a find</a></nav>
 </header>
 
-<main id="home">
+<main id="home" data-page>
 <section class="hero"><div class="wrap">
 <div class="say"><h1 class="big">Know the price before you drive.</h1>
-<p class="lead">3,992 clearance items from 462 Home Depot stores, read the week of Dec 22, 2026. This demo shows eight of them.</p>
+<p class="lead">6,440 items at half price or less, seen at 1,076 Home Depot stores in the week to Dec 23, 2026. This demo shows eight of them.</p>
 <form class="row" id="zipform" novalidate><input class="zip" id="zip" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Your ZIP code" placeholder="ZIP code"><button class="btn">Find my stores</button></form>
 <p class="zipnote" id="zipnote" aria-live="polite"></p></div>
-<button class="herotag" data-do="open" data-id="lights"><span>12-pack 6 in. LED recessed lights</span><span class="big">$24.21</span><span>was <s>$186.68</s></span><span class="cut">Price at most of 75 stores. As low as $16.34. Read Dec 22.</span></button>
+<button class="herotag" data-do="open" data-id="lights" id="herotag"></button>
 </div></section>
 
 <section class="finds" id="finds"><div class="wrap" id="findsbox"></div></section>
 
-<section class="wrap sec" id="clearance">
-<div class="sechead"><h2 class="big">On the shelf now</h2><label class="row" style="font-weight:600">Sort by <select id="sort"><option value="stores">Most stores</option><option value="off">Biggest markdown</option><option value="low">Lowest price</option></select></label></div>
-<div class="chips" id="chips"></div>
-<div class="grid" id="grid"></div>
-<p id="none" hidden><span id="nonetext"></span> <button class="link" data-do="clear">Show everything</button></p>
-<p class="soft" style="margin-top:24px">A price is what the shelf said on the day it was read. It can change before you get there.</p>
-</section>
+<section class="wrap sec"><div class="sechead"><h2 class="big">On the shelf now</h2><a href="#/clearance" style="font-weight:600">See all clearance</a></div><div class="grid" id="top"></div></section>
+
+<section class="wrap sec"><h2 class="big">Online deals</h2><p class="soft" style="margin:8px 0 18px">From partner stores, shipped to you. Prices as listed Dec 23.</p><div class="online" data-online="6"></div></section>
 
 <section class="wrap sec" id="ads" style="padding-bottom:56px"><h2 class="big">Straight from the store</h2>
 <p class="soft" style="margin-top:8px">These open the store's or brand's own page. You may need to pick your store there.</p>
 <div class="lists">
-<div><h3>Weekly ads</h3><a href="https://www.target.com/help/articles/promotions-coupons/weekly-ad">Target</a><a href="https://www.shoprite.com/circulars">ShopRite</a><a href="https://www.aldi.us/store/aldi/pages/weekly-specials">ALDI</a><a href="https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp">Walgreens</a></div>
-<div><h3>Brand coupons</h3><a href="https://pgbrandsaver.com/savings-hub/">P&amp;G brandSAVER</a><a href="https://www.kellanovaus.com/us/en/promotions.html">Kellanova</a></div>
-<div><h3>Outlets and refurbished</h3><a href="https://www.apple.com/shop/refurbished">Apple refurbished</a><a href="https://www.dell.com/en-us/shop/outlet/lp/outlet-deals">Dell Outlet</a><a href="https://www.lenovo.com/us/outletus/en/">Lenovo Outlet</a></div>
+<div><h3>Weekly ads</h3><a href="https://www.target.com/help/articles/promotions-coupons/weekly-ad"><span class="lg" aria-hidden="true"><img src="https://www.target.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="T"></span>Target</a><a href="https://www.shoprite.com/circulars"><span class="lg" aria-hidden="true">S</span>ShopRite</a><a href="https://www.aldi.us/store/aldi/pages/weekly-specials"><span class="lg" aria-hidden="true"><img src="https://www.aldi.us/favicon.ico" alt="" loading="lazy" data-letter="A"></span>ALDI</a><a href="https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp"><span class="lg" aria-hidden="true"><img src="https://www.walgreens.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="W"></span>Walgreens</a></div>
+<div><h3>Brand coupons</h3><a href="https://pgbrandsaver.com/savings-hub/"><span class="lg" aria-hidden="true">P</span>P&amp;G brandSAVER</a><a href="https://www.kellanovaus.com/us/en/promotions.html"><span class="lg" aria-hidden="true">K</span>Kellanova</a></div>
+<div><h3>Outlets and refurbished</h3><a href="https://www.apple.com/shop/refurbished"><span class="lg" aria-hidden="true"><img src="https://www.apple.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="A"></span>Apple refurbished</a><a href="https://www.dell.com/en-us/shop/outlet/lp/outlet-deals"><span class="lg" aria-hidden="true"><img src="https://www.dell.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="D"></span>Dell Outlet</a><a href="https://www.lenovo.com/us/outletus/en/"><span class="lg" aria-hidden="true"><img src="https://www.lenovo.com/favicon.ico" alt="" loading="lazy" data-letter="L"></span>Lenovo Outlet</a></div>
 </div></section>
 
 <section class="share" id="share"><div class="wrap">
@@ -206,49 +245,82 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
 <div><h3 style="font-size:21px">Your rank grows as finds check out</h3><ol class="ranks"><li style="--c:#FFD60A"><strong>Scout</strong><span class="soft">Start</span></li><li style="--c:#E0B400"><strong>Tracker</strong><span class="soft">25 XP</span></li><li style="--c:#A98500"><strong>Hunter</strong><span class="soft">75 XP</span></li><li style="--c:#6E5700"><strong>Pathfinder</strong><span class="soft">150 XP</span></li></ol></div>
 </div></section>
 </main>
-<main id="item" class="wrap item" hidden></main>
+<main id="clearance" class="wrap page" data-page hidden>
+<h1 class="big">Clearance</h1>
+<p class="soft" style="margin-bottom:22px">Home Depot shelves first, then online deals from partner stores.</p>
+<div class="sechead"><h2 class="big">On the shelf</h2><label class="row" style="font-weight:600">Sort by <select id="sort"><option value="stores">Most stores</option><option value="off">Biggest markdown</option><option value="low">Lowest price</option></select></label></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<p id="none" hidden><span id="nonetext"></span> <button class="link" data-do="clear">Show everything</button></p>
+<p class="soft" style="margin-top:24px">A price is what the shelf said on the day it was read. It can change before you get there.</p>
 
-<footer><div class="wrap"><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot or any other store named here.</p><button class="link" data-do="reset">Start the demo over</button></div></footer>
+<h2 class="big">Online deals from partner stores</h2><p class="soft" style="margin-bottom:16px">Shipped to you. "Was" is the store's own regular price. Prices as listed Dec 23.</p><div class="online" data-online="6"></div>
+</main>
+
+<main id="cheaper" class="wrap page" data-page hidden>
+<h1 class="big">Is it cheaper?</h1><p>Pick an item to see what shelves charge, then check it against the price in front of you.</p>
+<div class="cq"><input id="cq" type="search" aria-label="Item to compare" placeholder="Item name"><button class="btn dark" data-do="scan">Scan</button></div>
+<div class="picks" id="picks"></div><div id="vs" aria-live="polite"></div>
+</main>
+<main id="me-page" class="wrap page" data-page hidden></main>
+<main id="item" class="wrap item" data-page hidden></main>
+
+<footer><div class="wrap"><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere. Product photos, store logos and receipts load from their own picture servers. Names and logos belong to their owners. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot, Amazon or any other store named here.</p><button class="link" data-do="reset">Start the demo over</button></div></footer>
 
 <nav class="dock" aria-label="Quick actions">
-<button data-do="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
-<button data-do="finds"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3h8v8L11 21z"/><circle cx="17" cy="7" r="1.4"/></svg>Finds</button>
+<button data-do="home" data-tab="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+<button data-do="tab" data-id="clearance" data-tab="clearance"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3h8v8L11 21z"/><circle cx="17" cy="7" r="1.4"/></svg>Clearance</button>
 <button class="scan" data-do="scan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M11 8v8M14 8v8M17 8v8"/></svg>Scan</button>
-<button data-do="saved"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span id="docksaved">Saved</span></button>
-<button data-do="me"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7"/></svg>Me</button>
+<button data-do="tab" data-id="cheaper" data-tab="cheaper"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M7 21h10M4 7h16M4 7l-2 7h6L6 7M18 7l-2 7h6l-2-7"/></svg>Cheaper?</button>
+<button data-do="tab" data-id="me" data-tab="me"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7"/></svg>Me</button>
 </nav>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="sheet" id="sheet"></div></dialog>
 
 <script>
 const D=[
-{id:'lights',name:'12-pack 6 in. LED recessed lights',dept:'Lighting',low:1634,now:2421,was:18668,stores:75,since:'Dec 6',art:'M8 20h48M14 20c0 12 8 20 18 20s18-8 18-20M24 20c0 5 3 9 8 9s8-4 8-9M20 48l-3 7M32 49v8M44 48l3 7'},
-{id:'faucet',name:'Paige pull-down kitchen faucet, stainless steel',dept:'Kitchen and bath',low:2500,now:7425,was:16500,stores:84,since:'Nov 25',art:'M18 56V24c0-9 6-16 14-16s14 7 14 16v6M41 30h10l2 10H39zM10 56h16M18 38l-9-5M46 46v3M46 54v2'},
-{id:'microwave',name:'Countertop microwave, 0.9 cu. ft., black',dept:'Appliances',low:4499,now:4499,was:9344,stores:138,since:'Dec 6',art:'M6 16h52v32H6zM12 22h30v20H12zM49 24h3M49 31h3M49 38h3M12 48v4M52 48v4M17 37l8-9M25 38l8-9'},
-{id:'garden',name:'Elevated garden bed with storage shelf, brown vinyl',dept:'Outdoor',low:3725,now:4299,was:14900,stores:89,since:'Dec 16',art:'M8 26h48v12H8zM12 38v18M52 38v18M12 49h40M20 26c0-7-3-10-8-11M20 26c0-8 3-11 8-12M42 26v-9M42 19c-5 0-7-3-7-7 5 0 7 3 7 7zM42 17c4 0 7-2 7-6-4 0-7 2-7 6z'},
-{id:'grinder',name:'ATOMIC 20V MAX extended reach die grinder, tool only',dept:'Tools',low:17450,now:17450,was:34900,stores:183,since:'Dec 16',art:'M6 27h14l4-3h20v16H24l-4-3H6zM6 27v10M2 32h4M44 27h7v10h-7M51 22h9v20h-9zM27 40l5 7h9'},
-{id:'vacuum',name:'ONE+ HP 18V cordless pet stick vacuum kit',dept:'Appliances',low:12900,now:12900,was:27900,stores:73,since:'Dec 21',art:'M44 6h8v7M48 8L38 24M32 20l13 8-7 12-13-8zM30 36L18 52M6 52h22v6H6z'},
-{id:'cover',name:'Kamado grill cover, 18 in.',dept:'Outdoor',low:1011,now:1516,was:4493,stores:365,since:'Dec 7',art:'M27 10h10v5M27 10v5M14 48c-3-20 5-33 18-33s21 13 18 33zM14 48l-2 8h40l-2-8M24 24c-3 6-4 14-3 24M40 24c3 6 4 14 3 24'},
-{id:'doormat',name:'Three Trees coir doormat, 18 in. x 30 in.',dept:'Holiday',low:640,now:640,was:1288,stores:183,since:'Dec 14',art:'M4 16h56v34H4zM17 23l-6 14h12zM32 20l-7 17h14zM47 23l-6 14h12zM17 37v5M32 37v6M47 37v5'}];
+{id:'lights',name:'12-pack 6 in. LED recessed lights',dept:'Lighting',low:1634,now:2421,was:18668,stores:165,since:'Dec 6',pic:'6a2f9b44-cf2b-42f1-b39d-260e1bf00948',art:'M8 20h48M14 20c0 12 8 20 18 20s18-8 18-20M24 20c0 5 3 9 8 9s8-4 8-9M20 48l-3 7M32 49v8M44 48l3 7'},
+{id:'faucet',name:'Paige pull-down kitchen faucet, stainless steel',dept:'Kitchen and bath',low:2475,now:3712,was:16500,stores:203,since:'Nov 25',pic:'0c777e21-ac49-4a13-8f94-7ad5ba11f435',art:'M18 56V24c0-9 6-16 14-16s14 7 14 16v6M41 30h10l2 10H39zM10 56h16M18 38l-9-5M46 46v3M46 54v2'},
+{id:'microwave',name:'Countertop microwave, 0.9 cu. ft., black',dept:'Appliances',low:4499,now:4499,was:9344,stores:303,since:'Dec 6',pic:'6d76c72c-a6bd-4164-bbc8-3b46876d56b8',art:'M6 16h52v32H6zM12 22h30v20H12zM49 24h3M49 31h3M49 38h3M12 48v4M52 48v4M17 37l8-9M25 38l8-9'},
+{id:'garden',name:'Elevated garden bed with storage shelf, brown vinyl',dept:'Outdoor',low:3725,now:4299,was:14900,stores:292,since:'Nov 25',pic:'1c11e140-3a21-4682-9f12-f2ab737d01bf',art:'M8 26h48v12H8zM12 38v18M52 38v18M12 49h40M20 26c0-7-3-10-8-11M20 26c0-8 3-11 8-12M42 26v-9M42 19c-5 0-7-3-7-7 5 0 7 3 7 7zM42 17c4 0 7-2 7-6-4 0-7 2-7 6z'},
+{id:'grinder',name:'ATOMIC 20V MAX extended reach die grinder, tool only',dept:'Tools',low:17450,now:17450,was:34900,stores:436,since:'Dec 16',pic:'839256a2-7b8e-4c16-803a-79e219290622',art:'M6 27h14l4-3h20v16H24l-4-3H6zM6 27v10M2 32h4M44 27h7v10h-7M51 22h9v20h-9zM27 40l5 7h9'},
+{id:'vacuum',name:'ONE+ HP 18V cordless pet stick vacuum kit',dept:'Appliances',low:12900,now:12900,was:27900,stores:143,since:'Dec 21',pic:'98132532-80b5-452a-b7cf-c100b058225d',art:'M44 6h8v7M48 8L38 24M32 20l13 8-7 12-13-8zM30 36L18 52M6 52h22v6H6z'},
+{id:'cover',name:'Kamado grill cover, 18 in.',dept:'Outdoor',low:1011,now:1516,was:4493,stores:884,since:'Dec 7',pic:'806034f0-5d29-4ba2-aa8d-f252d8936f2b',art:'M27 10h10v5M27 10v5M14 48c-3-20 5-33 18-33s21 13 18 33zM14 48l-2 8h40l-2-8M24 24c-3 6-4 14-3 24M40 24c3 6 4 14 3 24'},
+{id:'doormat',name:'Three Trees coir doormat, 18 in. x 30 in.',dept:'Holiday',low:640,now:640,was:1288,stores:427,since:'Dec 14',pic:'85d7ed91-f9db-4e58-81ca-d8c774c34342',art:'M4 16h56v34H4zM17 23l-6 14h12zM32 20l-7 17h14zM47 23l-6 14h12zM17 37v5M32 37v6M47 37v5'}];
+// Online deals from partner stores: [picture id, store, name, price, store's regular price, store page]
+const O=[
+['e9f79974-8f59-40c7-aded-fffe2e26c7cc','Best Choice Products','Square solar LED patio umbrella, 9 ft, sky blue',5999,19299,'https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372289722'],
+['e3aecb49-b905-4ecb-8569-b5133ce0b4c1','ProtoArc','Flexer Pro office chair',12999,39999,'https://www.protoarc.com/products/flexer-pro-ergonomic-chair'],
+['53bec503-9365-4644-827a-72d0b7b33f5a','Tiny Land','Doctor kit for kids',1999,5999,'https://www.tinylandus.com/products/doctor-kit-for-kids'],
+['64f6ef0e-b64c-4500-bcd9-e6bf536c6925','Best Choice Products','Cast-iron Dutch oven with handles, 6 qt',3499,8699,'https://bestchoiceproducts.com/products/6qt-enameled-cast-iron-dutch-oven-kitchen-cookware-w-side-handles'],
+['ea9d6eaa-6062-4793-846b-449509a5b746','Dreame','Mira Mop Essential cordless electric mop',6999,14999,'https://vacuummop.dreametech.com/products/mira-mop-essential-cordless-electric-mop-app-only'],
+['867f7ce6-8cdc-43ef-b003-4a2ac2c3b9e7','Best Choice Products','3-piece bistro set, glass table, yellow',7499,17199,'https://bestchoiceproducts.com/products/3-piece-bistro-set-w-glass-table-2-foldable-chairs?variant=44422062178490']];
+// Pictures come from the same places Penny Clearance uses. A picture identifies the item; it is not proof of price or stock.
+const API='https://thtliteakxkqkcejncpm.supabase.co',KEYPUB='sb_publishable_pIcfSGKg_X1zUV9zMj4yBw_h--t9LEa';
+const PIC={item:(x,n)=>`https://images.thdstatic.com/productImages/${x.pic}/svn/item-64_${n}.jpg`,online:id=>`${API}/functions/v1/public-offer-image?offer_id=${id}&size=thumb`,receipt:(id,n)=>`${API}/functions/v1/public-proof-image?evidence_id=${id}&size=${n}`};
 const BARS='M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h2v40h-2zM24 0h3v40h-3zM28 0h1v40h-1zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM49 0h2v40h-2zM54 0h3v40h-3zM58 0h3v40h-3zM62 0h2v40h-2zM65 0h1v40h-1zM69 0h2v40h-2zM72 0h3v40h-3zM76 0h1v40h-1zM80 0h2v40h-2zM83 0h1v40h-1zM87 0h1v40h-1zM89 0h1v40h-1zM92 0h2v40h-2zM98 0h2v40h-2zM103 0h3v40h-3zM107 0h1v40h-1zM109 0h2v40h-2z',BARW=121;
 const $=i=>document.getElementById(i),money=c=>'$'+(c/100).toFixed(2),off=x=>Math.floor((1-x.now/x.was)*100);
 const KEY='sfm-demo-d',fresh=()=>({member:false,penny:false,asked:false,saved:[],zip:'',dark:null});
 let S=fresh();try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}
-let dept='All',onlySaved=false,openId='',back=0,photo='';
+let dept='All',openId='',page='home',vsId='',photo='',rec=null;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const art=(p,n=68)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const pic=(x,n=300)=>`<span class="pic"><img src="${PIC.item(x,n)}" alt="" loading="lazy" decoding="async" data-art="${x.id}"></span>`;
 const has=id=>S.saved.includes(id);
 
-function card(x){return `<article class="card"><div><button class="name" data-do="open" data-id="${x.id}">${art(x.art)}<h3>${x.name}</h3></button>
+function card(x){return `<article class="card"><div><button class="name" data-do="open" data-id="${x.id}">${pic(x)}<h3>${x.name}</h3></button>
 <div class="pr"><div class="big">${money(x.now)}</div><p><span>was <s>${money(x.was)}</s></span><span>${off(x)}% off</span></p></div>
-<p class="meta soft">${x.stores} stores. Read Dec 22.</p>
+<p class="meta soft">${x.stores} stores. Read Dec 23.</p>
 <div class="two"><button class="btn dark" data-do="open" data-id="${x.id}" aria-label="See ${x.name}">See item</button><button class="btn" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}" aria-label="${has(x.id)?'Remove':'Save'} ${x.name}">${has(x.id)?'Saved':'Save'}</button></div></div></article>`}
 
+const hero=()=>{const x=D[0];return `${pic(x)}<span>${x.name}</span><span class="big">${money(x.now)}</span><span>was <s>${money(x.was)}</s></span><span class="cut">Price at most of ${x.stores} stores. As low as ${money(x.low)}. Read Dec 23.</span>`};
 function drawGrid(){
  const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),by=$('sort').value;
- const list=D.filter(x=>(dept==='All'||x.dept===dept)&&(!onlySaved||has(x.id))&&w.every(t=>x.name.toLowerCase().includes(t)))
+ $('top').innerHTML=['cover','microwave','faucet','garden'].map(i=>card(D.find(x=>x.id===i))).join('');
+ const list=D.filter(x=>(dept==='All'||x.dept===dept)&&w.every(t=>x.name.toLowerCase().includes(t)))
   .sort({stores:(a,b)=>b.stores-a.stores,off:(a,b)=>a.now/a.was-b.now/b.was,low:(a,b)=>a.now-b.now}[by]);
  $('grid').innerHTML=list.map(card).join('');
- $('none').hidden=!!list.length;$('nonetext').textContent=onlySaved?'Nothing saved here yet.':'Nothing on this shelf matches.';
+ $('none').hidden=!!list.length;$('nonetext').textContent='Nothing on this shelf matches.';
  $('chips').innerHTML=['All',...new Set(D.map(x=>x.dept))].map(n=>`<button data-do="dept" data-id="${n}" aria-pressed="${n===dept}">${n}</button>`).join('');
 }
 // Signed out, the shapes below are empty boxes. There is no hidden item data behind the blur.
@@ -257,72 +329,130 @@ function drawFinds(){
  $('findsbox').innerHTML=!S.member?`<h2 class="big">Member finds</h2><p class="intro">Our deepest markdowns are for members. Joining is free.</p>
 <div class="shelf"><div class="ghosts" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="gate"><div><strong class="big">Up to 99% off</strong><p>Join free, then choose if you want to see them.</p><button class="btn penny" data-do="join">Join free to unlock</button></div></div></div>`
  :!S.penny?`<h2 class="big">Penny Deals</h2><p class="intro">Some clearance keeps dropping until it rings up for a penny. Stores often pull these items, so a find is a lead, not a promise. Do you want to see them?</p><button class="btn penny" data-do="opt">Turn on Penny Deals</button>`
- :`<h2 class="big">Penny Deals</h2><p class="intro">These are made-up examples so you can see the layout. Real finds will need a real account.</p><div class="grid">${[['Sample ceiling fan','Receipt checked','M32 8v14M20 26h24l-4 10H24zM20 30H4l4-8zM44 30h16l-4-8zM32 36v10'],['Sample tile pack','Shelf photo','M8 8h22v22H8zM34 8h22v22H34zM8 34h22v22H8zM34 34h22v22H34z'],['Sample paint tray','Needs a second check','M8 20h48l-6 28H14zM14 34h36M44 20l8-12']].map(([n,p,a])=>`<article class="card"><div><div class="name">${art(a)}<div><span class="sample">Sample</span><h3>${n}</h3></div></div><div class="pr"><div class="big">$0.01</div><p><span>${p}</span></p></div><p class="meta soft" style="padding-bottom:16px">${S.zip?`Stores near ${S.zip} will show here.`:'Add your ZIP to see stores.'}</p></div></article>`).join('')}<article class="card"><div><div class="held"><strong class="big">Locked for Scouts</strong><p>New finds open to higher ranks first. Scouts see them after 72 hours.</p><button class="link" data-do="me">See my rank</button></div></div></article></div><button class="link" style="margin-top:14px" data-do="optout">Turn off Penny Deals</button>`;
+ :`<h2 class="big">Penny Deals</h2><p class="intro">Receipts hunters sent in. Every line but the item is blurred. Stores often pull these, so check yours before you drive.</p>${rec===null?'<p>Loading receipts…</p>':!rec.length?'<p>Receipts could not load just now. <button class="link" data-do="retry">Try again</button></p>':''}<div class="grid">${(rec||[]).map((x,i)=>`<article class="card"><div style="background:#fff"><button class="rec" data-do="receipt" data-id="${i}"><span class="pic"><img src="${PIC.receipt(x.id,'thumb')}" alt="Receipt, other lines blurred" loading="lazy" data-letter="Receipt photo unavailable"></span><span class="t">${esc(x.name)}<br><span style="font-weight:400">Rang up at ${money(x.c)}, ${x.on}. ${esc(x.shop)}</span></span></button></div></article>`).join('')}<article class="card"><div><div class="held"><strong class="big">Locked for Scouts</strong><p>New finds open to higher ranks first. Scouts see them after 72 hours.</p><button class="link" data-do="tab" data-id="me">See my rank</button></div></div></article></div><button class="link" style="margin-top:14px" data-do="optout">Turn off Penny Deals</button>`;
+ if(S.member&&S.penny&&rec===null)loadReceipts();
+}
+// Nothing about a penny find is in this file. Receipts are asked for only after a member turns them on.
+let asking=false;
+async function loadReceipts(){
+ if(asking)return;asking=true;
+ try{const r=await fetch(API+'/rest/v1/rpc/penny_proof_finds_v1',{method:'POST',headers:{apikey:KEYPUB,'Content-Type':'application/json'},body:'{"p_limit":7,"p_offset":0}',signal:AbortSignal.timeout?.(12000)});
+  rec=(r.ok?await r.json():[]).filter(x=>/^[0-9a-f-]{36}$/i.test(x.public_evidence_id)&&Number.isFinite(x.price_cents)).map(x=>({id:x.public_evidence_id,name:x.product_name||'Item',c:x.price_cents,shop:x.retailer_name||'',on:new Date(x.observed_at).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}));
+ }catch{rec=[]}
+ asking=false;drawFinds()
 }
 function drawItem(){
- const x=D.find(d=>d.id===openId);$('home').hidden=!!x;$('item').hidden=!x;if(!x)return;
+ const x=D.find(d=>d.id===openId);if(!x)return;
  const pct=c=>(c/x.was*100).toFixed(1)+'%';
- $('item').innerHTML=`<button class="link" data-do="back">Back to the shelf</button><div class="rail"></div><div class="cols"><section class="bigtag"><div class="a"><h1 tabindex="-1" id="ih">${x.name}</h1><div class="big">${money(x.now)}</div><p class="row" style="gap:4px 22px;margin-top:12px;font-size:20px;font-weight:600"><span>was <s>${money(x.was)}</s></span><span>${off(x)}% off</span></p></div>
+ $('item').innerHTML=`<button class="link" data-do="back">Back to the shelf</button><div class="rail"></div><div class="cols"><section class="bigtag">${pic(x,600)}<div class="a"><h1 tabindex="-1" id="ih">${x.name}</h1><div class="big">${money(x.now)}</div><p class="row" style="gap:4px 22px;margin-top:12px;font-size:20px;font-weight:600"><span>was <s>${money(x.was)}</s></span><span>${off(x)}% off</span></p></div>
 <div class="b">${S.member?`<svg role="img" aria-label="Sample barcode" viewBox="0 0 ${BARW} 40" preserveAspectRatio="none"><path d="${BARS}"/></svg><p style="font-weight:600">Sample barcode, not this item's SKU</p>`:`<p style="font-weight:600">The SKU and barcode are for members.</p><button class="link" data-do="join">Join free</button>`}</div></section>
 <div class="more"><h2 class="big">How far it dropped</h2>
 <div class="bar"><span>Regular price</span><span>${money(x.was)}</span><i style="--w:100%;background:var(--soft)"></i></div><div class="bar"><span>Most stores</span><span>${money(x.now)}</span><i style="--w:${pct(x.now)}"></i></div><div class="bar"><span>Lowest store</span><span>${money(x.low)}</span><i style="--w:${pct(x.low)}"></i></div>
-<p class="soft" style="margin-bottom:26px">First seen on clearance ${x.since}. Last read Dec 22.</p>
+<p class="soft" style="margin-bottom:26px">First seen on clearance ${x.since}. Last read Dec 23.</p>
 <h2 class="big">On the shelf at ${x.stores} stores</h2>
 ${S.member&&S.zip?`<p style="margin-bottom:10px"><span class="sample">Sample</span> Stores near ${S.zip} will list here.</p><div class="stores"><p><span>Sample store 1</span><span>2 miles</span></p><p><span>Sample store 2</span><span>5 miles</span></p></div>`:`<p style="margin-bottom:16px">${S.member?'Add your ZIP to see which stores near you have it.':'A free account shows which stores near you have it.'}</p>`}
-<div class="row">${S.member?(S.zip?'':'<button class="btn dark" data-do="gozip">Add my ZIP</button>'):'<button class="btn dark" data-do="join">See stores near me</button>'}<button class="btn" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}">${has(x.id)?'Saved':'Save'}</button></div></div></div>`;
+<div class="row">${S.member?(S.zip?'':'<button class="btn dark" data-do="gozip">Add my ZIP</button>'):'<button class="btn dark" data-do="join">See stores near me</button>'}<button class="btn" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}">${has(x.id)?'Saved':'Save'}</button><button class="btn" data-do="vs" data-id="${x.id}">Is it cheaper?</button></div></div></div>`;
 }
+function drawOnline(){
+ document.querySelectorAll('[data-online]').forEach(n=>n.innerHTML=O.slice(0,+n.dataset.online).map(([id,shop,name,c,w,u])=>`<a class="on" href="${u}" target="_blank" rel="noopener noreferrer"><span class="pic"><img src="${PIC.online(id)}" alt="" loading="lazy" data-letter="${shop}"></span><div><span class="soft">${shop}</span><h3>${name}</h3><span class="big">${money(c)}</span><span>was <s>${money(w)}</s></span><em>Shop at store</em></div></a>`).join(''));
+}
+const amz=t=>`https://www.amazon.com/s?k=${encodeURIComponent(t)}`;
+const amzLine=t=>`<p class="l"><span>Amazon<small>We have not checked this price.</small></span><a class="btn" style="display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none" href="${amz(t)}" target="_blank" rel="noopener noreferrer">Check Amazon</a></p>`;
+function drawVs(){
+ const t=$('cq').value.trim(),w=t.toLowerCase().split(/\s+/).filter(Boolean),list=D.filter(x=>w.every(k=>x.name.toLowerCase().includes(k))),x=list.find(d=>d.id===vsId);
+ $('picks').innerHTML=list.map(d=>`<button class="pick" data-do="pick" data-id="${d.id}" aria-pressed="${d.id===vsId}">${pic(d)}<span>${d.name}</span></button>`).join('');
+ $('vs').innerHTML=x?`<section class="vs"><h2 id="vsh" tabindex="-1">${x.name}</h2><p class="l hit"><span>Home Depot shelf<small>Most of ${x.stores} stores, read Dec 23</small></span><strong>${money(x.now)}</strong></p><p class="l"><span>Lowest shelf price</span><strong>${money(x.low)}</strong></p><p class="l"><span>Home Depot regular price</span><strong>${money(x.was)}</strong></p>${amzLine(x.name)}<label style="display:block;margin-top:14px;font-weight:600">The price in front of you<br><input class="zip" id="mine" inputmode="decimal" autocomplete="off" placeholder="$" style="margin-top:6px"></label><p class="say2" id="verdict" aria-live="polite"></p></section>`
+ :!list.length?`<section class="vs"><h2>No shelf price for "${esc(t)}" in this demo</h2>${amzLine(t)}</section>`:'';
+}
+function drawMe(){
+ $('me-page').innerHTML=!S.member?`<h1 class="big">Me</h1><p style="max-width:34em;margin-bottom:18px">Join free to track items, see which stores near you have them, share receipts and choose whether to see Penny Deals.</p><button class="btn tag" data-do="join">Join free</button>`
+ :`<div class="who"><span class="big" aria-hidden="true">S</span><div><h1 class="big">Demo member</h1><p>Scout, 0 XP. 25 XP makes you a Tracker.</p></div></div>
+<div class="stats">${[['Finds shared',0],['Reward points',0],['Finds checked',0],['Tracked items',S.saved.length]].map(([n,v])=>`<p><strong class="big">${v}</strong>${n}</p>`).join('')}</div>
+<h2 class="big">Track list</h2>${S.saved.length?`<div class="picks">${D.filter(x=>has(x.id)).map(x=>`<button class="pick" data-do="open" data-id="${x.id}">${pic(x)}<span>${x.name}<br>${money(x.now)}</span></button>`).join('')}</div>`:'<p>Tap Save on any item and it shows up here. <a href="#/clearance">Browse clearance</a></p>'}
+<h2 class="big">Quick actions</h2><div class="quick"><button data-do="scan">Share a find<small>Barcode, shelf or receipt</small></button><button data-do="info" data-id="proofs">My receipts<small>What you sent in</small></button><button data-do="info" data-id="inbox">Messages<small>Inbox and support</small></button><button data-do="info" data-id="guide">Field guide<small>How penny hunting works</small></button></div>
+<h2 class="big">Your rank</h2>${document.querySelector('#share .ranks').outerHTML}
+<h2 class="big">Settings</h2><div class="set"><p><span>Penny Deals are ${S.penny?'on':'off'}</span><button class="btn" data-do="${S.penny?'optout':'opt'}">${S.penny?'Turn off':'Turn on'}</button></p><p><span>${S.zip?'ZIP: '+S.zip:'No ZIP yet'}</span><button class="btn" data-do="gozip">${S.zip?'Change':'Add ZIP'}</button></p><p><span>Demo account</span><button class="btn" data-do="reset">Sign out</button></p></div>`;
+}
+// Each part of the site has its own address, so the phone's back button works.
+const PAGES={home:'home',clearance:'clearance',cheaper:'cheaper',me:'me-page',item:'item'},pos={};let fwd=false,to='';
+function route(){
+ const [p,id]=location.hash.replace(/^#\/?/,'').split('/'),was=page+openId;pos[was]=lastY;
+ page=PAGES[p]?p:'home';openId=page==='item'&&D.some(x=>x.id===id)?id:'';if(page==='item'&&!openId)page='home';
+ document.querySelectorAll('[data-page]').forEach(m=>m.hidden=m.id!==PAGES[page]);
+ const tab=page==='item'?'clearance':page;
+ document.querySelectorAll('.dock [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.querySelectorAll('nav.main a').forEach(a=>!a.dataset.to&&a.hash==='#/'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ draw();
+ if(to)$(to).scrollIntoView();else scrollTo({top:fwd?0:pos[page+openId]||0,behavior:'instant'});
+ if(openId&&fwd)$('ih').focus({preventScroll:true});
+ fwd=false;to='';lastY=scrollY;
+}
+let lastY=0,moved=false;history.scrollRestoration='manual';addEventListener('scroll',()=>lastY=scrollY,{passive:true});
+function nav(h,sec=''){fwd=true;to=sec;h='#/'+h;if((location.hash||'#/home')!==h){moved=true;history.pushState(null,'',h)}route()}
+addEventListener('popstate',route);
 function draw(){
  const dark=S.dark??matchMedia('(prefers-color-scheme:dark)').matches;
  document.documentElement.dataset.dark=dark?'on':'off';$('dark').textContent=dark?'Light':'Dark';
- $('saved').textContent=`Saved (${S.saved.length})`;$('docksaved').textContent=S.saved.length?`Saved ${S.saved.length}`:'Saved';
- $('me').textContent=S.member?'Account':'Join free';
- drawFinds();drawGrid();drawItem();keep();
+ $('saved').textContent=`Saved (${S.saved.length})`;
+ $('me').textContent=S.member?'Me':'Join free';
+ $('herotag').innerHTML=hero();drawFinds();drawGrid();drawItem();drawVs();drawMe();keep();
 }
 const dlg=$('dlg');
 function sheet(html){$('sheet').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const SH={
  join:()=>`<h2 class="big" id="dlgh">Join free</h2><p>Members get store lists, SKUs and barcodes, saved items and the choice to see Penny Deals.</p><p class="soft">This is a demo, so there is no email or password to enter.</p><button class="btn tag" data-do="joined">Continue as a demo member</button><button class="btn" data-do="close">Not now</button>`,
  ask:()=>`<h2 class="big" id="dlgh">You're in. See Penny Deals?</h2><p>These are clearance items that rang up for a penny. Stores often pull them, so not every trip pays off.</p><p>You can change this any time in your account.</p><button class="btn penny" data-do="opt">Yes, turn them on</button><button class="btn" data-do="close">No thanks</button>`,
- me:()=>`<h2 class="big" id="dlgh">Demo member</h2><p>Rank: Scout, 0 XP. Reach 25 XP to become a Tracker.</p><div class="line"><span>Penny Deals</span><button class="btn" data-do="${S.penny?'optout':'opt'}">${S.penny?'Turn off':'Turn on'}</button></div><div class="line"><span>Saved items: ${S.saved.length}</span><button class="btn" data-do="saved">View</button></div><div class="line" style="margin-bottom:14px"><span>${S.zip?'ZIP: '+S.zip:'No ZIP yet'}</span><button class="btn" data-do="gozip">${S.zip?'Change':'Add'}</button></div><button class="btn" data-do="reset">Sign out</button><button class="btn dark" data-do="close">Close</button>`,
+ proofs:()=>`<h2 class="big" id="dlgh">My receipts</h2><p>Nothing sent in yet. When you share a find, its receipt and status show here.</p><button class="btn tag" data-do="scan">Share a find</button><button class="btn" data-do="close">Close</button>`,
+ inbox:()=>`<h2 class="big" id="dlgh">Messages</h2><p>No messages. Replies, alerts on tracked items and support tickets will arrive here.</p><button class="btn" data-do="close">Close</button>`,
+ guide:()=>`<h2 class="big" id="dlgh">Field guide</h2><p><strong>What is a penny item?</strong> Clearance a store has finished selling. If one is still on the shelf, it can ring up for a penny.</p><p><strong>Is it a sure thing?</strong> No. Stores often pull them first, and a cashier can decline the sale.</p><p><strong>What helps other hunters?</strong> A clear photo of the receipt line and the barcode.</p><button class="btn" data-do="close">Close</button>`,
  scan:()=>`<h2 class="big" id="dlgh">${photo?'Nice shot':'Scan or add a photo'}</h2>${photo?`<img src="${photo}" alt="The photo you picked"><p>On the real site we would read the barcode or receipt now. In this demo the photo stays on your phone.</p>`:'<p>Point your camera at a barcode, a shelf tag or a receipt.</p>'}<label class="btn tag file">${photo?'Try another photo':'Open camera or photos'}<input type="file" accept="image/*" id="file"></label><button class="btn" data-do="close">Close</button>`
 };
-const go=id=>{openId='';drawItem();$(id).scrollIntoView()};
 const DO={
- home(){openId='';onlySaved=false;dept='All';$('q').value='';draw();scrollTo(0,0)},
- back(){openId='';drawItem();scrollTo({top:back,behavior:'instant'})},
- open(id){if(!openId)back=scrollY;openId=id;drawItem();scrollTo({top:0,behavior:'instant'});$('ih').focus({preventScroll:true})},
+ home(){dept='All';$('q').value='';nav('home')},
+ back(){moved?history.back():nav('clearance')},
+ tab(id){if(dlg.open)dlg.close();nav(id)},
+ open(id){nav('item/'+id)},
  save(id){S.saved=has(id)?S.saved.filter(i=>i!==id):[...S.saved,id];draw()},
  dept(id){dept=id;drawGrid()},
- clear(){dept='All';onlySaved=false;$('q').value='';drawGrid()},
- saved(){dlg.close();onlySaved=true;dept='All';$('q').value='';drawGrid();go('clearance')},
+ clear(){dept='All';$('q').value='';drawGrid()},
+ saved(){nav('me')},
+ vs(id){vsId=id;$('cq').value='';nav('cheaper');requestAnimationFrame(()=>setTimeout(()=>$('vs').scrollIntoView({block:'center'}),60))},
+ pick(id){vsId=id;drawVs();$('vs').scrollIntoView({block:'nearest'});$('vsh').focus({preventScroll:true})},
  dark(){S.dark=document.documentElement.dataset.dark!=='on';draw()},
- finds(){go('finds')},
+ info(id){sheet(SH[id]())},
+ retry(){rec=null;drawFinds()},
+ receipt(i){const x=rec[i];sheet(`<h2 class="big" id="dlgh">${money(x.c)}</h2><p>${esc(x.name)}, ${x.on}</p><img style="max-height:60dvh" src="${PIC.receipt(x.id,'display')}" alt="Receipt for ${esc(x.name)}, other lines blurred"><button class="btn" data-do="close">Close</button>`)},
  join(){sheet(SH.join())},
  joined(){S.member=true;draw();sheet(SH.ask())},
- opt(){S.penny=true;draw();dlg.close();go('finds')},
- optout(){S.penny=false;draw();if(dlg.open)sheet(SH.me())},
- me(){sheet(S.member?SH.me():SH.join())},
+ opt(){S.penny=true;dlg.close();nav('home','finds')},
+ optout(){S.penny=false;draw()},
+ me(){S.member?nav('me'):sheet(SH.join())},
  scan(){photo='';sheet(SH.scan())},
- gozip(){dlg.close();openId='';drawItem();scrollTo(0,0);$('zip').focus({preventScroll:true})},
- reset(){S=fresh();if(dlg.open)dlg.close();DO.home()},
+ gozip(){nav('home');setTimeout(()=>$('zip').focus({preventScroll:true}),80)},
+ reset(){S=fresh();vsId='';if(dlg.open)dlg.close();DO.home()},
  close(){dlg.close()}
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do]');
  if(b){const f=b.dataset.do,id=b.dataset.id;DO[f](id);
   if(f==='save'||f==='dept')[...document.querySelectorAll(`[data-do="${f}"]`)].find(n=>n.dataset.id===id&&n.offsetParent)?.focus({preventScroll:true});return}
- const a=e.target.closest('nav.main a');if(a&&openId){openId='';drawItem()}
+ const a=e.target.closest('a[href^="#/"]');if(a){e.preventDefault();nav(a.hash.slice(2),a.dataset.to)}
  if(e.target===dlg)dlg.close();
 });
-$('q').addEventListener('input',()=>{if(openId){openId='';drawItem()}drawGrid()});
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();go('clearance')}});
+$('q').addEventListener('input',()=>{if(page!=='clearance'&&$('q').value)nav('clearance');else drawGrid()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();if(page!=='clearance')nav('clearance')}});
+$('cq').addEventListener('input',drawVs);
+$('vs').addEventListener('input',e=>{const x=D.find(d=>d.id===vsId),raw=e.target.value.replace(/[$,\s]/g,''),c=Math.round(raw*100),g=c-x.now;
+ $('verdict').textContent=!raw||!(c>=0)?'':g>0?`The shelf is cheaper by ${money(g)} at most stores.`:g<0?`Yours is cheaper by ${money(-g)}.`:'Same price as most stores.'});
+// A picture that cannot load gives way to a drawing or the store's name, never a broken box.
+document.addEventListener('error',e=>{const n=e.target;if(n.tagName!=='IMG')return;const x=D.find(d=>d.id===n.dataset.art);if(x)n.outerHTML=art(x.art);else if(n.dataset.letter)n.replaceWith(n.dataset.letter)},true);
 $('sort').addEventListener('change',drawGrid);
 $('zip').value=S.zip;
 $('zipform').addEventListener('submit',e=>{e.preventDefault();const z=$('zip').value.trim();
  if(!/^\d{5}$/.test(z)){$('zipnote').textContent='Enter a 5-digit ZIP code.';return}
  S.zip=z;keep();$('zipnote').textContent=S.member?`ZIP ${z} is set. Open an item to see stores.`:`ZIP ${z} is set. Join free to see stores near you.`});
 $('sheet').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);sheet(SH.scan())});
-draw();
+drawOnline();fwd=true;route();
 </script>
 </body>
 </html>

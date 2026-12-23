@@ -219,10 +219,10 @@ details p {font-size:.93rem; color:var(--muted); margin-block:.2rem 1.12rem; lin
 #compare{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 6px;background:#081421;color:white;font:600 14px/1.3 system-ui;flex-wrap:wrap}
 #compare strong{font-size:16px;margin-right:6px}#compare span{color:#cbd7e8;margin-right:6px}
 #compare a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #98aabf;color:white;border-radius:30px;text-decoration:none}
-#compare a:last-child{border-color:#ffa042;color:#ffb063}
-#compare a[aria-current],#compare a:hover{color:#102139;background:#fff;border-color:white}#compare a:last-child[aria-current]{background:#ff9c32;border-color:#ff9c32}#compare a:focus-visible{outline:3px solid #ffbd49;outline-offset:2px}
-@media(max-width:660px){#compare span{display:none}#compare strong{font-size:13px;margin:0}#compare a{padding:0 8px;font-size:12px}#compare{gap:5px}}
-@media(max-width:349px){#compare strong{width:100%;text-align:center}}
+#compare a[href="./c.html"]{border-color:#ffa042;color:#ffb063}
+#compare a[aria-current],#compare a:hover{color:#102139;background:#fff;border-color:white}#compare a[href="./c.html"][aria-current]{background:#ff9c32;border-color:#ff9c32}#compare a:focus-visible{outline:3px solid #ffbd49;outline-offset:2px}
+@media(max-width:660px){#compare span{display:none}#compare strong{font-size:13px;margin:0;width:min-content;line-height:1.1}#compare a{padding:0 8px;font-size:12px}#compare{gap:5px}}
+@media(max-width:365px){#compare strong{width:100%;text-align:center}}
 </style>
 
 
@@ -232,7 +232,8 @@ details p {font-size:.93rem; color:var(--muted); margin-block:.2rem 1.12rem; lin
 <strong>Coming Soon</strong><span>Compare homepages</span>
 <a href="./index.html">A · Local</a>
 <a href="./b.html" aria-current="page">B · Market</a>
-<a href="./c.html">Demo C</a></div>
+<a href="./c.html">Demo C</a>
+<a href="./d.html">Demo D</a></div>
 <a class="skip" href="#compare">Compare layouts</a>
 <header id="top">
   <div class="wrap mast">

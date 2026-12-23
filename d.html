@@ -12,6 +12,7 @@
 :root{color-scheme:light;--bg:#FFF;--soft:#F4F5F7;--ink:#2B333B;--mute:#5F6A74;--line:#E3E6EA;--go:#0A5C63;--tag:#FFD60A;--blk:#1C2126;--red:#C2282D;--card:#FFF}
 :root[data-dark=on]{color-scheme:dark;--bg:#15191D;--soft:#1E2429;--ink:#EEF1F3;--mute:#A9B3BB;--line:#333B42;--go:#7FD0D3;--red:#FF8D86;--card:#1E2429}
 *{box-sizing:border-box}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Open Sans","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -234,7 +235,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 
 /* a photo cut from its white background; size and crop are worked out once per photo */
 .cut{position:relative;display:block;flex:none;overflow:hidden;aspect-ratio:var(--ar);width:calc(var(--w)*var(--z,1));transition:translate .2s}
-.cut img{position:absolute;left:var(--l);top:var(--t);width:var(--i);max-width:none;height:auto;filter:url(#cut)}
+.cut img{position:absolute;left:var(--l);top:var(--t);width:var(--i);height:var(--ih);max-width:none;filter:url(#cut)}
 .hold{position:relative;display:block;padding-top:12px}
 .hold .cut{box-shadow:0 7px 12px rgba(0,0,0,.3)}.hold .cut img{filter:none}
 .hold::before,.hold::after{content:"";position:absolute;z-index:2;top:2px;width:19px;height:21px;border-radius:2px 2px 5px 5px;background:linear-gradient(#FFD60A 0 7px,#1C2126 7px)}.hold::before{left:12%}.hold::after{right:12%}
@@ -483,16 +484,16 @@ const D=[
 ["lifx-beam-smart-light-kit","LIFX Beam smart light kit with corner","Lighting",3225,6450,12998,147,"Dec 6","2026-12-06","8128b613-11e4-4847-9428-ced8a50946a8",[33,131,535,351],"s",1],
 ["recessed-led-lights-6-in","Recessed LED lights, 6 in., 12-pack","Lighting",1634,2421,18668,165,"Dec 6","2026-12-06","6a2f9b44-cf2b-42f1-b39d-260e1bf00948",[18,28,565,542],"s",0],
 ["hubspace-smart-surge-protector-4outlet","Hubspace smart surge protector, 4-outlet","Lighting",375,1248,2497,343,"Nov 25","2026-11-25","a1d44c87-9c84-43cb-a56d-cb05d5413f16",[220,123,136,444],"s",1],
-["5outlet-adapter-with-usb","5-outlet adapter with USB","Lighting",221,394,788,64,"Dec 8","2026-12-08","71064018-1522-402c-aa3f-b1aced786be0",[110,88,383,424],"s",1]].map(([id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean])=>({id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,W:600}));
+["5outlet-adapter-with-usb","5-outlet adapter with USB","Lighting",221,394,788,64,"Dec 8","2026-12-08","71064018-1522-402c-aa3f-b1aced786be0",[110,88,383,424],"s",1]].map(([id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean])=>({id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,W:600,H:600}));
 // Online deals: store, item, price, store's regular price, store page, picture, store logo
 const SH1='https://cdn.shopify.com/s/files/1/',LOGO=n=>`https://app.impact.com/display-logo-via-campaign/${n}.gif`;
 const O=[
-["Best Choice Products","Solar LED patio umbrella, 9 ft, sky blue",5999,19299,"https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372289722","0636/7991/files/SKY7971LRG-1.jpg?v=1738624531",33479,[6,23,390,365],"s",400],
-["ProtoArc","Flexer Pro office chair",12999,39999,"https://www.protoarc.com/products/flexer-pro-ergonomic-chair","0551/3972/9497/files/43.webp?v=1767778345",56905,[72,53,256,394],"s",400],
-["Tiny Land","Doctor kit for kids",1999,5999,"https://www.tinylandus.com/products/doctor-kit-for-kids","1558/2319/files/ST3020.webp?v=1797234226",0,[0,0,400,400],"p",400],
-["Best Choice Products","Cast-iron Dutch oven, 6 qt",3499,8699,"https://bestchoiceproducts.com/products/6qt-enameled-cast-iron-dutch-oven-kitchen-cookware-w-side-handles","0636/7991/files/SKY7154LRG-1.jpg?v=1772759452",33479,[2,68,394,274],"s",400],
-["Dreame","Mira Mop Essential electric mop",6999,14999,"https://vacuummop.dreametech.com/products/mira-mop-essential-cordless-electric-mop-app-only","1006/5474/3895/files/1.jpg?v=1793950195",52064,[94,15,212,370],"s",400],
-["Best Choice Products","3-piece bistro set, yellow",7499,17199,"https://bestchoiceproducts.com/products/3-piece-bistro-set-w-glass-table-2-foldable-chairs?variant=44422062178490","0636/7991/files/SKY8371LRG-1.jpg?v=1786029040",33479,[0,64,399,288],"s",400]].map(([shop,name,now,was,url,pic,logo,box,mode,W],i)=>({id:'online'+i,shop,name,low:now,now,was,url,pic,logo,box,mode,W}));
+["Best Choice Products","Solar LED patio umbrella, 9 ft, sky blue",5999,19299,"https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372289722","0636/7991/files/SKY7971LRG-1.jpg?v=1738624531",33479,[6,23,390,365],"s",400,400],
+["ProtoArc","Flexer Pro office chair",12999,39999,"https://www.protoarc.com/products/flexer-pro-ergonomic-chair","0551/3972/9497/files/43.webp?v=1767778345",56905,[72,53,256,394],"s",400,500],
+["Tiny Land","Doctor kit for kids",1999,5999,"https://www.tinylandus.com/products/doctor-kit-for-kids","1558/2319/files/ST3020.webp?v=1797234226",0,[0,0,400,400],"p",400,400],
+["Best Choice Products","Cast-iron Dutch oven, 6 qt",3499,8699,"https://bestchoiceproducts.com/products/6qt-enameled-cast-iron-dutch-oven-kitchen-cookware-w-side-handles","0636/7991/files/SKY7154LRG-1.jpg?v=1772759452",33479,[2,68,394,274],"s",400,400],
+["Dreame","Mira Mop Essential electric mop",6999,14999,"https://vacuummop.dreametech.com/products/mira-mop-essential-cordless-electric-mop-app-only","1006/5474/3895/files/1.jpg?v=1793950195",52064,[94,15,212,370],"s",400,400],
+["Best Choice Products","3-piece bistro set, yellow",7499,17199,"https://bestchoiceproducts.com/products/3-piece-bistro-set-w-glass-table-2-foldable-chairs?variant=44422062178490","0636/7991/files/SKY8371LRG-1.jpg?v=1786029040",33479,[0,64,399,288],"s",400,400]].map(([shop,name,now,was,url,pic,logo,box,mode,W,H],i)=>({id:'online'+i,shop,name,low:now,now,was,url,pic,logo,box,mode,W,H}));
 // Pictures come from the same places Penny Clearance uses. A picture identifies the item; it is not proof of price or stock.
 const PIC={item:(p,n)=>`https://images.thdstatic.com/productImages/${p}/svn/item-64_${n}.jpg`,online:(p,n)=>`${SH1}${p}&width=${n}`,logo:LOGO};
 // the phone picks the smallest file that is still sharp at the size shown
@@ -510,7 +511,7 @@ const heart=x=>`<button class="heart" data-do="save" data-id="${x.id}" aria-pres
 const pr=c=>{const [d,p]=(c/100).toFixed(2).split('.');return `<span class="amt"><span class="vh">$${d}.${p}</span><span aria-hidden="true"><i>$</i>${d}<small>${p}</small></span></span>`};
 const by={stores:(a,b)=>b.stores-a.stores,off:(a,b)=>a.low/a.was-b.low/b.was,low:(a,b)=>a.low-b.low,new:(a,b)=>b.iso.localeCompare(a.iso)};
 // One photo, cropped to the product. px is about how wide it will be drawn; w fixes the width on a shelf row.
-const cut=(x,px,w)=>{const [a,b,c,h]=x.box,pc=n=>(n*100).toFixed(2)+'%',o=`<span class="cut" style="--ar:${(c/h).toFixed(4)};--i:${pc(x.W/c)};--l:${pc(-a/c)};--t:${pc(-b/h)}${w?`;--w:${w.toFixed(1)}px`:''}"><img ${src(x,px*x.W/c)} alt="" loading="lazy" decoding="async" data-letter=""></span>`;return x.mode==='s'?o:`<span class="hold">${o}</span>`};
+const cut=(x,px,w)=>{const [a,b,c,h]=x.box,pc=n=>(n*100).toFixed(2)+'%',o=`<span class="cut" style="--ar:${(c/h).toFixed(4)};--i:${pc(x.W/c)};--l:${pc(-a/c)};--t:${pc(-b/h)};--ih:${pc(x.H/h)}${w?`;--w:${w.toFixed(1)}px`:''}"><img ${src(x,px*x.W/c)} alt="" loading="lazy" decoding="async" data-letter=""></span>`;return x.mode==='s'?o:`<span class="hold">${o}</span>`};
 const up=x=>x.mode==='s'?'':' up2';
 const lines=x=>x.shop?[['Regular',money(x.was)],['Now',money(x.low),1],['Sold by',x.shop]]:[['Regular',money(x.was)],['Most stores',money(x.now)],['As low as',money(x.low),1],['Seen at',x.stores+' stores'],['Since',x.since]];
 const go=(x,c,t)=>x.shop?`<a class="${c}" href="${x.url}" target="_blank" rel="noopener noreferrer">${t}</a>`:`<button class="${c}" data-do="open" data-id="${x.id}">${t}</button>`;

@@ -1,0 +1,36 @@
+# Refreshes the deals on Demo D every morning, when the job itself changes, and when someone presses "Run workflow" under Actions.
+# The owner approved the daily run on 2026-12-23. It costs nothing, because this repository is public,
+# and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
+# tools/deals.py keeps the old list if the new one looks wrong, so a bad run changes nothing on the site.
+name: Refresh deals
+on:
+  schedule:
+    - cron: '20 11 * * *'
+  workflow_dispatch:
+  push:            # also right after the job itself changes, so a mistake shows the same day
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/deals.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: refresh-deals
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow==11.3.0
+      - run: python3 tools/deals.py
+      - name: Save the new list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- d-deals.js && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add d-deals.js
+          git commit -m 'Refresh deals'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

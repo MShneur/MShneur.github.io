@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>SavingsFor.me · Coming Soon · Demo C</title>
+<title>SavingsFor.me · Coming Soon · Demo D</title>
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
@@ -141,7 +141,7 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .file:focus-within{outline:3px solid #1769E0;outline-offset:2px}
 @media(max-width:720px){
- #compare span{display:none}#compare{flex-wrap:nowrap;gap:6px;padding:8px}#compare strong{font-size:13px;margin:0;line-height:1.1}#compare a{padding:0 10px;font-size:13px;white-space:nowrap}
+ #compare span{display:none}#compare{gap:5px;padding:8px 6px}#compare strong{font-size:13px;margin:0;width:min-content;line-height:1.1}#compare a{padding:0 8px;font-size:12px;white-space:nowrap}
  .top{gap:4px 6px}.logo{font-size:clamp(23px,7vw,28px)}.logo b{padding:3px 8px 5px 6px;gap:5px;margin-left:4px}.acts{margin-left:auto;gap:0}.acts button{padding:0 8px}.acts .hide{display:none}.acts .btn.dark{min-height:44px;padding:0 11px}
  .find{flex-basis:100%;order:3}
  .hero .wrap{padding-block:30px 40px}.hero p.lead{font-size:18px}
@@ -153,6 +153,7 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
  .dock .scan svg{background:var(--tag);color:var(--blk);border-radius:8px;padding:5px;width:38px;height:34px}
  dialog{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
 }
+@media(max-width:365px){#compare strong{width:100%;text-align:center}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
 </head>
@@ -161,7 +162,8 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
 <strong>Coming Soon</strong><span>Compare homepages</span>
 <a href="./index.html">A · Local</a>
 <a href="./b.html">B · Market</a>
-<a href="./c.html" aria-current="page">C · Shelf tag</a></div>
+<a href="./c.html">Demo C</a>
+<a href="./d.html" aria-current="page">Demo D</a></div>
 
 <header>
 <div class="wrap top">
@@ -206,7 +208,7 @@ dialog::backdrop{background:rgba(10,12,14,.62)}
 </main>
 <main id="item" class="wrap item" hidden></main>
 
-<footer><div class="wrap"><p>Demo C. There are no real accounts here, and nothing you type or pick is sent anywhere. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot or any other store named here.</p><button class="link" data-do="reset">Start the demo over</button></div></footer>
+<footer><div class="wrap"><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot or any other store named here.</p><button class="link" data-do="reset">Start the demo over</button></div></footer>
 
 <nav class="dock" aria-label="Quick actions">
 <button data-do="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
@@ -229,7 +231,7 @@ const D=[
 {id:'doormat',name:'Three Trees coir doormat, 18 in. x 30 in.',dept:'Holiday',low:640,now:640,was:1288,stores:183,since:'Dec 14',art:'M4 16h56v34H4zM17 23l-6 14h12zM32 20l-7 17h14zM47 23l-6 14h12zM17 37v5M32 37v6M47 37v5'}];
 const BARS='M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h2v40h-2zM24 0h3v40h-3zM28 0h1v40h-1zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM49 0h2v40h-2zM54 0h3v40h-3zM58 0h3v40h-3zM62 0h2v40h-2zM65 0h1v40h-1zM69 0h2v40h-2zM72 0h3v40h-3zM76 0h1v40h-1zM80 0h2v40h-2zM83 0h1v40h-1zM87 0h1v40h-1zM89 0h1v40h-1zM92 0h2v40h-2zM98 0h2v40h-2zM103 0h3v40h-3zM107 0h1v40h-1zM109 0h2v40h-2z',BARW=121;
 const $=i=>document.getElementById(i),money=c=>'$'+(c/100).toFixed(2),off=x=>Math.floor((1-x.now/x.was)*100);
-const KEY='sfm-demo-c',fresh=()=>({member:false,penny:false,asked:false,saved:[],zip:'',dark:null});
+const KEY='sfm-demo-d',fresh=()=>({member:false,penny:false,asked:false,saved:[],zip:'',dark:null});
 let S=fresh();try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}
 let dept='All',onlySaved=false,openId='',back=0,photo='';
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}};

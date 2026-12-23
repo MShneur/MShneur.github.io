@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 40" width="218" height="40" fill="none">
+  <defs>
+    <linearGradient id="sfmLogoGradD" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="sfmDotGradD" x1="24" y1="5" x2="35" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8A47"/>
+      <stop offset="100%" stop-color="#F9571A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="3" width="34" height="34" rx="9.5" fill="url(#sfmLogoGradD)"/>
+  <rect x="2.5" y="3.5" width="33" height="33" rx="9" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <path d="M10.5 20.4L16 25.8L27 14.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29.5" cy="9.8" r="4" fill="url(#sfmDotGradD)" stroke="#0B1220" stroke-width="1.6"/>
+  <text x="46" y="27" fill="#F8FAFC" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="21.5" font-weight="800" letter-spacing="-0.8">SavingsFor<tspan fill="#60A5FA">.Me</tspan></text>
+</svg>

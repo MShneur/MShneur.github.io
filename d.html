@@ -9,8 +9,8 @@
 <style>
 @font-face{font-family:"Open Sans";font-weight:300 800;font-display:swap;src:url(fonts/open-sans-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-subset.woff2) format("woff2")}
-:root{color-scheme:light;--bg:#FFF;--soft:#F4F5F7;--ink:#2B333B;--mute:#5F6A74;--line:#E3E6EA;--go:#0A5C63;--tag:#FFD60A;--blk:#1C2126;--red:#C2282D;--card:#FFF}
-:root[data-dark=on]{color-scheme:dark;--bg:#15191D;--soft:#1E2429;--ink:#EEF1F3;--mute:#A9B3BB;--line:#333B42;--go:#7FD0D3;--red:#FF8D86;--card:#1E2429}
+:root{color-scheme:light;--aisle:url(img/aisle-light.webp) 50% 34%/cover;--bg:#FFF;--soft:#F4F5F7;--ink:#2B333B;--mute:#5F6A74;--line:#E3E6EA;--go:#0A5C63;--tag:#FFD60A;--blk:#1C2126;--red:#C2282D;--card:#FFF}
+:root[data-dark=on]{color-scheme:dark;--aisle:url(img/aisle-dark.webp) 50% 0/cover;--bg:#15191D;--soft:#1E2429;--ink:#EEF1F3;--mute:#A9B3BB;--line:#333B42;--go:#7FD0D3;--red:#FF8D86;--card:#1E2429}
 *{box-sizing:border-box}
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Open Sans","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -95,10 +95,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px 60px;padding-block:32px 36px}f
 
 /* pages */
 .pg{padding-block:26px 10px}
-.banner{position:relative;display:flex;align-items:center;min-height:168px;padding:24px 0 24px 34px;border-radius:12px;overflow:hidden;color:#232A30;margin-bottom:22px}
-.banner h1{font-size:42px;font-weight:300;letter-spacing:-.035em;line-height:1.05}.banner h1 b{font-weight:800}
-.banner p{margin-top:8px;max-width:31em}.banner .t{position:relative;z-index:1;max-width:60%}
-.banner .cut{position:absolute;right:16px;bottom:14px}
 .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
 .tools select{height:42px;border:0;background:var(--soft);border-radius:21px;padding:0 16px;font-weight:600}
 .none{padding:46px 0;text-align:center;font-size:18px}
@@ -114,7 +110,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px 60px;padding-block:32px 36px}f
 .big-in{width:100%;max-width:210px;height:66px;border:0;border-bottom:4px solid var(--ink);background:none;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.04em}
 .vsb{align-self:center;z-index:1;margin:0 -20px;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--blk);color:#fff;font-weight:800;border:4px solid var(--bg)}
 .verdict{min-height:32px;margin:16px 0 12px;text-align:center;font-size:21px;font-weight:700}
-.duelhead{display:flex;align-items:center;justify-content:center;gap:18px;margin:26px 0 14px;font-size:18px;font-weight:700}.duelhead .shot{width:96px;height:96px;margin:0}
+
 .center{text-align:center}
 .set{max-width:620px}.set p{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;border-bottom:1px solid var(--line)}.set .btn{min-height:42px;padding:0 20px}
 
@@ -137,7 +133,7 @@ dialog::backdrop{background:rgba(15,18,21,.62)}
  section.s{margin-top:40px}.hd{flex-wrap:wrap}.hd h2{font-size:22px}
  .stores{grid-template-columns:repeat(3,1fr);gap:10px}
  .share{grid-template-columns:1fr;margin-inline:-16px;border-radius:0;padding-bottom:180px}.share .t{padding:30px 16px 14px}.share h2{font-size:32px}.share .slip{top:auto;bottom:-46px;right:34%}.share .phone{top:auto;bottom:-70px;right:9%}
- .pg{padding-top:14px}.banner{min-height:150px;margin-inline:-6px;padding-left:20px}.banner h1{font-size:32px}.banner .t{max-width:66%}.banner p{font-size:14px}
+ .pg{padding-top:14px}
  .cta .btn{flex:1 1 auto;padding:0 18px}
  .side{padding:18px 8px}.side strong{font-size:36px}.big-in{font-size:32px;height:52px;max-width:132px}
  .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:5;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -6px 18px rgba(20,25,30,.07)}
@@ -152,7 +148,7 @@ dialog::backdrop{background:rgba(15,18,21,.62)}
 h1:focus,#vsh:focus{outline:0}
 footer .wrap{align-items:flex-start}.lo{display:none}
 @media(max-width:720px){#dark{display:none}.lo{display:inline-block}.logo{min-height:40px}
-.banner h1{font-size:29px}.banner .t{max-width:63%}}
+}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* prices are set like a shelf tag: heavy, narrow, small raised cents */
 .amt{font:800 1em/1 Archivo,"Arial Narrow",sans-serif;font-stretch:80%;letter-spacing:-.02em;white-space:nowrap}
@@ -195,8 +191,8 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .cap h2{font:800 26px/1.05 Archivo,sans-serif;font-stretch:105%;letter-spacing:-.03em}.cap button{min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pair{display:grid;grid-template-columns:1fr 1fr;margin-inline:calc(50% - 50vw)}.pair .bay{margin:0;min-width:0}.pair .row{padding-inline:16px}.pair .cap{padding-inline:20px}
 
-.hd h2,.share h2,.share h2 b,.banner h1,.banner h1 b{font-family:Archivo,sans-serif;font-weight:800;font-stretch:105%;letter-spacing:-.03em}
-.btn{border-radius:5px}.banner.c5{background:conic-gradient(from 90deg at 2px 2px,#EEF2F2 90deg,#D5DDDE 0) 0 0/76px 34px}
+.hd h2,.share h2,.share h2 b{font-family:Archivo,sans-serif;font-weight:800;font-stretch:105%;letter-spacing:-.03em}
+.btn{border-radius:5px}
 /* aisle list */
 .aisles{display:grid;grid-template-columns:repeat(8,1fr);border-bottom:1px solid var(--line)}
 .aisles button{display:flex;flex-direction:column;justify-content:center;min-height:74px;padding:8px 14px;box-shadow:1px 1px 0 var(--line);font:750 19px/1.1 Archivo,sans-serif;font-stretch:88%;letter-spacing:-.01em}
@@ -224,13 +220,14 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .w-peg{--pat:radial-gradient(circle,#C6CDD1 0 2.6px,transparent 3.2px) 0 0/27px 27px #E4E8EA}
 .w-tile{--pat:conic-gradient(from 90deg at 2px 2px,#EEF2F2 90deg,#D5DDDE 0) 0 0/76px 34px}
 .w-door{--pat:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.17) 118px 120px),#175443}
-.w-brick{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='48'%3E%3Cpath fill='%23DCCBC0' d='M0 0h88v48H0z'/%3E%3Cpath fill='%23CDA08B' d='M0 0h42v22H0z'/%3E%3Cpath fill='%23C79882' d='M44 0h42v22H44z'/%3E%3Cpath fill='%23C99C86' d='M0 24h20v22H0zM66 24h22v22H66z'/%3E%3Cpath fill='%23D2A792' d='M22 24h42v22H22z'/%3E%3C/svg%3E")}
+.w-aisle{--pat:var(--aisle)}
+/* at night a lamp stands behind the product, so dark things still show */
+:root[data-dark=on] :is(.scene,.shot).w-aisle{--pat:radial-gradient(ellipse 62% 74% at 50% 58%,rgba(255,243,222,.96) 20%,rgba(255,222,170,.62) 55%,transparent),var(--aisle)}
 .w-fence{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='230'%3E%3Cpath fill='%23B9CFA4' d='M0 60h108v170H0z'/%3E%3Cpath fill='%23DDBE95' d='M2 22 26 4l24 18v208H2z'/%3E%3Cpath fill='%23D5B388' d='M56 22 80 4l24 18v208H56z'/%3E%3Cpath fill='%23C7A376' d='M0 74h108v5H0zM0 176h108v5H0z'/%3E%3C/svg%3E") 0 calc(var(--h) - 218px)/108px 230px repeat-x,#D9E9EE}
 .w-siding{--pat:repeating-linear-gradient(180deg,#D9E1DC 0 27px,#C3CEC8 27px 29px,#E6ECE8 29px 31px)}
 .w-room{--pat:linear-gradient(#FCFAF6,#FCFAF6) 0 calc(var(--h) - 92px)/100% 9px no-repeat,repeating-linear-gradient(90deg,#F4EFE7 0 66px,#DDD4C7 66px 68px) 0 calc(var(--h) - 83px)/100% 90px no-repeat,repeating-linear-gradient(90deg,#DBC7BD 0 26px,#D4BEB3 26px 52px)}
 .w-glow{--pat:radial-gradient(ellipse 260px 210px at 50% calc(var(--h) - 90px),#FFFBEA,#F5E3B2 72%,#EBD292)}
 .w-kraft{--pat:repeating-linear-gradient(90deg,#E8DAC4 0 9px,#E1D1B8 9px 18px)}
-.w-penny{--pat:radial-gradient(circle,#A35F3B 0 2.6px,transparent 3.2px) 0 0/27px 27px #CD8D66}
 .row{--floor:var(--bg)}
 
 /* a photo cut from its white background; size and crop are worked out once per photo */
@@ -291,7 +288,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .mem{margin-top:46px;color:#232A30}
 .mem .sign{max-width:560px;padding:18px 30px 20px;margin-bottom:22px}.mem .sign b{display:block;margin-top:5px;font:850 clamp(23px,6.400vw,36px)/1 Archivo,sans-serif;font-stretch:100%;letter-spacing:-.03em;color:#fff}
 .mem .sign p{max-width:24em;margin-inline:auto}.mem .sign .btn{margin-top:14px;width:100%}.mem .sign .link{color:#fff}
-.mem .sign h2{font-size:clamp(29px,10vw,60px);white-space:nowrap}.mem .signrow{--pat:radial-gradient(circle,#A35F3B 0 2.6px,transparent 3.2px) 0 100%/27px 27px #CD8D66}.itemx.on .aside{visibility:hidden}
+.mem .sign h2{font-size:clamp(29px,10vw,60px);white-space:nowrap}.mem .back0{background:var(--aisle)}.mem .wall{--pat:none}.itemx.on .aside{visibility:hidden}
 .mem .row{--h:176px}.mem .it{min-width:132px}.mem svg.art{display:block;height:calc(var(--g)*1px);width:auto;overflow:visible}
 .soft .stand svg{filter:blur(6px)}.soft .lab{filter:blur(4px)}.soft .tag{filter:blur(1.300px)}.soft .tag s{filter:blur(2px)}.soft{pointer-events:none;user-select:none}.mem .row{content-visibility:auto;contain-intrinsic-size:auto 356px}
 .mem .cap2{padding:0 16px 24px;text-align:center;font-size:13px;color:var(--mute);background:var(--bg)}
@@ -335,8 +332,31 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .desk .btn{width:100%}.steps{list-style:none;margin:16px 0 0;padding:0}.steps li{position:relative;padding:0 0 18px 34px}.steps li::before{content:"";position:absolute;left:5px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--tag)}.steps li::after{content:"";position:absolute;left:11px;top:22px;bottom:-3px;width:2px;background:#59636B}.steps li:last-child::after{content:none}.steps b{display:block}.steps span{color:#C9D0D6;font-size:15px}
 .rep{white-space:pre-wrap;padding:14px 16px;border-radius:5px;background:var(--soft);font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;max-height:230px;overflow:auto}
 
-.pg.flush{padding-top:0}.picks{gap:0;align-items:flex-start}.pick{flex:0 0 146px;padding:0;border-radius:0;font-size:13px}.pick .scene{--h:118px;--mh:96px;border-bottom:7px solid #262C31}.pick span.nm{display:block;padding:8px 8px 6px}.pick[aria-pressed=true] .scene{border-bottom-color:var(--tag)}
-.duelhead .scene{width:150px;--h:112px;--mh:96px;flex:none}.side,.big-in,.banner,.box{border-radius:5px}.side strong .amt{font-size:1em}
+.pg.flush{padding-top:0}.side,.big-in,.box{border-radius:5px}.side strong .amt{font-size:1em}
+
+/* Is it cheaper?: one search over every list we have, under an aisle sign */
+.lane{margin-inline:calc(50% - 50vw);padding:0 16px 30px;background:var(--aisle)}
+.lane .sign{width:min(600px,100%);margin-inline:auto}.lane .sign h1{font-size:clamp(33px,10.4vw,66px);font-stretch:102%;white-space:nowrap}
+.lane .find{width:min(640px,100%);height:58px;margin:20px auto 0;border-width:3px;border-radius:30px;box-shadow:0 8px 20px rgba(20,25,30,.28)}.lane .find input{font-size:17px}
+.tries{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.tries button{min-height:44px;padding:0 16px;border-radius:5px;background:var(--blk);color:#fff;font-weight:600;font-size:15px}
+.res{max-width:920px;margin-inline:auto}.res>.s:first-child{margin-top:30px}.hd h2 small{font:400 15px "Open Sans",sans-serif;letter-spacing:0;color:var(--mute);margin-left:8px}
+.hit{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.hit .shot,.big .shot{--t:92px}.hit h3{font-size:16px;font-weight:600;line-height:1.32}.hit h3 a::after,.hit h3 button::after{content:"";position:absolute;inset:0}.hit h3 button{font-weight:600;text-align:left}.hit h3 :hover{text-decoration:underline;text-underline-offset:3px}
+.hit p{font-size:14px;line-height:1.45;color:var(--mute);margin-top:3px}.hit .cost{text-align:right;font-size:14px;line-height:1.45;color:var(--mute);white-space:nowrap}.hit .cost .amt{display:block;color:var(--ink);font-size:29px;line-height:1.1}.hit .cost b{color:var(--go)}
+.hit[data-on]{border-bottom:0}.hit[data-on] .shot{box-shadow:0 0 0 4px var(--tag)}
+.vs{padding:4px 0 20px;border-bottom:1px solid var(--line)}.vs .two{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.vs .btn{border-radius:5px}
+.pic{display:grid;place-items:center;background:#fff;border-radius:4px;overflow:hidden;color:#5F6A74;font-weight:800;font-size:24px}.pic img{width:100%;height:100%;object-fit:contain}
+.hit .pic{width:92px;height:92px;padding:5px}
+.shot .cut.mul{mix-blend-mode:multiply}.cut.mul img{filter:none}
+.go{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:16px}.go a{display:grid;justify-items:center;gap:7px;padding:14px 4px 11px;border-radius:5px;background:var(--soft);font-weight:700;font-size:13px;text-align:center}.go a:hover{background:var(--tag);color:var(--blk)}.go .lg{width:46px;height:46px;font-size:20px;border-radius:9px}.go .lg img{width:32px;height:32px}
+.wait{padding:22px 0;color:var(--mute)}
+/* deals at the big stores: one store at a time, hairlines between */
+.sel{display:flex;gap:4px;margin-inline:calc(50% - 50vw);padding:12px max(16px,calc(50vw - 660px)) 0}.sel button{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px 0 8px;border-bottom:4px solid transparent;font-weight:600;white-space:nowrap}.sel button[aria-pressed=true]{border-color:var(--tag);font-weight:800}
+.sel .lg{width:32px;height:32px;border-radius:7px;font-size:15px;box-shadow:0 0 0 1px var(--line)}.sel .lg img{width:24px;height:24px}
+.deals{margin-inline:calc(50% - 50vw);padding:18px max(16px,calc(50vw - 660px)) 4px;scroll-padding-inline:16px}
+.deal{position:relative;flex:0 0 214px;display:flex;flex-direction:column;padding:0 18px;border-left:1px solid var(--line)}.deal:first-child{border:0;padding-left:0}
+.deal .pic{height:158px;padding:8px}.deal h3{margin-top:12px;font-size:15px;font-weight:600;line-height:1.38}.deal h3 a::after{content:"";position:absolute;inset:0}.deal h3 a:hover{text-decoration:underline;text-underline-offset:3px}.deal p{margin-top:auto;padding-top:8px;font-size:13px;color:var(--mute)}
+.credit{margin-top:14px;font-size:13px;color:var(--mute)}.credit a{text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:1180px){.shop{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog{grid-template-columns:176px minmax(0,1fr);gap:0 28px}.depts button{grid-template-columns:1fr auto}.depts .shot{display:none}}
 @media(max-width:720px){
@@ -346,6 +366,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .shop{display:block}.card{--t:150px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 16px;padding:16px 0;border-bottom:1px solid var(--line);contain-intrinsic-size:auto 200px}.inf{padding-top:0}.card .heart{right:-4px;top:auto;bottom:12px;background:none;box-shadow:none}.card .heart svg{stroke:currentColor}
 .wide{--t:250px;display:block;padding-top:0}.wide .shot{width:auto;min-width:calc(100% + 32px);margin-inline:-16px;border-radius:0}.wide .heart{right:0;top:12px;bottom:auto;background:#fff;box-shadow:0 1px 4px rgba(20,25,30,.18)}.wide .heart svg{stroke:#3A434B}.wide .inf{padding-top:12px}.stagew .edge{padding-left:170px}.stagew .edge span:last-child{display:none}
 .itemx{grid-template-columns:minmax(0,1fr);margin-inline:-16px}.stagew{--h:330px}.under.big{padding:0 16px 0 18px;min-height:174px}.det{padding:4px 16px 0}.det h1{font-size:24px}.rows .hi dd{font-size:46px}
+.go{grid-template-columns:repeat(4,1fr)}.hit{grid-template-columns:84px minmax(0,1fr) auto;gap:4px 12px}.hit .shot{--t:84px}.hit .pic{width:84px;height:84px}.hit .cost .amt{font-size:25px}.hit h3{font-size:15px}.deal{flex-basis:186px;padding:0 14px}
 .meg,.desk>div{grid-template-columns:minmax(0,1fr)}.desk>div{padding:28px 16px 30px}.kinds{grid-template-columns:1fr 1fr}.mem .row{--h:166px}
 .under.big .aside{position:absolute;left:170px;right:16px;top:18px}}
 @media(min-width:721px){.row{--z:1.260}.pair .row{--z:1.080}.ranks .it{max-width:240px}.ranks .row{justify-content:center}.mem svg.art{height:calc(var(--g)*1.260px)}.mem .row{--h:216px}.under.big .aside{position:absolute;left:190px;top:24px;max-width:20em}}
@@ -370,7 +391,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 <button data-do="saved" id="saved" aria-label="Saved items"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2.200A4.300 4.300 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Saved<b class="n" hidden></b></button>
 <button data-do="me" id="me"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.200"/><path d="M4 20c1-4.500 4.500-6.200 8-6.200s7 1.700 8 6.200"/></svg><span></span></button></div>
 </div>
-<nav class="strip" aria-label="Main"><div class="wrap rail"><a href="#/home">Home</a><a href="#/clearance">Clearance</a><a href="#/cheaper">Is it cheaper?</a><a href="#/home" data-to="online">Online deals</a><a href="#/home" data-to="ads">Weekly ads and coupons</a><a href="#/home" data-to="share">Share a find</a><a class="lock" href="#/home" data-to="finds" id="navfinds">Member finds</a></div></nav>
+<nav class="strip" aria-label="Main"><div class="wrap rail"><a href="#/home">Home</a><a href="#/clearance">Clearance</a><a href="#/cheaper">Is it cheaper?</a><a href="#/home" data-to="big">Store deals</a><a href="#/home" data-to="online">Online deals</a><a href="#/home" data-to="ads">Weekly ads and coupons</a><a href="#/home" data-to="share">Share a find</a><a class="lock" href="#/home" data-to="finds" id="navfinds">Member finds</a></div></nav>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cut" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -5 -5 -5 14.75 0"/></filter></svg>
@@ -384,6 +405,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 <section class="bay mem" id="finds"></section>
 <div class="ask"><h2>Holding something in a store?</h2><button class="btn" data-do="tab" data-id="cheaper">See if it is cheaper</button></div>
 <section class="bay"><div class="wall cap"><h2>Under $10</h2><button data-do="low">Sort by lowest price</button></div><div class="row wall" data-shelf="ten" tabindex="0" role="region" aria-label="Under 10 dollars shelf"></div></section>
+<section class="s" id="big" hidden><div class="hd"><h2>Today at the big stores</h2><a href="#/cheaper">Search deals ›</a></div><div data-big></div></section>
 <section class="bay" id="online" style="margin-top:46px"><div class="wall w-kraft cap"><h2>Online deals</h2><button data-do="online">See all</button></div><div class="row wall w-kraft" data-shelf="online" tabindex="0" role="region" aria-label="Online deals shelf"></div></section>
 <section class="s" id="ads"><div class="hd"><h2>Weekly ads, coupons and outlets</h2></div><div class="stores">
 <a href="https://www.target.com/help/articles/promotions-coupons/weekly-ad"><span class="lg" aria-hidden="true"><img src="https://www.target.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="T"></span><span>Target<small>Weekly ad</small></span></a><a href="https://www.shoprite.com/circulars"><span class="lg" aria-hidden="true">S</span><span>ShopRite<small>Weekly ad</small></span></a><a href="https://www.aldi.us/store/aldi/pages/weekly-specials"><span class="lg" aria-hidden="true"><img src="https://www.aldi.us/favicon.ico" alt="" loading="lazy" data-letter="A"></span><span>ALDI<small>Weekly ad</small></span></a><a href="https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp"><span class="lg" aria-hidden="true"><img src="https://www.walgreens.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="W"></span><span>Walgreens<small>Weekly ad</small></span></a><a href="https://pgbrandsaver.com/savings-hub/"><span class="lg" aria-hidden="true">P</span><span>P&amp;G brandSAVER<small>Coupons</small></span></a><a href="https://www.kellanovaus.com/us/en/promotions.html"><span class="lg" aria-hidden="true">K</span><span>Kellanova<small>Coupons</small></span></a><a href="https://www.apple.com/shop/refurbished"><span class="lg" aria-hidden="true"><img src="https://www.apple.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="A"></span><span>Apple<small>Refurbished</small></span></a><a href="https://www.dell.com/en-us/shop/outlet/lp/outlet-deals"><span class="lg" aria-hidden="true"><img src="https://www.dell.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="D"></span><span>Dell<small>Outlet</small></span></a><a href="https://www.lenovo.com/us/outletus/en/"><span class="lg" aria-hidden="true"><img src="https://www.lenovo.com/favicon.ico" alt="" loading="lazy" data-letter="L"></span><span>Lenovo<small>Outlet</small></span></a></div></section>
@@ -393,23 +415,24 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 <main id="clearance" class="wrap pg" data-page hidden>
 <header class="cathead"><h1>Clearance</h1><p id="made"></p></header>
 <div class="catalog"><nav class="depts" id="chips" aria-label="Departments"></nav><div>
-<div class="bar3"><span id="count" aria-live="polite"></span><select id="price" aria-label="Price"><option value="0,1e9">Any price</option><option value="0,1000">Under $10</option><option value="1000,5000">$10 to $50</option><option value="5000,20000">$50 to $200</option><option value="20000,1e9">$200 and up</option></select><select id="sort" aria-label="Sort by"><option value="stores">Most stores</option><option value="off">Biggest markdown</option><option value="low">Lowest price</option><option value="new">Newest</option></select></div>
-<div class="shop" id="grid"></div><div class="more" id="more" hidden><p class="mute" id="morep"></p><button class="btn k" data-do="more">Show more items</button></div>
+<div class="bar3"><span id="count" aria-live="polite"></span><select id="price" aria-label="Price"><option value="0,1e9">Any price</option><option value="0,1000">Under $10</option><option value="1000,5000">$10 to $50</option><option value="5000,20000">$50 to $200</option><option value="20000,1e9">$200 and up</option></select><select id="sort" aria-label="Sort by"><option value="picks">Our picks first</option><option value="stores">Most stores</option><option value="off">Biggest markdown</option><option value="low">Lowest price</option><option value="new">Newest</option></select></div>
+<div class="shop" id="grid"></div><div class="more" id="more" hidden><p class="mute" id="morep"></p><button class="btn k" id="moreb" data-do="more">Show more items</button></div>
 <p class="none" id="none" hidden>Nothing on this shelf matches. <button class="link" data-do="clear">Show everything</button></p>
 </div></div>
-<section class="s" id="online2"><div class="hd"><h2>Online deals from partner stores</h2></div><div class="shop" id="oshop"></div></section>
-<p class="mute" style="font-size:13px;margin-top:16px">"As low as" is the lowest price seen at any store. Most stores can be higher, and prices can change before you get there. Last read by Dec 23.</p>
+<section class="s" id="online2" hidden><div class="hd"><h2>Online deals from partner stores</h2></div><div class="shop" id="oshop"></div></section>
+<p class="mute" style="font-size:13px;margin-top:16px">"As low as" is the lowest price seen at any store. Most stores can be higher, and prices can change before you get there. <span id="read"></span></p>
 </main>
 
-<main id="cheaper" class="wrap pg" data-page hidden>
-<div class="banner c5" id="xban"></div>
-<div class="find" style="max-width:640px;margin:0 auto 14px"><input id="cq" type="search" aria-label="Item to compare" placeholder="Which item?"><button data-do="scan">Scan</button></div>
-<div class="picks rail" id="picks"></div><div id="vs"></div>
+<main id="cheaper" class="wrap pg flush" data-page hidden>
+<div class="lane"><div class="signrow"><div class="sign"><h1>Is it cheaper?</h1><p>Search it here before you pay for it there.</p></div></div>
+<form class="find" id="cform" role="search"><input id="cq" type="search" aria-label="What are you buying?" placeholder="What are you buying?" autocomplete="off" enterkeyhint="search"><button>Search</button></form><div class="tries" id="tries"></div></div>
+<div class="res" id="hits" aria-live="off"></div><p class="vh" id="said" aria-live="polite"></p>
+<section class="s" id="cbig" hidden><div class="hd"><h2>Today at the big stores</h2></div><div data-big></div></section>
 </main>
 <main id="me-page" class="wrap pg flush" data-page hidden></main>
 <main id="item" class="wrap pg" data-page hidden></main>
 
-<footer><div class="wrap"><button class="logo" data-do="home" aria-label="SavingsFor.me home">SavingsFor<i aria-hidden="true"></i>Me</button><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere. Product photos and store logos load from their own picture servers and belong to their owners. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot, Amazon or any other store named here.<br><button class="link" data-do="report">Report a problem</button> <button class="link" style="margin-left:18px" data-do="reset">Start over</button> <button class="link lo" style="margin-left:18px" data-do="dark">Light or dark</button></p></div></footer>
+<footer><div class="wrap"><button class="logo" data-do="home" aria-label="SavingsFor.me home">SavingsFor<i aria-hidden="true"></i>Me</button><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere. Product photos and store logos load from their own picture servers and belong to their owners. Big-store deals are found by DealNews. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot, Amazon or any other store named here.<br><button class="link" data-do="report">Report a problem</button> <button class="link" style="margin-left:18px" data-do="reset">Start over</button> <button class="link lo" style="margin-left:18px" data-do="dark">Light or dark</button></p></div></footer>
 
 <nav class="dock" aria-label="Sections">
 <button data-do="home" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
@@ -420,64 +443,87 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 </nav>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="sheet" id="sheet"></div></dialog>
 
-<script src="./d-deals.js"></script>
+<script src="./d-deals.js"></script><script src="./d-stores.js" defer></script>
 <script>
 // The deals come from d-deals.js, which tools/deals.py rebuilds from the public clearance list.
 // id, name, department, lowest, most stores, regular, stores, first seen, first seen (sortable), picture id, photo crop, how it is shown (s stands, c clipped, p framed), one clean object, shelf label
 const LIST=typeof DEALS==='undefined'?{made:'',total:0,items:[]}:DEALS;
 const D=LIST.items.map(([id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,lab])=>({id,name,dept,low,now,was,stores,since,iso,pic,box,mode,clean,lab,W:600,H:600}));
-// Online deals: store, item, price, store's regular price, store page, picture, store logo
 const SH1='https://cdn.shopify.com/s/files/1/',LOGO=n=>`https://app.impact.com/display-logo-via-campaign/${n}.gif`;
-const O=[
-["Best Choice Products","Solar LED patio umbrella, 9 ft, sky blue",5999,19299,"https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372289722","0636/7991/files/SKY7971LRG-1.jpg?v=1738624531",33479,[6,23,390,365],"s",400,400],
-["ProtoArc","Flexer Pro office chair",12999,39999,"https://www.protoarc.com/products/flexer-pro-ergonomic-chair","0551/3972/9497/files/43.webp?v=1767778345",56905,[72,53,256,394],"s",400,500],
-["Tiny Land","Doctor kit for kids",1999,5999,"https://www.tinylandus.com/products/doctor-kit-for-kids","1558/2319/files/ST3020.webp?v=1797234226",0,[0,0,400,400],"p",400,400],
-["Best Choice Products","Cast-iron Dutch oven, 6 qt",3499,8699,"https://bestchoiceproducts.com/products/6qt-enameled-cast-iron-dutch-oven-kitchen-cookware-w-side-handles","0636/7991/files/SKY7154LRG-1.jpg?v=1772759452",33479,[2,68,394,274],"s",400,400],
-["Dreame","Mira Mop Essential electric mop",6999,14999,"https://vacuummop.dreametech.com/products/mira-mop-essential-cordless-electric-mop-app-only","1006/5474/3895/files/1.jpg?v=1793950195",52064,[94,15,212,370],"s",400,400],
-["Best Choice Products","3-piece bistro set, yellow",7499,17199,"https://bestchoiceproducts.com/products/3-piece-bistro-set-w-glass-table-2-foldable-chairs?variant=44422062178490","0636/7991/files/SKY8371LRG-1.jpg?v=1786029040",33479,[0,64,399,288],"s",400,400]].map(([shop,name,now,was,url,pic,logo,box,mode,W,H],i)=>({id:'online'+i,shop,name,low:now,now,was,url,pic,logo,box,mode,W,H}));
+// Partner deals and big-store deals come from d-stores.js, which tools/stores.py rebuilds. It loads after the page, and anything old stays off.
+let O=[],BIG=[];
+const young=(t,days)=>!!t&&Date.now()-Date.parse(t)<days*864e5;
+function online(){
+ const s=typeof STORES==='undefined'?{}:STORES;
+ O=young(s.onlineMade,3)?s.online.map(([shop,name,now,was,url,pic,logo,box,mode,W,H,lab],i)=>({id:'online'+i,shop,name,low:now,now,was,url,pic,logo,box,mode,W,H,lab})):[];
+ BIG=young(s.bigMade,2)?s.big.map(([shop,l])=>[shop,l.filter(d=>!d[4]||Date.parse(d[4])>Date.now()).map(([title,url,pic,at])=>({shop,title,url:'https://www.dealnews.com/'+url,pic,at,hay:norm(shop+' '+title)}))]).filter(b=>b[1].length):[];
+}
 // Pictures come from the same places Penny Clearance uses. A picture identifies the item; it is not proof of price or stock.
-const PIC={item:(p,n)=>`https://images.thdstatic.com/productImages/${p}/svn/item-64_${n}.jpg`,online:(p,n)=>`${SH1}${p}&width=${n}`,logo:LOGO};
+const PIC={deal:p=>'https://d.dlnws.com/'+p,item:(p,n)=>`https://images.thdstatic.com/productImages/${p}/svn/item-64_${n}.jpg`,online:(p,n)=>`${SH1}${p}&width=${n}`,logo:LOGO};
 // the phone picks the smallest file that is still sharp at the size shown
 const src=(x,px)=>{const f=x.shop?PIC.online:PIC.item,n=x.shop?[400,800]:[300,400,600,1000];return `src="${f(x.pic,n[1])}" srcset="${n.map(k=>f(x.pic,k)+' '+k+'w').join(',')}" sizes="${Math.round(px)}px"`};
 const BARS='M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h2v40h-2zM24 0h3v40h-3zM28 0h1v40h-1zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM49 0h2v40h-2zM54 0h3v40h-3zM58 0h3v40h-3zM62 0h2v40h-2zM65 0h1v40h-1zM69 0h2v40h-2zM72 0h3v40h-3zM76 0h1v40h-1zM80 0h2v40h-2zM83 0h1v40h-1zM87 0h1v40h-1zM89 0h1v40h-1zM92 0h2v40h-2zM98 0h2v40h-2zM103 0h3v40h-3zM107 0h1v40h-1zM109 0h2v40h-2z';
+const day=t=>new Date(t+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const $=i=>document.getElementById(i),money=c=>'$'+(c/100).toFixed(2),off=x=>Math.floor((1-x.low/x.was)*100),esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='sfm-demo-d',fresh=()=>({member:false,penny:false,saved:[],zip:'',dark:null,name:''});
 let S=fresh();try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}
-S.saved=S.saved.filter(id=>D.some(x=>x.id===id));
-let dept='All',openId='',page='home',vsId=(D.find(x=>x.clean&&x.was>9900)||D[0]||{}).id,mine='',photo='',shown=11,listed=0,drawn='',peek='',seen='Home',draft={kind:'Broken',text:''};
+S.kept=S.kept||{};S.saved=S.saved.filter(id=>D.some(x=>x.id===id)||S.kept[id]);
+let dept='All',openId='',page='home',vsId='',mine='',photo='',shown=11,every=false,shop='',hitsN=5,listed=0,drawn='',peek='',seen='Home',draft={kind:'Broken',text:''};
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}},has=id=>S.saved.includes(id);
-const DEPTS=[['Holiday','w-door'],['Tools','w-peg'],['Grilling','w-brick'],['Garden','w-fence'],['Yard power','w-siding'],['Kitchen and bath','w-tile'],['Home','w-room'],['Lighting','w-glow']].filter(([n])=>D.some(x=>x.dept===n)),wall=x=>x.shop?'w-kraft':DEPTS.find(d=>d[0]===x.dept)?.[1]||'w-peg';
+const DEPTS=[['Holiday','w-door'],['Tools','w-peg'],['Grilling','w-aisle'],['Garden','w-fence'],['Yard power','w-siding'],['Kitchen and bath','w-tile'],['Home','w-room'],['Lighting','w-glow']].filter(([n])=>D.some(x=>x.dept===n)),wall=x=>x.shop?'w-kraft':DEPTS.find(d=>d[0]===x.dept)?.[1]||'w-peg';
+// The whole clearance list, straight from Penny Clearance, so a search is as fresh as Penny is. It loads the first time someone searches.
+const FULL='https://penny.mstep.org/data/hd-clearance.json';
+let ALL=null,asked=null,lost=false,readOn=LIST.made;
+const norm=t=>' '+t.toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()+' ',byId=new Map(D.map(x=>[x.id,x]));
+D.forEach(x=>{x.hay=norm(x.name+' '+x.dept);x.head=norm(x.name.split(',')[0])});
+const KIND=Object.entries(LIST.kinds||{}).flatMap(([d,l])=>l.split('|').map(n=>[n,d])).sort((a,b)=>b[0].length-a[0].length).map(([n,d])=>[new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'s?$'),d]);
+const deptOf=h=>{h=h.trim();return KIND.find(k=>k[0].test(h))?.[1]||'Other'};
+const full=()=>asked||(asked=fetch(FULL).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+ const at=Object.fromEntries(j.fields.map((f,i)=>[f,i])),mine=new Set(D.map(x=>x.pic)),rest=[];
+ for(const v of j.items){
+  const low=+v[at.lowest_c],now=+v[at.common_c],was=+v[at.usual_c],p=v[at.photo]||'';if(!(low>1&&low<=now&&now<was)||p.length!==32)continue; // penny items are for members only
+  const pic=p.replace(/(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');if(mine.has(pic))continue;
+  const name=v[at.name].replace(/[™®©]/g,'').trim(),id='hd-'+p.slice(0,8)+[...name].reduce((h,c)=>(h*31+c.charCodeAt())>>>0,7).toString(36);if(byId.has(id))continue;
+  const head=norm(name.split(/,| - | with | w\/| for | \(/i)[0]),x={id,name,dept:deptOf(head),low,now,was,stores:+v[at.stores],iso:v[at.since],since:day(v[at.since]),pic,box:[0,0,600,600],W:600,H:600,mode:'m',hay:norm(name),head};
+  byId.set(id,x);rest.push(x)}
+ readOn=j.made.slice(0,10);lost=false;ALL=[...D,...rest.sort(by.stores)];
+}).catch(()=>{lost=true;asked=null}));
+const find1=id=>byId.get(id)||S.kept[id];
+// every word has to start a word of the name; naming the thing itself ("drill", not "drill bit") counts most
+function seek(l,t,key='hay'){const w=norm(t).trim().split(' ').filter(Boolean).map(k=>k.length>3?k.replace(/(?<=ch|sh|x|ss)es$|(?<!s)s$/,''):k);if(!w.length)return [];const last=w.at(-1),p=' '+w.join(' ');
+ return l.map(x=>{const h=x[key];if(!w.every(k=>h.includes(' '+k)))return 0;const e=(x.head||h).trim().split(' ').pop();return [x,(e===last||e===last+'s'||e===last+'es'?4:0)+(h.includes(p)?2:0)+(x.clean!==undefined?.5:0)]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(a=>a[0])}
 const HEART='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2.200A4.300 4.300 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
 const heart=x=>`<button class="heart" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}" aria-label="Save ${esc(x.name)}">${HEART}</button>`;
 // prices look like a shelf tag, and read as plain text to a screen reader
 const pr=c=>{const [d,p]=(c/100).toFixed(2).split('.');return `<span class="amt"><span class="vh">$${d}.${p}</span><span aria-hidden="true"><i>$</i>${d}<small>${p}</small></span></span>`};
-const by={stores:(a,b)=>b.stores-a.stores,off:(a,b)=>a.low/a.was-b.low/b.was,low:(a,b)=>a.low-b.low,new:(a,b)=>b.iso.localeCompare(a.iso)};
+const by={picks:()=>0,stores:(a,b)=>b.stores-a.stores,off:(a,b)=>a.low/a.was-b.low/b.was,low:(a,b)=>a.low-b.low,new:(a,b)=>b.iso.localeCompare(a.iso)};
 // One photo, cropped to the product. px is about how wide it will be drawn; w fixes the width on a shelf row.
-const cut=(x,px,w)=>{const [a,b,c,h]=x.box,pc=n=>(n*100).toFixed(2)+'%',o=`<span class="cut" style="--ar:${(c/h).toFixed(4)};--i:${pc(x.W/c)};--l:${pc(-a/c)};--t:${pc(-b/h)};--ih:${pc(x.H/h)}${w?`;--w:${w.toFixed(1)}px`:''}"><img ${src(x,px*x.W/c)} alt="" loading="lazy" decoding="async" data-letter=""></span>`;return x.mode==='s'?o:`<span class="hold">${o}</span>`};
-const up=x=>x.mode==='s'?'':' up2';
+const cut=(x,px,w)=>{const [a,b,c,h]=x.box,pc=n=>(n*100).toFixed(2)+'%',o=`<span class="cut" style="--ar:${(c/h).toFixed(4)};--i:${pc(x.W/c)};--l:${pc(-a/c)};--t:${pc(-b/h)};--ih:${pc(x.H/h)}${w?`;--w:${w.toFixed(1)}px`:''}"><img ${src(x,px*x.W/c)} alt="" loading="lazy" decoding="async" data-letter=""></span>`;return x.mode==='s'?o:x.mode==='m'?o.replace('"cut"','"cut mul"'):`<span class="hold">${o}</span>`};
+const hung=x=>x.mode==='m'?{...x,mode:'p'}:x;
+const up=x=>x.mode==='s'||x.mode==='m'?'':' up2';
 const lines=x=>x.shop?[['Regular',money(x.was)],['Now',money(x.low),1],['Sold by',x.shop]]:[['Regular',money(x.was)],['Most stores',money(x.now)],['As low as',money(x.low),1],['Seen at',x.stores+' stores'],['Since',x.since]];
 const go=(x,c,t)=>x.shop?`<a class="${c}" href="${x.url}" target="_blank" rel="noopener noreferrer">${t}</a>`:`<button class="${c}" data-do="open" data-id="${x.id}">${t}</button>`;
 const front=(x,t)=>`<button class="tag${x.shop?' solo':''}" data-do="turn" aria-expanded="false" style="--t:${t}deg"><span class="vh">${esc(x.name)}, </span>${x.shop?'':'<span class="up">as low as</span>'}${pr(x.low)}<s><span class="vh">was </span>${money(x.was)}</s><em>${off(x)}% off</em><span class="vh"> Turn over for more</span></button>`;
 const X='<button class="x" data-do="turnback" aria-label="Turn the tag back"></button>';
 const back=x=>`<div class="back" hidden>${X}<dl>${lines(x).map(([k,v,l])=>`<dt${l?' class="lo"':''}>${k}</dt><dd${l?' class="lo"':''}>${v}</dd>`).join('')}</dl>${go(x,'btn k',x.shop?'Shop now':'Open item')}</div>`;
 const TILT=[-1.5,1,-.5,2,-1];
-const it=(x,h,label,k)=>{const w=h*x.box[2]/x.box[3];return `<div class="it" data-turn>${x.shop?`<a class="stand${up(x)}" href="${x.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)} at ${esc(x.shop)}">${cut(x,w,w)}</a>`:`<button class="stand${up(x)}" data-do="open" data-id="${x.id}" aria-label="Open ${esc(x.name)}">${cut(x,w,w)}</button>`}<span class="lab"${label?'':' style="width:0;min-width:100%"'}>${label||esc(x.name)}</span><div class="hang">${front(x,TILT[k%5])}${back(x)}</div></div>`};
+const it=(y,h,label,k)=>{const x=hung(y),w=h*x.box[2]/x.box[3];return `<div class="it" data-turn>${x.shop?`<a class="stand${up(x)}" href="${x.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)} at ${esc(x.shop)}">${cut(x,w,w)}</a>`:`<button class="stand${up(x)}" data-do="open" data-id="${x.id}" aria-label="Open ${esc(x.name)}">${cut(x,w,w)}</button>`}<span class="lab"${label?'':' style="width:0;min-width:100%"'}>${label||esc(x.name)}</span><div class="hang">${front(x,TILT[k%5])}${back(x)}</div></div>`};
 // How tall something stands: dearer things are usually bigger, and wide things sit lower.
 const rise=(x,H)=>{const a=x.box[2]/x.box[3],k=Math.min(1,.54+.25*Math.log10(Math.max(x.was,1000)/1000))*(/batter|bulb|night light|adapter|surge|gloves/i.test(x.name)?.66:1),h=H*k*Math.min(1,.98/Math.sqrt(a));return Math.min(h,H*1.25/a)};
 const shelf=(l,w)=>`<div class="row wall auto ${w}" tabindex="0" role="region" aria-label="Shelf">${l.map((x,k)=>it(x,rise(x,148),'',k)).join('')}</div>`;
-const card=(x,k)=>{const big=!x.shop&&k%11===0&&(!k||listed-k>3);return `<article class="card${big?' wide':''}" data-card="${x.id}"><span class="shot ${big?wall(x):''}${up(x)}">${cut(x,big?250:130)}</span>${x.shop?'':heart(x)}<div class="inf"><h3>${go(x,'',esc(x.name))}</h3><p class="by">${x.shop?(x.logo?`<img class="logo2" src="${PIC.logo(x.logo)}" alt="" loading="lazy" data-letter="">`:'')+`Sold by ${esc(x.shop)}`:`The Home Depot, ${x.stores} stores`}</p><div class="cost">${x.shop?'':`<small>as low as${x.low<x.now?', at some stores':''}</small>`}${pr(x.low)}<b>${off(x)}% off</b></div>${x.shop?'':`<p>Most stores ${money(x.now)}</p>`}<p>Regular <s>${money(x.was)}</s></p></div></article>`};
+const card=(x,k)=>{const big=!x.shop&&x.mode!=='m'&&k%11===0&&(!k||listed-k>3);return `<article class="card${big?' wide':''}" data-card="${x.id}"><span class="shot ${big?wall(x):''}${up(x)}">${cut(x,big?250:130)}</span>${x.shop?'':heart(x)}<div class="inf"><h3>${go(x,'',esc(x.name))}</h3><p class="by">${x.shop?(x.logo?`<img class="logo2" src="${PIC.logo(x.logo)}" alt="" loading="lazy" data-letter="">`:'')+`Sold by ${esc(x.shop)}`:`The Home Depot, ${x.stores} stores`}</p><div class="cost">${x.shop?'':`<small>as low as${x.low<x.now?', at some stores':''}</small>`}${pr(x.low)}<b>${off(x)}% off</b></div>${x.shop?'':`<p>Most stores ${money(x.now)}</p>`}<p>Regular <s>${money(x.was)}</s></p></div></article>`};
 
 /* parts that never change */
 $('qd').innerHTML='<option value="All">All departments</option>'+DEPTS.map(d=>`<option>${d[0]}</option>`).join('');
-const day=t=>new Date(t+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 $('made').textContent=D.length?`${D.length} picks from more than ${(Math.floor(LIST.total/100)*100).toLocaleString('en-US')} Home Depot markdowns. Updated ${day(LIST.made)}.`:'The deal list did not load. Please refresh the page.';
 $('aisles').innerHTML=DEPTS.map(([n])=>`<button data-do="dept" data-id="${n}">${n}<small>${D.filter(x=>x.dept===n).length} items</small></button>`).join('');
 // Home shelves are picked and sized by rule from the deals above, and a shelf with too little to show stays off the page.
-const LBL=['Patio umbrella','Office chair','Doctor kit','Dutch oven','Electric mop','Bistro set'],label=x=>x.lab||LBL[x.id.slice(6)]||'';
+const label=x=>x.lab||'';
 const drop=x=>x.was-x.low,best=(l,n)=>{const c={},r=new Map(l.map(x=>[x,c[x.dept]=(c[x.dept]||0)+1]));return [...l].sort((a,b)=>r.get(a)-r.get(b)||drop(b)-drop(a)).slice(0,n)}; // the biggest drop in every department first, then the runners-up
-const SHELF={main:[216,best([...D].filter(x=>x.clean).sort((a,b)=>drop(b)-drop(a)),10)],bath:[196,D.filter(x=>/faucet/.test(x.name)).sort(by.off)],tools:[150,D.filter(x=>x.dept==='Tools'&&x.clean).sort(by.off).slice(0,7)],ten:[158,D.filter(x=>x.low<1000&&x.clean).sort(by.low).slice(0,9)],online:[160,O]};
-const FEW={main:3,bath:3,tools:3,ten:4,online:1};
-document.querySelectorAll('[data-shelf]').forEach(n=>{const [H,l]=SHELF[n.dataset.shelf];if(l.length<FEW[n.dataset.shelf])n.closest('.bay').hidden=n.dataset.shelf!=='main';else n.innerHTML=l.map((x,k)=>it(x,rise(x,H),label(x),k)).join('')});
+const SHELF={main:[216,best([...D].filter(x=>x.clean).sort((a,b)=>drop(b)-drop(a)),10)],bath:[196,D.filter(x=>/faucet/.test(x.name)).sort(by.off)],tools:[150,D.filter(x=>x.dept==='Tools'&&x.clean).sort(by.off).slice(0,7)],ten:[158,D.filter(x=>x.low<1000&&x.clean).sort(by.low).slice(0,9)]};
+const FEW={main:3,bath:3,tools:3,ten:4,online:4};
+const stock=k=>{const n=document.querySelector(`[data-shelf=${k}]`),[H,l]=SHELF[k],few=l.length<FEW[k];n.closest('.bay').hidden=few&&k!=='main';if(!few)n.innerHTML=l.map((x,i)=>it(x,rise(x,H),label(x),i)).join('')};
+Object.keys(SHELF).forEach(stock);
 document.querySelector('.pair').classList.toggle('one',document.querySelectorAll('.pair .bay:not([hidden])').length===1);
 document.querySelector('.tag')?.classList.add('sway');
 if(SHELF.bath[1].length)$('fh').textContent='Faucets from '+money(Math.min(...SHELF.bath[1].map(x=>x.low)));
@@ -485,20 +531,36 @@ if(SHELF.bath[1].length)$('fh').textContent='Faucets from '+money(Math.min(...SH
 const mats=D.filter(x=>x.dept==='Holiday'&&/doormat/.test(x.name)),same=c=>mats.filter(x=>x.low===c),M=mats.map(x=>same(x.low)).sort((a,b)=>b.length-a.length)[0]||[];
 if(M.length<4)$('mats').closest('.bay').hidden=true;
 else $('mats').innerHTML=`<div class="tag"><span class="up">as low as</span>${pr(M[0].low)}<s>${money(M[0].was)}</s><span style="font-size:12.5px;font-weight:700">each</span><em>${off(M[0])}% off</em></div>`+M.map(x=>`<button class="mat" data-do="open" data-id="${x.id}">${cut(x,186,186)}${esc(x.name.replace(/ (coir )?doormat/,''))}</button>`).join('');
-$('oshop').innerHTML=O.map(card).join('');
-{const x=D.find(x=>/microwave/i.test(x.name)&&x.clean)||D.find(x=>x.clean&&x.box[2]>x.box[3]*1.2&&x.box[2]<x.box[3]*2)||D.find(x=>x.clean);
-$('xban').innerHTML=`<div class="t"><h1>Is it <b>cheaper?</b></h1><p>Pick the item in your hand. We'll put the shelf price next to it.</p></div>${x?cut(x,130,innerWidth<721?104:210):''}`}
+// Store icons come from the stores; where one cannot load, its first letter stands in.
+const ICON={Walmart:'walmart.com/apple-touch-icon.png',Target:'target.com/apple-touch-icon.png','Best Buy':'bestbuy.com/favicon.ico',Amazon:'amazon.com/favicon.ico',"Lowe's":'lowes.com/favicon.ico','Home Depot':'homedepot.com/favicon.ico',Costco:'costco.com/apple-touch-icon.png',"Sam's Club":'samsclub.com/favicon.ico',"Kohl's":'kohls.com/favicon.ico',"Macy's":'macys.com/favicon.ico',Walgreens:'walgreens.com/apple-touch-icon.png',Staples:'staples.com/favicon.ico',eBay:'ebay.com/favicon.ico',Woot:'woot.com/favicon.ico'};
+const icon=n=>`<span class="lg" aria-hidden="true"><img src="https://www.${ICON[n]}" alt="" loading="lazy" data-letter="${n[0].toUpperCase()}"></span>`;
+const ago=t=>{const d=new Date(t),n=Math.round((new Date().setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);return n<1?'today':n<2?'yesterday':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+// DealNews lets others show its deals when it is named and the title, picture and link stay as they are.
+const deal=d=>[`<span class="pic"><img src="${PIC.deal(d.pic)}" alt="" loading="lazy" decoding="async" data-letter="${d.shop[0].toUpperCase()}"></span>`,`<h3><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>`,`via DealNews, posted ${ago(d.at)}`];
+const CREDIT='<p class="credit">Found by <a href="https://www.dealnews.com/" target="_blank" rel="noopener noreferrer">DealNews</a>. The titles, pictures and links are theirs. Prices can change after a deal is posted.</p>';
+function drawBig(focus){
+ const on=BIG.find(b=>b[0]===shop)||BIG[0];
+ for(const id of['big','cbig']){const box=$(id);box.hidden=!on;if(!on)continue;const n=box.querySelector('[data-big]'),x=n.querySelector('.sel')?.scrollLeft||0;
+  n.innerHTML=`<div class="sel rail" role="group" aria-label="Pick a store">${BIG.map(([s,l])=>`<button data-do="shop" data-id="${esc(s)}" aria-pressed="${s===on[0]}">${icon(s)}${esc(s)}</button>`).join('')}</div><div class="deals rail" tabindex="0" role="region" aria-label="Deals at ${esc(on[0])}">${on[1].map(d=>{const [a,b,c]=deal(d);return `<article class="deal">${a}${b}<p>${c}</p></article>`}).join('')}</div>${CREDIT}`;
+  n.querySelector('.sel').scrollLeft=x}
+}
+function drawOnline(){SHELF.online=[160,O.slice(0,9)];stock('online');$('online2').hidden=!O.length;$('oshop').innerHTML=O.map(card).join('')}
+function late(){online();drawBig();drawOnline();$('tries').innerHTML=['drill','air fryer','vacuum','faucet','TV','laptop','heater','grill cover','light bulbs'].filter(t=>seek(D,t).length||deals(t).length).slice(0,4).map(t=>`<button data-do="try" data-id="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');if(page==='cheaper')drawVs()}
+const deals=t=>seek(BIG.flatMap(b=>b[1]),t);
 
 // The catalog loads 11 items at a time and is only rebuilt when the search, department or order changes.
 function drawGrid(add){
- const q=$('q').value.toLowerCase().trim(),w=q.split(/\s+/).filter(Boolean),[lo,hi]=$('price').value.split(',').map(Number),k=[dept,q,$('price').value,$('sort').value].join('|');
- const l=D.filter(x=>(dept==='All'||x.dept===dept)&&x.low>=lo&&x.low<hi&&w.every(t=>(x.name+' '+x.dept).toLowerCase().includes(t))).sort(by[$('sort').value]),n=listed=l.length;
- if(!add&&k!==drawn)shown=11;if(n-shown<4)shown=Math.max(shown,n); // never leave one or two behind a button
+ const q=$('q').value.toLowerCase().trim(),[lo,hi]=$('price').value.split(',').map(Number),k=[dept,q,$('price').value,$('sort').value,every,!!ALL].join('|');
+ const sort=$('sort').value,wide=every||!!q||sort!=='picks'||!!$('price').selectedIndex; // anything beyond browsing the picks looks through the whole list
+ if(wide&&!ALL)full().then(()=>{drawn='';if(page==='clearance')drawGrid()});
+ const pool=wide&&ALL?ALL:D,fit=x=>(dept==='All'||x.dept===dept)&&x.low>=lo&&x.low<hi,l=q?seek(pool.filter(fit),q):pool.filter(fit);if(sort!=='picks')l.sort(by[sort]);const n=listed=l.length;
+ if(!add&&k!==drawn&&drawn)shown=11;if(n-shown<4)shown=Math.max(shown,n); // never leave one or two behind a button
  if(add){const from=$('grid').children.length;$('grid').insertAdjacentHTML('beforeend',l.slice(from,shown).map((x,i)=>card(x,from+i)).join(''));$('grid').children[from]?.querySelector('h3 button').focus({preventScroll:true})}
  else if(k!==drawn){drawn=k;$('grid').innerHTML=l.slice(0,shown).map(card).join('');
   if(D.length){$('chips').innerHTML=['All',...DEPTS.map(d=>d[0])].map(n=>{const m=D.filter(x=>n==='All'||x.dept===n),f=m.find(x=>x.clean&&(n!=='All'||x.was>50000))||m[0];return `<button data-do="dept" data-id="${n}" aria-pressed="${n===dept}"><span class="shot${up(f)}">${cut(f,50)}</span><b>${n}</b><small>${m.length}</small></button>`}).join('');const on=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=on.offsetLeft-$('chips').offsetLeft-20}}
- $('none').hidden=!!n;$('grid').hidden=!n;$('count').textContent=`${n} item${n===1?'':'s'}`;$('qd').value=dept;
- $('more').hidden=n<=shown;$('morep').textContent=`Showing ${Math.min(shown,n)} of ${n}`;
+ $('none').hidden=!!n;$('grid').hidden=!n;const N=n.toLocaleString('en-US'),rest=!wide&&LIST.total>D.length;
+ $('count').textContent=wide&&!ALL?lost?`${N} of our picks. The full list did not load.`:`Looking through ${LIST.total.toLocaleString('en-US')} items`:rest?`${n} picks`:`${N} item${n===1?'':'s'}`;$('qd').value=dept;
+ $('more').hidden=n<=shown&&!rest;$('morep').textContent=n>shown?`Showing ${Math.min(shown,n)} of ${N}`:'That is every pick.';$('moreb').textContent=n>shown?'Show more items':dept==='All'?`Show all ${LIST.total.toLocaleString('en-US')} markdowns`:`Show everything in ${dept.toLowerCase()}`;$('moreb').dataset.do=n>shown?'more':'every';
 }
 // Penny finds: drawn samples, never real items. Signed out they stay out of focus and there is nothing real behind them.
 const ART=[['SAMPLE LAMP',2498,150,'0 0 90 150','<path fill="#EFE3C4" d="M24 0h42l20 62H4z"/><path fill="#DCCB9F" d="M52 0h14l20 62H62z"/><path fill="#8B6A3E" d="M41 62h8v62h-8z"/><ellipse cx="45" cy="138" rx="30" ry="11" fill="#6E512C"/><ellipse cx="45" cy="133" rx="30" ry="10" fill="#A07B48"/>'],
@@ -509,30 +571,42 @@ const ART=[['SAMPLE LAMP',2498,150,'0 0 90 150','<path fill="#EFE3C4" d="M24 0h4
 ['SAMPLE RUG',4900,160,'0 0 58 160','<path fill="#6C4E80" d="M4 10h50v140H4z"/><path fill="#573D69" d="M40 10h14v140H40z"/><path fill="#E8C46A" d="M4 34h50v7H4zM4 118h50v7H4zM4 74h50v11H4z"/><ellipse cx="29" cy="150" rx="25" ry="9" fill="#573D69"/><ellipse cx="29" cy="10" rx="25" ry="9" fill="#8D6CA3"/><path d="M29 10m-14 0a14 5 0 1 1 14 5a8 3 0 1 1 6-4" fill="none" stroke="#573D69" stroke-width="2.500"/>']];
 function drawFinds(){
  $('navfinds').textContent=S.member?'Penny Deals':'Member finds';const on=S.member&&S.penny,sharp=on&&$('finds').dataset.on==='no';
- const row=`<div class="row wall w-penny ${on?(sharp?'focus':''):'soft'}" ${on?'tabindex="0" role="region" aria-label="Sample penny shelf"':'inert aria-hidden="true"'}>${ART.map(([n,was,h,vb,p],k)=>`<div class="it" data-turn><span class="stand"><svg class="art" style="--g:${h}" viewBox="${vb}" aria-hidden="true">${p}</svg></span><span class="lab">${n[0]+n.slice(1).toLowerCase()}</span><div class="hang"><button class="tag solo" data-do="turn" aria-expanded="false" style="--t:${TILT[k%5]}deg"><span class="vh">${n.toLowerCase()}, </span><span class="cent">1¢</span><s>${money(was)}</s><em>99% off</em><span class="vh"> Turn over for the receipt</span></button><div class="back rc" hidden>${X}<dl><dt>Regular</dt><dd>${money(was)}</dd></dl><p class="hit"><span>${n}</span><span>$0.01</span></p><p>Made-up receipt. ${S.zip?`Stores near ${S.zip} would show here.`:'Add your ZIP to see stores.'}</p></div></div></div>`).join('')}</div>`;
+ const row=`<div class="row wall ${on?(sharp?'focus':''):'soft'}" ${on?'tabindex="0" role="region" aria-label="Sample penny shelf"':'inert aria-hidden="true"'}>${ART.map(([n,was,h,vb,p],k)=>`<div class="it" data-turn><span class="stand"><svg class="art" style="--g:${h}" viewBox="${vb}" aria-hidden="true">${p}</svg></span><span class="lab">${n[0]+n.slice(1).toLowerCase()}</span><div class="hang"><button class="tag solo" data-do="turn" aria-expanded="false" style="--t:${TILT[k%5]}deg"><span class="vh">${n.toLowerCase()}, </span><span class="cent">1¢</span><s>${money(was)}</s><em>99% off</em><span class="vh"> Turn over for the receipt</span></button><div class="back rc" hidden>${X}<dl><dt>Regular</dt><dd>${money(was)}</dd></dl><p class="hit"><span>${n}</span><span>$0.01</span></p><p>Made-up receipt. ${S.zip?`Stores near ${S.zip} would show here.`:'Add your ZIP to see stores.'}</p></div></div></div>`).join('')}</div>`;
  $('finds').dataset.on=on?'yes':'no';
- $('finds').innerHTML=`<div class="wall w-penny signrow"><div class="sign">${!S.member?'<h2>Member finds</h2><b>up to 99% off</b><p>Join to bring this shelf into focus. You choose if you want to see it.</p><button class="btn" data-do="join">Join</button>'
+ $('finds').innerHTML=`<div class="back0"><div class="wall signrow"><div class="sign">${!S.member?'<h2>Member finds</h2><b>up to 99% off</b><p>Join to bring this shelf into focus. You choose if you want to see it.</p><button class="btn" data-do="join">Join</button>'
  :!S.penny?'<h2>Penny Deals</h2><b>See them?</b><p>Some clearance keeps dropping until it rings up for a penny. Stores often pull these, so a find is a lead, not a promise.</p><button class="btn" data-do="opt">Turn on Penny Deals</button>'
- :'<h2>Penny Deals</h2><p>Tap a tag to see its receipt. Availability varies by store.</p><button class="link" data-do="optout">Turn off</button>'}</div></div>${row}<p class="cap2">These six items are drawn samples, not real finds.</p>`;
+ :'<h2>Penny Deals</h2><p>Tap a tag to see its receipt. Availability varies by store.</p><button class="link" data-do="optout">Turn off</button>'}</div></div>${row}</div><p class="cap2">These six items are drawn samples, not real finds.</p>`;
 }
 function drawItem(){
- const x=D.find(d=>d.id===openId);if(!x)return;
- $('item').innerHTML=`<button class="link" data-do="back">‹ Back</button><div class="itemx" data-turn><div class="stagew"><div class="scene ${wall(x)}${up(x)}">${cut(x,420).replace(' loading="lazy"','')}</div>${heart(x)}<div class="edge"><span>The Home Depot</span><span>${x.dept}</span></div><div class="under big"><div class="hang">${front(x,-2)}<div class="back" hidden>${X}${S.member?`<svg class="bc" role="img" aria-label="Sample barcode" viewBox="0 0 121 40" preserveAspectRatio="none" style="display:block;width:100%;height:74px"><path d="${BARS}"/></svg><p style="margin-top:8px"><b>Sample barcode.</b> Show it at a price scanner.</p>`:'<p style="position:relative;font-size:15px"><b>SKU and barcode are for members.</b></p><button class="btn k" data-do="join">Join</button>'}</div></div><p class="aside note">Turn the tag over for the SKU and barcode.</p></div></div>
+ const x=find1(openId);if(!x){$('item').innerHTML='<p class="wait">Finding that item in the full list.</p>';return}
+ const more=D.filter(d=>d.dept===x.dept&&d!==x);$('item').innerHTML=`<button class="link" data-do="back">‹ Back</button><div class="itemx" data-turn><div class="stagew"><div class="scene ${wall(x)}${up(hung(x))}">${cut(hung(x),420).replace(' loading="lazy"','')}</div>${heart(x)}<div class="edge"><span>The Home Depot</span><span>${x.dept==='Other'?'Clearance':x.dept}</span></div><div class="under big"><div class="hang">${front(x,-2)}<div class="back" hidden>${X}${S.member?`<svg class="bc" role="img" aria-label="Sample barcode" viewBox="0 0 121 40" preserveAspectRatio="none" style="display:block;width:100%;height:74px"><path d="${BARS}"/></svg><p style="margin-top:8px"><b>Sample barcode.</b> Show it at a price scanner.</p>`:'<p style="position:relative;font-size:15px"><b>SKU and barcode are for members.</b></p><button class="btn k" data-do="join">Join</button>'}</div></div><p class="aside note">Turn the tag over for the SKU and barcode.</p></div></div>
 <div class="det"><h1 tabindex="-1" id="ih">${esc(x.name)}</h1><p class="from">The Home Depot, seen at ${x.stores} stores</p>
 <dl class="rows"><div class="hi"><dt>As low as</dt><dd>${pr(x.low)}</dd></div><div><dt>Most stores</dt><dd>${money(x.now)}</dd></div><div><dt>Regular</dt><dd><s>${money(x.was)}</s></dd></div><div><dt>You save</dt><dd>up to ${money(x.was-x.low)}</dd></div></dl>
 <div class="cta">${S.member&&S.zip?'':S.member?'<button class="btn" data-do="gozip">Add my ZIP</button>':'<button class="btn" data-do="join">See stores near me</button>'}<button class="btn o" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}">${has(x.id)?'Saved':'Save'}</button><button class="btn o" data-do="vs" data-id="${x.id}">Is it cheaper?</button></div>
-${S.member&&S.zip?`<div class="box"><span class="sample">Sample</span><p><b>Stores near ${S.zip}</b> will list here, closest first.</p></div>`:''}<p class="note">First seen on clearance ${x.since}. Last read by Dec 23. Prices vary by store.</p></div></div>
-<section class="s"><div class="hd"><h2>More in ${x.dept.toLowerCase()}</h2><button class="all" data-do="dept" data-id="${x.dept}">See all ›</button></div></section><div class="bay">${shelf(D.filter(d=>d.dept===x.dept&&d!==x),wall(x))}</div>`;
+${S.member&&S.zip?`<div class="box"><span class="sample">Sample</span><p><b>Stores near ${S.zip}</b> will list here, closest first.</p></div>`:''}<p class="note">First seen on clearance ${x.since}. Last read by ${day(readOn)}. Prices vary by store.</p></div></div>
+${more.length?`<section class="s"><div class="hd"><h2>More in ${x.dept.toLowerCase()}</h2><button class="all" data-do="dept" data-id="${x.dept}">See all ›</button></div></section><div class="bay">${shelf(more,wall(x))}</div>`:''}`;
 }
-const amz=t=>`<a class="btn k" href="https://www.amazon.com/s?k=${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Check Amazon</a>`;
-function verdict(){const x=D.find(d=>d.id===vsId),raw=mine.replace(/[$,\s]/g,''),c=Math.round(raw*100),g=c-x.now;$('verdict').textContent=!raw||!(c>=0)?'Type the price in front of you.':g>0?`The shelf wins by ${money(g)}.`:g<0?`Yours wins by ${money(-g)}.`:'Same price as most stores.'}
+// Each store's own search. We link to it and never claim to know the price there.
+const LOOK=[['Walmart','walmart.com/search?q='],['Target','target.com/s?searchTerm='],['Best Buy','bestbuy.com/site/searchpage.jsp?st='],['Amazon','amazon.com/s?k='],["Lowe's",'lowes.com/search?searchTerm='],['Home Depot','homedepot.com/s/'],['Costco','costco.com/s?keyword='],['eBay','ebay.com/sch/i.html?_nkw=']];
+function verdict(){const x=find1(vsId),raw=mine.replace(/[$,\s]/g,''),c=Math.round(raw*100),g=c-x.now;$('verdict').textContent=!raw||!(c>=0)?'Type the price in front of you.':g>0?`Clearance wins by ${money(g)}.`:g<0?`Yours wins by ${money(-g)}.`:'Same price as most stores.'}
+const duel=x=>`<div class="vs" id="vs"><div class="duel"><div class="side y"><span>Home Depot clearance</span><strong>${pr(x.now)}</strong><span>most of ${x.stores} stores</span></div><span class="vsb" aria-hidden="true">vs</span><label class="side"><span>In front of you</span><input class="big-in" id="mine" inputmode="decimal" autocomplete="off" placeholder="$0.00" value="${esc(mine)}"><span class="mute">any store, any site</span></label></div><p class="verdict" id="verdict" aria-live="polite"></p><p class="two"><button class="btn k" data-do="open" data-id="${x.id}">Open item</button></p></div>`;
+const row=x=>{const on=x.id===vsId;return `<article class="hit"${on?' data-on':''}><span class="shot${up(x)}">${cut(x,84)}</span><div><h3><button data-do="pick" data-id="${x.id}" aria-expanded="${on}">${esc(x.name)}</button></h3><p>${x.stores.toLocaleString('en-US')} store${x.stores===1?'':'s'}. Regular <s>${money(x.was)}</s></p></div><div class="cost">as low as${pr(x.low)}<b>${off(x)}% off</b></div></article>${on?duel(x):''}`};
+const offer=x=>`<article class="hit"><span class="shot${up(x)}">${cut(x,84)}</span><div><h3>${go(x,'',esc(x.name))}</h3><p>Sold by ${esc(x.shop)}. Regular <s>${money(x.was)}</s></p></div><div class="cost">${pr(x.low)}<b>${off(x)}% off</b></div></article>`;
 function drawVs(){
- const t=$('cq').value.trim(),w=t.toLowerCase().split(/\s+/).filter(Boolean),l=D.filter(x=>w.every(k=>(x.name+' '+x.dept).toLowerCase().includes(k)));
- if(l.length&&!l.some(x=>x.id.startsWith(vsId)))vsId=l[0].id;const x=l.find(d=>d.id.startsWith(vsId));if(x)vsId=x.id;
- $('picks').innerHTML=(w.length?l:[...(x?[x]:[]),...l.filter(d=>d!==x).sort(by.stores)]).slice(0,16).map(d=>`<button class="pick" data-do="pick" data-id="${d.id}" aria-pressed="${d.id===vsId}"><span class="scene ${wall(d)}${up(d)}">${cut(d,110)}</span><span class="nm">${esc(d.name)}</span></button>`).join('');
- $('vs').innerHTML=x?`<div class="duelhead" id="vsh" tabindex="-1"><span class="scene ${wall(x)}${up(x)}">${cut(x,120)}</span><span>${esc(x.name)}</span></div><div class="duel"><div class="side y"><span>On the shelf</span><strong>${pr(x.now)}</strong><span>most of ${x.stores} stores</span></div><span class="vsb" aria-hidden="true">vs</span><label class="side"><span>In front of you</span><input class="big-in" id="mine" inputmode="decimal" autocomplete="off" placeholder="$0.00" value="${esc(mine)}"><span class="mute">any store, any site</span></label></div><p class="verdict" id="verdict" aria-live="polite"></p><p class="center">${amz(x.name)}</p><p class="center mute" style="font-size:13px;margin-top:8px">We have not checked Amazon's price.</p>`
- :`<div class="center" style="padding:40px 0"><h2 style="font-weight:300;font-size:26px;margin-bottom:14px">${t?`No shelf price for "${esc(t)}" in this demo`:'Type the item you are holding'}</h2>${amz(t)}</div>`;
- if(x)verdict();
+ const t=$('cq').value.trim(),only=!t&&vsId&&find1(vsId);
+ if(t&&!ALL)full().then(()=>{if(page==='cheaper')drawVs()});
+ $('tries').hidden=!!(t||only);
+ if(!t&&!only){$('hits').innerHTML='';$('said').textContent='';$('cbig').hidden=!BIG.length;return}
+ const l=only?[only]:seek(ALL||D,t),b=only?[]:deals(t),o=only?[]:seek(O.map(x=>({...x,hay:norm(x.name)})),t),n=l.length,q=only?only.name.split(',')[0]:t,wait=!only&&!ALL;
+ const sec=(h,c,body)=>`<section class="s"><div class="hd"><h2>${h}${c?` <small>${c.toLocaleString('en-US')}</small>`:''}</h2></div>${body}</section>`;
+ $('hits').innerHTML=(n||wait?sec('On clearance at Home Depot',wait||only?0:n,l.slice(0,hitsN).map(row).join('')+(wait?`<p class="wait">${lost?'The full clearance list did not load, so these are only our picks.':`Looking through ${LIST.total.toLocaleString('en-US')} clearance items.`}</p>`:n>hitsN?`<div class="more"><button class="btn o" data-do="hits">Show more of ${n.toLocaleString('en-US')}</button></div>`:'')):'')
+  +(b.length?sec('Deals at other stores',b.length,b.slice(0,8).map(d=>{const [p,h,c]=deal(d);return `<article class="hit">${p}<div style="grid-column:2/-1">${h}<p>${esc(d.shop)}, ${c}</p></div></article>`}).join('')+CREDIT):'')
+  +(o.length?sec('Online deals',o.length,o.slice(0,4).map(offer).join('')):'')
+  +(n||b.length||o.length||wait?'':`<p class="wait">Nothing on our lists matches "${esc(t)}" today. One of these stores may have it.</p>`)
+  +sec('See the price at',0,`<div class="go">${LOOK.map(([s,u])=>`<a href="https://www.${u}${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${icon(s)}${esc(s)}</a>`).join('')}</div><p class="credit">Opens each store's own search for "${esc(q)}". We have not checked these prices.</p>`);
+ $('said').textContent=wait||only?'':`${n} on clearance, ${b.length+o.length} other deals`;
+ $('cbig').hidden=!BIG.length||!!t;
+ if($('verdict'))verdict();
 }
 const NAMES={home:'Home',clearance:'Clearance',item:'Item page',cheaper:'Is it cheaper?',me:'Profile'};
 const IC={cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',rec:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',msg:'M4 5h16v11H9l-5 4z',book:'M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM21 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'};
@@ -546,7 +620,7 @@ function drawMe(){
  const r=RANKS.find(x=>x[0]===(peek||'Scout')),ini=esc(who().split(/[ _.-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
  $('me-page').innerHTML=!S.member?`<section class="lan w-peg"><div class="hang"><div class="badge"><span class="ring"><b>?</b></span><span class="who"><strong style="--n:9">Your name here</strong><span>Scout, 0 XP</span></span><em>Join and hang this up</em></div></div><button class="btn k" style="margin-top:20px;min-width:220px" data-do="join">Join</button></section><section class="s"><p class="lead">Track items, see which stores near you have them, earn XP for finds that help other shoppers, and choose whether to see Penny Deals.</p></section>${desk()}`
  :`<section class="lan w-peg" data-turn><div class="hang"><button class="badge" data-do="turn" aria-expanded="false"><span class="ring" style="--p:${r[1]/1.5}"><b>${ini}</b></span><span class="who"><strong style="--n:${Math.max(...who().split(" ").map(w=>w.length))}">${esc(who())}</strong><span>${r[0]}, ${r[1]} XP</span></span><em>${peek?`Preview: this is a ${r[0]} badge`:'25 XP to Tracker'}</em><span class="vh"> Turn over for your counts</span></button><div class="back" hidden>${X}<dl>${[['Finds shared',0],['Items checked',0],['Reward Points',0],['Items tracked',S.saved.length]].map(([n,v])=>`<dt>${n}</dt><dd>${v}</dd>`).join('')}</dl><button class="btn k" data-do="turnback">Turn back</button></div></div><button class="rename" data-do="rename">Change username</button></section>
-<section class="s"><div class="hd"><h2>Tracked items</h2><a href="#/clearance">Add more ›</a></div></section>${S.saved.length?`<div class="bay">${shelf(D.filter(x=>has(x.id)),'w-peg')}</div>`:'<div class="bare w-peg"><p>Nothing on your shelf yet. Tap the heart on any item and it stands here.</p><div class="edge"></div></div>'}
+<section class="s"><div class="hd"><h2>Tracked items</h2><a href="#/clearance">Add more ›</a></div></section>${S.saved.length?`<div class="bay">${shelf(S.saved.map(find1).filter(Boolean),'w-peg')}</div>`:'<div class="bare w-peg"><p>Nothing on your shelf yet. Tap the heart on any item and it stands here.</p><div class="edge"></div></div>'}
 <section class="s"><div class="hd"><h2>Your rank</h2></div><p class="lead">Receipts, shelf photos and store checks that help other shoppers earn XP. Tap a tag to preview that badge.</p></section>
 <div class="bay ranks"><div class="row wall w-peg">${RANKS.map(([n,xp,p],i)=>`<div class="it"><span class="stand"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></span><span class="lab">${n}</span><div class="hang"><button class="tag${i?' off2':''}" data-do="peek" data-id="${n}" aria-pressed="${n===r[0]}" style="--t:${TILT[i]}deg" aria-label="${n}, ${xp} XP. Preview badge"><b>${xp}</b>XP</button></div></div>`).join('')}</div></div>
 ${desk()}
@@ -565,13 +639,13 @@ const PAGES={home:'home',clearance:'clearance',cheaper:'cheaper',me:'me-page',it
 let fwd=false,to='',lastY=0,moved=false;history.scrollRestoration='manual';addEventListener('scroll',()=>lastY=scrollY,{passive:true});
 function route(){
  const [p,id]=location.hash.replace(/^#\/?/,'').split('/');pos[page+openId]=lastY;
- if(page!=='me')seen=NAMES[page];page=PAGES[p]?p:'home';openId=page==='item'&&D.some(x=>x.id===id)?id:'';if(page==='item'&&!openId)page='home';
+ if(page!=='me')seen=NAMES[page];page=PAGES[p]?p:'home';openId=page==='item'&&(find1(id)||id?.startsWith('hd-')&&!ALL&&!lost)?id:'';if(page==='item'&&!openId)page='home';if(openId&&!find1(openId))full().then(()=>{if(openId===id)route()});
  document.querySelectorAll('[data-page]').forEach(m=>m.hidden=m.id!==PAGES[page]);
  const tab=page==='item'?'clearance':page,mark=(n,on)=>on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
  document.querySelectorAll('.dock [data-tab]').forEach(b=>mark(b,b.dataset.tab===tab));document.querySelectorAll('.strip a').forEach(a=>mark(a,!a.dataset.to&&a.hash==='#/'+tab));
  draw();
  if(to)$(to)?.scrollIntoView();else scrollTo({top:fwd?0:pos[page+openId]||0,behavior:'instant'});
- if(openId&&fwd)$('ih').focus({preventScroll:true});fwd=false;to='';lastY=scrollY;
+ if(openId&&fwd)$('ih')?.focus({preventScroll:true});fwd=false;to='';lastY=scrollY;
 }
 function nav(h,sec=''){fwd=true;to=sec;h='#/'+h;if((location.hash||'#/home')!==h){moved=true;history.pushState(null,'',h)}route()}
 addEventListener('popstate',route);
@@ -591,13 +665,14 @@ const SH={
 function shut(but){document.querySelectorAll('[data-turn].on').forEach(i=>{if(i===but)return;i.classList.remove('on');i.querySelector('.back').hidden=true;const t=i.querySelector('[data-do=turn]');t.style.visibility='';t.classList.add('home');t.setAttribute('aria-expanded','false');if(!but||but.parentNode!==i.parentNode)i.parentNode.classList.remove('up')})}
 const DO={
  home(){dept='All';$('q').value='';nav('home')},back(){moved?history.back():nav('clearance')},tab(id){nav(id)},open(id){nav('item/'+id)},
- save(id){S.saved=has(id)?S.saved.filter(i=>i!==id):[...S.saved,id];keep();count();document.querySelectorAll(`[data-do=save][data-id="${id}"]`).forEach(n=>{n.setAttribute('aria-pressed',has(id));if(n.classList.contains('btn'))n.textContent=has(id)?'Saved':'Save'});if(page==='me')drawMe()},
- more(){shown+=11;drawGrid(1)},online(){nav('clearance','online2')},report(){nav('me','desk')},
+ save(id){if(id.startsWith('hd-'))S.kept[id]=find1(id);S.saved=has(id)?S.saved.filter(i=>i!==id):[...S.saved,id];keep();count();document.querySelectorAll(`[data-do=save][data-id="${id}"]`).forEach(n=>{n.setAttribute('aria-pressed',has(id));if(n.classList.contains('btn'))n.textContent=has(id)?'Saved':'Save'});if(page==='me')drawMe()},
+ more(){shown+=11;drawGrid(1)},every(){const n=$('grid').children.length;every=true;full().then(()=>{drawn='';shown=n+11;const y=scrollY;drawGrid();scrollTo({top:y,behavior:'instant'});$('grid').children[n]?.querySelector('h3 button').focus({preventScroll:true})})},online(){nav('clearance','online2')},report(){nav('me','desk')},
  dept(id){dept=id;if(page!=='clearance'){$('q').value='';nav('clearance')}else drawGrid()},
- clear(){dept='All';$('q').value='';$('price').selectedIndex=0;drawGrid()},saved(){S.member?nav('me'):sheet(SH.join())},low(){dept='All';$('q').value='';$('price').selectedIndex=0;$('sort').value='low';nav('clearance')},
+ clear(){dept='All';$('q').value='';$('price').selectedIndex=$('sort').selectedIndex=0;drawGrid()},saved(){S.member?nav('me'):sheet(SH.join())},low(){dept='All';$('q').value='';$('price').selectedIndex=1;$('sort').value='low';nav('clearance')},
  turn(_,b){const it=b.closest('[data-turn]');shut(it);it.classList.add('on');it.querySelector('.back').hidden=false;b.style.visibility='hidden';b.setAttribute('aria-expanded','true');it.parentNode.classList.add('up');(it.querySelector('.back .btn')||it.querySelector('.x')).focus({preventScroll:true});it.querySelector('.back').scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})},
  turnback(_,b){const it=b.closest('[data-turn]');shut();it.querySelector('[data-do=turn]').focus({preventScroll:true})},
- vs(id){vsId=id;mine='';$('cq').value='';nav('cheaper')},pick(id){vsId=id;mine='';const y=$('picks').scrollLeft;drawVs();if($('cq').value)$('picks').scrollLeft=y;else $('picks').scrollLeft=0;$('vsh').focus({preventScroll:true})},
+vs(id){vsId=id;mine='';$('cq').value='';nav('cheaper')},pick(id){vsId=vsId===id?'':id;mine='';drawVs();const b=[...document.querySelectorAll('#hits [data-do=pick]')].find(n=>n.dataset.id===id);b?.focus({preventScroll:true});if(vsId&&b)$('vs').scrollIntoView({block:'nearest',behavior:'smooth'})},hits(){const n=hitsN;hitsN+=10;drawVs();document.querySelectorAll('#hits [data-do=pick]')[n]?.focus({preventScroll:true})},
+ try(id){$('cq').value=id;vsId='';hitsN=5;drawVs()},shop(id,b){const h=b.closest('section').id;shop=id;drawBig();[...document.querySelectorAll(`#${h} .sel button`)].find(n=>n.dataset.id===id)?.focus({preventScroll:true})},
  dark(){S.dark=document.documentElement.dataset.dark!=='on';draw()},info(id){sheet(SH[id]())},join(){sheet(SH.join())},joined(){S.name=clean($('uname')?.value);S.member=true;draw();sheet(SH.ask())},rename(){sheet(SH.rename())},named(){S.name=clean($('uname').value);dlg.close();draw()},peek(id){peek=peek===id||id==='Scout'?'':id;drawMe();document.querySelector(`.ranks .tag[data-id=${id}]`).focus({preventScroll:true})},
  async copy(){try{await navigator.clipboard.writeText($('rep').textContent);$('copied').textContent='Copied. Paste it under Feedback & Reports, in the Description box.'}catch{getSelection().selectAllChildren($('rep'));$('copied').textContent='Press and hold the text above to copy it.'}},
  opt(){S.penny=true;dlg.close();nav('home','finds')},optout(){S.penny=false;draw()},me(){S.member?nav('me'):sheet(SH.join())},scan(){photo='';sheet(SH.scan())},
@@ -612,8 +687,8 @@ document.addEventListener('click',e=>{
 });
 $('q').addEventListener('input',()=>{if(page!=='clearance'&&$('q').value){dept='All';nav('clearance')}else drawGrid()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();if(page!=='clearance')nav('clearance')}});
-$('qd').addEventListener('change',e=>DO.dept(e.target.value));$('sort').addEventListener('change',()=>drawGrid());$('price').addEventListener('change',()=>drawGrid());$('cq').addEventListener('input',drawVs);
-$('vs').addEventListener('input',e=>{if(e.target.id==='mine'){mine=e.target.value;verdict()}});
+$('qd').addEventListener('change',e=>DO.dept(e.target.value));$('sort').addEventListener('change',()=>drawGrid());$('price').addEventListener('change',()=>drawGrid());$('cq').addEventListener('input',()=>{vsId='';mine='';hitsN=5;drawVs()});$('cq').addEventListener('focus',()=>full());$('cform').addEventListener('submit',e=>{e.preventDefault();$('cq').blur()});
+$('hits').addEventListener('input',e=>{if(e.target.id==='mine'){mine=e.target.value;verdict()}});
 $('me-page').addEventListener('submit',e=>{e.preventDefault();draft.text=$('dtext').value.trim();if(draft.text.length<3){$('dnote').textContent='Tell us a little more first.';$('dtext').focus();return}sheet(SH.report())});
 $('me-page').addEventListener('input',e=>{const t=e.target;if(t.id==='dtext')draft.text=t.value;if(t.name==='kind')draft.kind=t.value;if(t.id==='dpage')seen=t.value});
 $('zip').value=S.zip;
@@ -622,7 +697,9 @@ $('zipform').addEventListener('submit',e=>{e.preventDefault();const z=$('zip').v
 $('sheet').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);sheet(SH.scan())});
 // A picture that cannot load gives way to words, never a broken box.
 document.addEventListener('error',e=>{const n=e.target;if(n.tagName==='IMG'&&n.dataset.letter!==undefined)n.replaceWith(n.dataset.letter)},true);
+$('read').textContent=LIST.made?`Last read by ${day(LIST.made)}.`:'';
 fwd=true;route();
+if(typeof STORES!=='undefined')late();else addEventListener('DOMContentLoaded',late);
 </script>
 </body>
 </html>

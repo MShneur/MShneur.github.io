@@ -400,7 +400,8 @@
     font-size: var(--sfm-text-md);
     color: var(--sfm-ink);
   }
-  .sfm-omni__input::placeholder { color: var(--sfm-subtle); }\n  .sfm-omni__input:focus { outline: none; box-shadow: none; }
+  .sfm-omni__input::placeholder { color: var(--sfm-subtle); }
+  .sfm-omni__input:focus { outline: none; box-shadow: none; }
 
   .sfm-omni__submit {
     display: inline-flex;

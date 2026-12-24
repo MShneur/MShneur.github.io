@@ -3,11 +3,12 @@
 
   big     deals at Walmart, Target and other large stores, from DealNews' public RSS feeds. Their terms allow public use
           when DealNews is named and the text and links are left alone, so titles, pictures and links are copied as they are.
+  again   refurbished and open-box deals, from DealNews' feeds for those, under the same terms.
   online  deals from partner stores, from the public deal list on Penny Clearance.
 
-Each half is kept as it was if the new one looks wrong. The page hides a half that is too old, and every deal past its end date.
+Each part is kept as it was if the new one looks wrong. The page hides a part that is too old, and every deal past its end date.
 
-  python3 tools/stores.py [--only big|online]
+  python3 tools/stores.py [--only big|again|online]
 """
 import argparse, collections, concurrent.futures as cf, datetime as dt, email.utils, io, json, os, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -71,6 +72,34 @@ def big(old):
     if len(out) < 5 or sum(len(d) for _, d in out) < 40:
         raise ValueError(f'only {len(out)} stores with deals')
     return out
+
+
+AGAIN = ['f9/Refurbished', 'f1906/Open-Box', 'c142/Electronics/f9/Refurbished', 'c196/Home-Garden/f9/Refurbished', 's1692/Woot-An-Amazon-Company/f9/Refurbished', 's50/eBay/f9/Refurbished']
+USED = [('o', r'open[- ]?box'), ('r', r'refurb|renewed|recertified|reconditioned|\brestored|factory[- ]blem|resold')]
+KIND = [('TV, sound and games', r'headphone|earbud|airpods|jbuds'),
+        ('Phones and watches', r'phone|galaxy (?:z|s\d|a\d)|pixel|smart ?watch|\bwatch|garmin|fitbit'),
+        ('Computers', r'laptop|\bdell\b|macbook|\bmac\b|imac|desktop|latitude|optiplex|thinkpad|chromebook|monitor|tablet|ipad|\btab\b|\bssd\b|router|network|printer|\bups\b'),
+        ('TV, sound and games', r'\btv|soundbar|speaker|bose|sonos|projector|playstation|\bps5|xbox|nintendo|switch|quest|camera|gopro|glasses|game')]
+
+
+def again(old):
+    out, seen = [], set()
+    for n, path in enumerate(AGAIN):
+        time.sleep(2 if n else 0)
+        try:
+            deals = store(get(f'{NEWS}{path}/?rss=1').read(), named=True, most=60)
+        except Exception as e:
+            print('no feed today:', path, type(e).__name__, e, file=sys.stderr)
+            continue
+        for d in deals:
+            how = next((k for k, w in USED if re.search(w, d[1], re.I)), '')
+            if not how or not d[0] or d[1] in seen or re.search(r'auction|bidding|ebay live', d[1], re.I):
+                continue
+            seen.add(d[1])
+            out.append([*d, how, next((k for k, w in KIND if re.search(w, d[1], re.I)), 'Home and tools')])
+    if len(out) < 6:
+        raise ValueError(f'only {len(out)} refurbished deals')
+    return sorted(out, key=lambda x: x[4], reverse=True)[:60]
 
 
 def words(title, shop):
@@ -139,13 +168,13 @@ def online():
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--only', choices=['big', 'online'])
+    a.add_argument('--only', choices=['big', 'again', 'online'])
     a = a.parse_args()
-    data = {'bigMade': '', 'big': [], 'onlineMade': '', 'online': []}
+    data = {'bigMade': '', 'big': [], 'againMade': '', 'again': [], 'onlineMade': '', 'online': []}
     if os.path.exists(OUT):
         data.update(json.loads(re.search(r'const STORES=(\{.*\});', open(OUT).read(), re.S)[1]))
     failed = []
-    for part, make in (('big', lambda: big(data['big'])), ('online', online)):
+    for part, make in (('big', lambda: big(data['big'])), ('again', lambda: again(data['again'])), ('online', online)):
         if a.only and part != a.only:
             continue
         try:
@@ -155,13 +184,13 @@ def main():
             print(f'kept the old {part} deals: {type(e).__name__} {e}', file=sys.stderr)
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     rows = lambda l: '[\n' + ',\n'.join(map(J, l)) + '\n]'
-    text = ('// Made by tools/stores.py. Do not edit by hand. "big" comes from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
-            + f'"bigMade":{J(data["bigMade"])},"onlineMade":{J(data["onlineMade"])},"online":{rows(data["online"])},\n"big":[\n'
+    text = ('// Made by tools/stores.py. Do not edit by hand. "big" and "again" come from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
+            + f'"bigMade":{J(data["bigMade"])},"againMade":{J(data["againMade"])},"onlineMade":{J(data["onlineMade"])},"online":{rows(data["online"])},\n"again":{rows(data["again"])},\n"big":[\n'
             + ',\n'.join(f'[{J(n)},{rows(d)}]' for n, d in data['big']) + '\n]};\n')
     if 'sjv.io' in text or 'supabase' in text:
         sys.exit('kept the old file: it held a tracking link or an internal address')
     open(OUT, 'w').write(text)
-    print(len(data['online']), 'partner deals,', {n: len(d) for n, d in data['big']}, len(text) // 1024, 'KB')
+    print(len(data['online']), 'partner deals,', len(data['again']), 'refurbished and open-box,', {n: len(d) for n, d in data['big']}, len(text) // 1024, 'KB')
     if failed:
         sys.exit('not refreshed: ' + ', '.join(failed))
 

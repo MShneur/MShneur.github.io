@@ -1,4 +1,4 @@
-{"made":"2026-12-24T16:49Z","who":[
+{"made":"2026-12-24T17:43Z","who":[
 ["verizon-s","Verizon","s","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify enrollment with Verizon.","https://www.verizon.com/featured/students","2026-12-24",""],
 ["verizon-t","Verizon","t","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify with Verizon.","https://www.verizon.com/featured/teachers","2026-12-24",""],
 ["verizon-n","Verizon","n","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","For RNs, LPNs, LVNs and nurse practitioners.","https://www.verizon.com/featured/nurses","2026-12-24",""],
@@ -66,4 +66,23 @@
 ["Back Market","p","Phones, laptops and game consoles","1 year","https://www.backmarket.com/en-us","2026-12-24",""],
 ["Reebelo","p","Phones, laptops and home","1 year","https://reebelo.com/","2026-12-24",""],
 ["Amazon Renewed","p","Many brands","90 days","https://www.amazon.com/b/?node=12653393011","2026-12-24",""]
+],
+"free":[
+["spotify-t","Spotify Premium","t","3 months","Then $12.99 a month.","If you have not had Premium before.","https://www.spotify.com/us/premium/","2026-12-24",""],
+["apple-music","Apple Music","t","3 months","Then $11.99 a month.","For a limited time.","https://www.apple.com/apple-music/","2026-12-24",""],
+["prime-t","Amazon Prime","t","30 days","Then $14.99 a month.","Cancel any time.","https://www.amazon.com/amazonprime","2026-12-24",""],
+["strava-t","Strava","t","30 days","Then $79.99 a year, plus tax.","You get a reminder two days before.","https://www.strava.com/subscribe","2026-12-24",""],
+["instacart-t","Instacart+","t","14 days","Then $99 a year.","Grocery delivery. Service fees still apply.","https://www.instacart.com/instacart-plus","2026-12-24",""],
+["calm-t","Calm Premium","t","14 days","Then $79.99 a year.","Sleep and meditation.","https://www.calm.com/","2026-12-24",""],
+["appletv-t","Apple TV","t","7 days","Then $14.99 a month.","For new subscribers.","https://www.apple.com/apple-tv/","2026-12-24",""],
+["philo-t","Philo","t","7 days","Then from $25 a month.","Live TV, with 70 or more channels.","https://www.philo.com/","2026-12-24",""],
+["britbox-t","BritBox","t","7 days","Then $10.99 a month.","British shows, without ads.","https://www.britbox.com/us/","2026-12-24",""],
+["dolly","Dolly Parton’s Imagination Library","k","A book every month","Mailed to your child from birth to age five.","Where a local partner takes part.","https://imaginationlibrary.com/","2026-12-24",""],
+["lowes-k","Lowe’s Kids Club","k","A workshop every month","Build something together at the store.","Usually the third Saturday. Sign up first.","https://www.lowes.com/events","2026-12-24",""],
+["outdoors","Every Kid Outdoors","k","A park pass for a year","Hundreds of parks, for fourth graders and their family.","Get the pass on their site.","https://everykidoutdoors.gov/index.htm","2026-12-24",""],
+["libby","Libby","f","Ebooks and audiobooks","Borrow them from your own library, on your phone.","You need a library card.","https://www.overdrive.com/apps/libby","2026-12-24",""],
+["hoopla","hoopla","f","Movies, music and comics","Stream them through your library.","If your library takes part.","https://www.hoopladigital.com/","2026-12-24",""],
+["pluto","Pluto TV","f","Live TV and movies","No subscription.","Watch online or in the app.","https://pluto.tv/","2026-12-24",""],
+["credit","AnnualCreditReport.com","f","Your credit reports","From all three bureaus, every week.","No credit card needed.","https://www.annualcreditreport.com/index.action","2026-12-24",""],
+["freefile","IRS Free File","f","Your federal tax return","Guided tax software, at no cost.","For incomes of $95,000 or less.","https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free","2026-12-24",""]
 ]}

@@ -2,7 +2,8 @@
 # The owner asked for automatic updates on 2026-12-23. It costs nothing, because this repository is public,
 # and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
 # tools/deals.py makes the clearance picks, tools/drops.py the price drops, tools/stores.py the online deals, tools/recalls.py the recall notices,
-# tools/discounts.py re-reads the page behind every discount and drops a figure that is no longer there,
+# tools/discounts.py re-reads the page behind every discount and free trial and drops a figure that is no longer there,
+# tools/games.py the free games, tools/groceries.py the grocery ad prices the US Department of Agriculture publishes each week,
 # and, once a day, tools/everyday.py the everyday prices. Each keeps its old list if the new one looks wrong,
 # and one failing does not stop the others: what worked is saved, and the run still shows as failed.
 name: Refresh deals
@@ -24,7 +25,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet pillow==11.3.0
+      - run: pip install --quiet pillow==11.3.0 pypdf==7.4.2
       - id: clearance
         continue-on-error: true
         run: python3 tools/deals.py
@@ -50,6 +51,12 @@ jobs:
       - id: discounts
         continue-on-error: true
         run: python3 tools/discounts.py
+      - id: games
+        continue-on-error: true
+        run: python3 tools/games.py
+      - id: groceries
+        continue-on-error: true
+        run: python3 tools/groceries.py --if-older 10
       - id: everyday
         continue-on-error: true
         run: python3 tools/everyday.py --if-older 20
@@ -57,7 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          LISTS='d-deals.js d-drops.json d-recalls.json d-stores.js d-shelf.json d-staples.json d-discounts.json'
+          LISTS='d-deals.js d-drops.json d-recalls.json d-stores.js d-shelf.json d-staples.json d-discounts.json d-games.json d-groceries.json'
           [ -z "$(git status --porcelain -- $LISTS)" ] && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -66,5 +73,5 @@ jobs:
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Say so if a list could not be refreshed
-        if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.discounts.outcome == 'failure' || steps.everyday.outcome == 'failure'
-        run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, discounts ${{ steps.discounts.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1
+        if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.discounts.outcome == 'failure' || steps.games.outcome == 'failure' || steps.groceries.outcome == 'failure' || steps.everyday.outcome == 'failure'
+        run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, discounts ${{ steps.discounts.outcome }}, free games ${{ steps.games.outcome }}, grocery ads ${{ steps.groceries.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1

@@ -116,8 +116,8 @@ async function next(){const j=job;if(!j.q.length)return finish();j.n++;j.state='
  if(!S.member){(j.held||=[]).push(j.blob);j.q.shift();if(j.q.length)return next();try{await wait(j.held)}catch{}j.state='join';hero();sheet(SH.join('Your photo is ready. Join and it sends itself.'));return}
  return push()}
 const tellAll=t=>{const n=$('rcsay');if(n)n.textContent=t};
-const WHY={offline:'No signal right now. Your photo is safe here.',busy:'We are busy right now. Your photo is safe here.',slow:'Wow, that is a lot of receipts. Try again in an hour.',big:'That photo is too large to send. Try from a little farther away.'};
-const fail=e=>{job.state='failed';job.msg=WHY[e.code]||'That did not go through. Your photo is safe here.';hero();tellAll(job.msg)};
+const WHY={offline:'No signal right now. Your photo is saved here.',busy:'We are busy right now. Your photo is saved here.',slow:'Wow, that is a lot of receipts. Try again in an hour.',big:'That photo is too large to send. Try from a little farther away.'};
+const fail=e=>{job.state='failed';job.msg=WHY[e.code]||'That did not go through. Your photo is saved here.';hero();tellAll(job.msg)};
 async function push(){const j=job;j.state='sending';hero();
  const step=v=>{j.p=Math.max(3,v*96);host().querySelector('.rpgo .on')?.style.setProperty('--p',j.p+'%')};
  try{let r;if(LIVE)r=await AC.send(j.blob,step);else{step(.6);await new Promise(s=>setTimeout(s,500));r={ref:'copy'+Date.now()}}

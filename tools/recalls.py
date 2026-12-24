@@ -16,7 +16,7 @@ CPSC = 'https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallD
 FDA = 'https://api.fda.gov/%s/enforcement.json?limit=1000&skip=%d&search=' 
 SHOPS = ['Amazon', 'Walmart', 'Target', 'Home Depot', "Lowe's", 'Costco', 'Best Buy', "Sam's Club", 'Temu', 'Shein', 'TikTok Shop', 'eBay', 'Wayfair', 'TJ Maxx', 'Marshalls', 'HomeGoods', 'Ross', 'Burlington',
          'Five Below', 'Dollar General', 'Dollar Tree', 'Kohl\'s', 'Macy\'s', 'Ace Hardware', 'Menards', 'Tractor Supply', 'IKEA', 'Whole Foods', 'Trader Joe\'s', 'Kroger', 'Aldi', 'ShopRite', 'Safeway', 'Publix', 'Wegmans', 'CVS', 'Walgreens']
-WHOLESALE = re.compile(r'\brx only|injection|injectable|\bvials?\b|\biv\b|intravenous|compounded|for institutional|food ?service|\bbulk\b|\bsysco\b|\bdrum\b|\btote\b|\b\d+ ?(?:gal|gallon)s?\b.{0,12}(?:jug|pail|bucket)|item (?:#|number|no)|\b(?:tablets|capsules),? usp|\binhalation\b|\bprep\b|chloraprep|\bd/r\b|\b\d+ units\b|\bmdv\b|pharmacy', re.I)
+WHOLESALE = re.compile(r'\brx only|injection|injectable|\bvials?\b|\biv\b|intravenous|compounded|for institutional|food ?service|\bbulk\b|\bsysco\b|\bdrum\b|\btote\b|\b\d+ ?(?:gal|gallon)s?\b.{0,12}(?:jug|pail|bucket)|item (?:#|number|no)|\b(?:tablets|capsules),? usp|\binhalation\b|\bprep\b|chloraprep|\bd/r\b|\b\d+ units\b|\bmdv\b|pharmacy|\bsex|male enhancement|\brhino\b|libido|sildenafil|tadalafil', re.I)
 
 
 def clean(t):
@@ -52,6 +52,7 @@ def products(rows):
     out = []
     for r in rows:
         name = '; '.join(dict.fromkeys(clean(p.get('Name')) for p in r.get('Products') or [] if p.get('Name')))
+        name = re.sub(r'^.{2,60}? Recalls? (?=[A-Z0-9])', '', name)
         title, url = clean(r.get('Title')), r.get('URL') or ''
         if not name or not re.match(r'https://(www\.)?cpsc\.gov/', url):
             continue
@@ -75,7 +76,7 @@ def food(rows, kind):
         if r.get('status') != 'Ongoing' or r.get('classification') not in ('Class I', 'Class II', 'Not Yet Classified'):
             continue
         d = clean(r['product_description'])
-        if WHOLESALE.search(d):
+        if WHOLESALE.search(d + ' ' + clean(r['reason_for_recall'])):
             continue
         groups.setdefault(r['event_id'], []).append((r, d))
     out = []
@@ -86,7 +87,7 @@ def food(rows, kind):
             n = re.split(r'\bUPC\b|\bGTIN\b|\bNDC\b|\bNet\b|\bpackaged\b|\bingredients?\b|\bdistributed\b|\bmanufactured\b|\bkeep (?:refrigerated|frozen)\b|\bproduct of\b|;|\(|---|\bLabel', n, flags=re.I)[0]
             n = re.split(r',?\s*\d[\d./]*\s*-?(?:fl\.? ?)?(?:oz|ounce|lbs?|g|gm|kg|ml|ct|count|pack|bars?)\b', n, flags=re.I)[0].strip(' ,.:-/')
             if 4 < len(n) < 120 and re.search('[a-z]', n):
-                names.append(n)
+                names.append(re.sub(r"\b[A-Z][A-Z']{3,}\b", lambda m: m[0].capitalize(), n))
         if not names:
             continue
         r = l[0][0]

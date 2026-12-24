@@ -1,5 +1,5 @@
 // Made by tools/stores.py. Do not edit by hand. "big" comes from DealNews (dealnews.com), in their words and with their links.
-const STORES={"bigMade":"2026-12-24T02:36Z","onlineMade":"2026-12-24T02:36Z","online":[
+const STORES={"bigMade":"2026-12-24T03:26Z","onlineMade":"2026-12-24T03:26Z","online":[
 ["Best Choice Products","Square solar LED lighted patio umbrella",5999,19999,"https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372453562","0636/7991/files/SKY7972LRG-1.jpg?v=1738624542",33479,[6,23,390,365],"s",400,400,"Patio umbrella"],
 ["ProtoArc","Flexer Pro office chair",12999,39999,"https://www.protoarc.com/products/flexer-pro-ergonomic-chair","0551/3972/9497/files/43.webp?v=1767778345",56905,[72,53,256,394],"s",400,500,"Office chair"],
 ["Tiny Land","Doctor kit",1999,5999,"https://www.tinylandus.com/products/doctor-kit-for-kids","1558/2319/files/ST3020.webp?v=1797234226",19135,[0,0,400,400],"p",400,400,"Doctor kit"],

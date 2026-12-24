@@ -50,9 +50,20 @@ def bound_words(names):
     return {(a, w) for w, c in after.items() for a, k in c.most_common(1) if k >= 2 and k >= .8 * total[w]}
 
 
+SLIPS = {'steell': 'steel', 'charocal': 'charcoal', 'acryclic': 'acrylic', 'pillips': 'phillips', 'sandng': 'sanding', 'nickle': 'nickel'}
+
+
+def spell(name):
+    """The store's own name without trademark signs, and with its known typing slips put right."""
+    def fix(m):
+        w = SLIPS[m[0].lower()]
+        return w.upper() if m[0].isupper() else w.capitalize() if m[0][0].isupper() else w
+    return re.sub(r'\b(?:%s)\b' % '|'.join(SLIPS), fix, re.sub(r'[™®©]', '', name).replace('’', "'"), flags=re.I)
+
+
 def tidy(name, bound, limit=54):
     """(name, what it is, department), or None when the store's own name is too messy to show."""
-    n = re.sub(r'[™®©]', '', name).replace('’', "'")
+    n = spell(name)
     only = re.search(r'tool[- ]only', n, re.I)
     n = re.sub(r'\s*\([^)]*\)?', '', n)
     n = re.split(r'\s+[-–]\s+|\s+with\s+|\s+w/\s*|\s+for\s+|\s+includ\w+\s+|\s+and\s+(?=[A-Z][a-z]+er\b)|,\s+|\s+in\s+(?=[A-Z])', n)[0].strip(' ,.-')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild d-stores.js, the online deals Demo D shows next to the clearance list.
+"""Rebuild d-stores.js, the online deals the site shows next to the clearance list.
 
   big     deals at Walmart, Target and other large stores, from DealNews' public RSS feeds. Their terms allow public use
           when DealNews is named and the text and links are left alone, so titles, pictures and links are copied as they are.

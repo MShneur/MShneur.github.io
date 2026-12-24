@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild d-deals.js, the deal list Demo D shows, from the public clearance list on Penny Clearance.
+"""Rebuild d-deals.js, the deal list the site shows, from the public clearance list on Penny Clearance.
 
 Picks the items, sorts them into departments, tidies the names and measures where the product sits in
 its photo. The page does the rest: it hides the white around a product, so no photo is copied or edited.

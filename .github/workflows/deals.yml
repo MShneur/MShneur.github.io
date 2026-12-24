@@ -1,4 +1,4 @@
-# Refreshes the deals on Demo D four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
+# Refreshes the deals on SavingsFor.me four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
 # The owner asked for automatic updates on 2026-12-23. It costs nothing, because this repository is public,
 # and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
 # tools/deals.py makes the clearance picks, tools/drops.py the price drops, tools/stores.py the online deals, tools/recalls.py the recall notices

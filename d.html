@@ -130,7 +130,7 @@ dialog::backdrop{background:rgba(15,18,21,.62)}
  .find{flex-basis:100%;order:3;height:48px}.find select{display:none}
  .strip .rail{gap:22px;font-size:15px}.strip a{min-height:44px}
  .near form{width:100%}.near .btn{padding:0 18px}.zip{flex:1;min-width:0}
- section.s{margin-top:40px}.hd{flex-wrap:wrap}.hd h2{font-size:22px}
+ section.s{margin-top:40px}.hd{flex-wrap:wrap}.hd h2{font-size:clamp(19px,5.4vw,22px)}
  .stores{grid-template-columns:repeat(3,1fr);gap:10px}
  .share{grid-template-columns:1fr;margin-inline:-16px;border-radius:0;padding-bottom:180px}.share .t{padding:30px 16px 14px}.share h2{font-size:32px}.share .slip{top:auto;bottom:-46px;right:34%}.share .phone{top:auto;bottom:-70px;right:9%}
  .pg{padding-top:14px}
@@ -155,14 +155,14 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .amt small{font-size:.5em;font-weight:800;vertical-align:.72em;letter-spacing:0;margin-left:.06em}.amt i{font-style:normal;font-size:.6em;vertical-align:.5em;margin-right:.04em}
 
 /* the shelf */
-.bay{position:relative;margin-inline:calc(50% - 50vw);overflow:hidden;color:#232A30}
+.bay{position:relative;margin-inline:calc(50% - var(--fw,100vw)/2);overflow:hidden;color:#232A30}
 .bay{--pat:linear-gradient(#E4E8EA,#E4E8EA)}
 .peg{--pat:radial-gradient(circle,#C6CDD1 0 2.6px,transparent 3.2px) 0 0/27px 27px #E4E8EA}
 .tile{--pat:conic-gradient(from 90deg at 2px 2px,#EEF2F2 90deg,#D5DDDE 0) 0 0/76px 34px}
 .wall{background:var(--pat)}
 .row{--h:236px;background:linear-gradient(#59636B,#59636B) 0 var(--h)/100% 3px no-repeat,linear-gradient(#262C31,#262C31) 0 var(--h)/100% 38px no-repeat,linear-gradient(rgba(25,30,35,.22),transparent) 0 calc(var(--h) + 38px)/100% 13px no-repeat,linear-gradient(var(--floor),var(--floor)) 0 var(--h)/100% 400px no-repeat,var(--pat)}
 [data-shelf=bath]{--h:216px}[data-shelf=tools]{--h:146px}[data-shelf=ten]{--h:178px}[data-shelf=online]{--h:186px}.row.auto{--h:176px}
-.row{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 max(16px,calc(50vw - 660px));scroll-padding-inline:16px}.row::-webkit-scrollbar{display:none}
+.row{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 max(16px,calc(var(--fw,100vw)/2 - 660px));scroll-padding-inline:16px}.row::-webkit-scrollbar{display:none}
 .row::after{content:"";flex:0 0 54px}.row .it:first-child{margin-left:auto}.row .it:last-child{margin-right:auto}
 .it{flex:1 0 auto;display:grid;grid-template-rows:var(--h) 38px 142px;min-width:128px;transition:grid-template-rows .25s}
 .row.up .it{grid-template-rows:var(--h) 38px 238px}
@@ -189,7 +189,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .sign p{margin-top:7px;font-size:15px;font-weight:600}
 .cap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:1360px;margin:0 auto;padding:20px 20px 0}
 .cap h2{font:800 26px/1.05 Archivo,sans-serif;font-stretch:105%;letter-spacing:-.03em}.cap button{min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.pair{display:grid;grid-template-columns:1fr 1fr;margin-inline:calc(50% - 50vw)}.pair .bay{margin:0;min-width:0}.pair .row{padding-inline:16px}.pair .cap{padding-inline:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-inline:calc(50% - var(--fw,100vw)/2)}.pair .bay{margin:0;min-width:0}.pair .row{padding-inline:16px}.pair .cap{padding-inline:20px}
 
 .hd h2,.share h2,.share h2 b{font-family:Archivo,sans-serif;font-weight:800;font-stretch:105%;letter-spacing:-.03em}
 .btn{border-radius:5px}
@@ -201,7 +201,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 /* doormats hang on a green door, one tag for the lot */
 .door{background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.17) 118px 120px),#175443;color:#fff;margin-top:46px;padding-bottom:26px}
 .door .cap button{color:#fff}
-.mats{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:18px max(16px,calc(50vw - 660px)) 6px;align-items:flex-start}.mats::-webkit-scrollbar{display:none}
+.mats{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:18px max(16px,calc(var(--fw,100vw)/2 - 660px)) 6px;align-items:flex-start}.mats::-webkit-scrollbar{display:none}
 .door .tag{flex:none;width:124px;height:150px;margin-top:4px;padding-top:28px;--t:-3deg}.door .tag .amt{font-size:44px}
 .mat{flex:none;width:186px;font-size:14px;font-weight:600;line-height:1.3}.mat .hold{margin-bottom:9px}
 
@@ -288,7 +288,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .mem{margin-top:46px;color:#232A30}
 .mem .sign{max-width:560px;padding:18px 30px 20px;margin-bottom:22px}.mem .sign b{display:block;margin-top:5px;font:850 clamp(23px,6.400vw,36px)/1 Archivo,sans-serif;font-stretch:100%;letter-spacing:-.03em;color:#fff}
 .mem .sign p{max-width:24em;margin-inline:auto}.mem .sign .btn{margin-top:14px;width:100%}.mem .sign .link{color:#fff}
-.mem .sign h2{font-size:clamp(29px,10vw,60px);white-space:nowrap}.mem .back0{background:var(--aisle)}.mem .wall{--pat:none}.itemx.on .aside{visibility:hidden}
+.mem .sign h2{font-size:clamp(29px,10vw,60px);white-space:nowrap}.mem .back0{background:var(--aisle)}@media(max-width:720px){.mem .back0{background-size:auto 440px;background-position:22% 0}}.mem .wall{--pat:none}.itemx.on .aside{visibility:hidden}
 .mem .row{--h:176px}.mem .it{min-width:132px}.mem svg.art{display:block;height:calc(var(--g)*1px);width:auto;overflow:visible}
 .soft .stand svg{filter:blur(6px)}.soft .lab{filter:blur(4px)}.soft .tag{filter:blur(1.300px)}.soft .tag s{filter:blur(2px)}.soft{pointer-events:none;user-select:none}.mem .row{content-visibility:auto;contain-intrinsic-size:auto 356px}
 .mem .cap2{padding:0 16px 24px;text-align:center;font-size:13px;color:var(--mute);background:var(--bg)}
@@ -296,7 +296,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .back.rc .hit{margin:7px -6px;padding:3px 6px;background:var(--tag);display:flex;justify-content:space-between;font-weight:700}
 
 /* profile */
-.lan{display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;--h:300px;margin-inline:calc(50% - 50vw);background:var(--pat);color:var(--blk)}
+.lan{display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;--h:300px;margin-inline:calc(50% - var(--fw,100vw)/2);background:var(--pat);color:var(--blk)}
 .lan::before{content:"";width:34px;height:58px;margin-bottom:-17px;background:linear-gradient(90deg,transparent 0 0,#1C2126 0 30%,#3A434B 30% 34%,#1C2126 34% 66%,#3A434B 66% 70%,#1C2126 70%)}
 .lan .hang{width:min(350px,100%)}
 .badge,.lan .back{position:relative;width:100%;height:auto;min-height:262px;margin:0;left:auto;top:auto;padding:42px 22px 0;border-radius:16px 16px 7px 7px;background:var(--tag);box-shadow:0 12px 24px rgba(20,25,30,.26);transform-origin:50% 14px}
@@ -315,14 +315,14 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .ranks .tag.off2{background:#DDE1E4}.ranks [aria-pressed=true] svg{outline:4px solid var(--blk);outline-offset:-4px}
 .ranks .tag[aria-pressed=true]{outline:3px solid var(--blk);outline-offset:-3px}
 .lead{max-width:52em;padding:0 0 14px;color:var(--mute)}
-.bare{--h:170px;height:206px;background:var(--pat);margin-inline:calc(50% - 50vw);display:grid;grid-template-rows:170px 36px;color:#232A30}
+.bare{--h:170px;height:206px;background:var(--pat);margin-inline:calc(50% - var(--fw,100vw)/2);display:grid;grid-template-rows:170px 36px;color:#232A30}
 .bare p{align-self:center;justify-self:center;max-width:19em;padding:0 16px;text-align:center;font-weight:600}.bare .btn{margin-top:12px}
 .lines button,.lines a{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:0 16px;width:100%;min-height:68px;border-bottom:1px solid var(--line);font-weight:700}
 .lines small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.lines svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.lines button::after{content:"›";font-size:24px;color:var(--mute)}
 .meg{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
 
 /* tester desk */
-.desk{margin-top:48px;margin-inline:calc(50% - 50vw);background:#1C2126;color:#fff}.desk>div{max-width:1360px;margin:auto;padding:32px 20px 36px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px 60px}
+.desk{margin-top:48px;margin-inline:calc(50% - var(--fw,100vw)/2);background:#1C2126;color:#fff}.desk>div{max-width:1360px;margin:auto;padding:32px 20px 36px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px 60px}
 .desk h2{font:850 34px/1.02 Archivo,sans-serif;font-stretch:105%;letter-spacing:-.035em;color:var(--tag)}.desk p{margin-top:8px}
 .kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 14px;border:0;padding:0}
 .kinds label{position:relative;display:grid;place-items:center;min-height:52px;border:2px solid #59636B;border-radius:5px;font-weight:700;font-size:15px;cursor:pointer}
@@ -335,7 +335,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .pg.flush{padding-top:0}.side,.big-in,.box{border-radius:5px}.side strong .amt{font-size:1em}
 
 /* Is it cheaper?: one search over every list we have, under an aisle sign */
-.lane{margin-inline:calc(50% - 50vw);padding:0 16px 30px;background:var(--aisle)}
+.lane{margin-inline:calc(50% - var(--fw,100vw)/2);padding:0 16px 30px;background:var(--aisle)}
 .lane .sign{width:min(600px,100%);margin-inline:auto}.lane .sign h1{font-size:clamp(33px,10.4vw,66px);font-stretch:102%;white-space:nowrap}
 .lane .find{width:min(640px,100%);height:58px;margin:20px auto 0;border-width:3px;border-radius:30px;box-shadow:0 8px 20px rgba(20,25,30,.28)}.lane .find input{font-size:17px}
 .tries{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.tries button{min-height:44px;padding:0 16px;border-radius:5px;background:var(--blk);color:#fff;font-weight:600;font-size:15px}
@@ -349,17 +349,19 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .hit .pic{width:92px;height:92px;padding:5px}
 .shot .cut.mul{mix-blend-mode:multiply}.cut.mul img{filter:none}
 .go{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:16px}.go a{display:grid;justify-items:center;gap:7px;padding:14px 4px 11px;border-radius:5px;background:var(--soft);font-weight:700;font-size:13px;text-align:center}.go a:hover{background:var(--tag);color:var(--blk)}.go .lg{width:46px;height:46px;font-size:20px;border-radius:9px}.go .lg img{width:32px;height:32px}
+.hit h3 button{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .wait{padding:22px 0;color:var(--mute)}
 /* deals at the big stores: one store at a time, hairlines between */
-.sel{display:flex;gap:4px;margin-inline:calc(50% - 50vw);padding:12px max(16px,calc(50vw - 660px)) 0}.sel button{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px 0 8px;border-bottom:4px solid transparent;font-weight:600;white-space:nowrap}.sel button[aria-pressed=true]{border-color:var(--tag);font-weight:800}
+.sel{display:flex;gap:4px;margin-inline:calc(50% - var(--fw,100vw)/2);padding:12px max(16px,calc(var(--fw,100vw)/2 - 660px)) 0}.sel button{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px 0 8px;border-bottom:4px solid transparent;font-weight:600;white-space:nowrap}.sel button[aria-pressed=true]{border-color:var(--tag);font-weight:800}
 .sel .lg{width:32px;height:32px;border-radius:7px;font-size:15px;box-shadow:0 0 0 1px var(--line)}.sel .lg img{width:24px;height:24px}
-.deals{margin-inline:calc(50% - 50vw);padding:18px max(16px,calc(50vw - 660px)) 4px;scroll-padding-inline:16px}
+.deals{margin-inline:calc(50% - var(--fw,100vw)/2);padding:18px max(16px,calc(var(--fw,100vw)/2 - 660px)) 4px;scroll-padding-inline:16px}
 .deal{position:relative;flex:0 0 214px;display:flex;flex-direction:column;padding:0 18px;border-left:1px solid var(--line)}.deal:first-child{border:0;padding-left:0}
 .deal .pic{height:158px;padding:8px}.deal h3{margin-top:12px;font-size:15px;font-weight:600;line-height:1.38}.deal h3 a::after{content:"";position:absolute;inset:0}.deal h3 a:hover{text-decoration:underline;text-underline-offset:3px}.deal p{margin-top:auto;padding-top:8px;font-size:13px;color:var(--mute)}
 .credit{margin-top:14px;font-size:13px;color:var(--mute)}.credit a{text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:1180px){.shop{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog{grid-template-columns:176px minmax(0,1fr);gap:0 28px}.depts button{grid-template-columns:1fr auto}.depts .shot{display:none}}
 @media(max-width:720px){
+body[data-on=cheaper] .top .find{display:none}
 .cathead{padding:18px 0 12px}.catalog{display:block}
 .depts{position:static;display:flex;gap:4px;margin:0 -16px 14px;padding:4px 12px 6px;overflow-x:auto;scrollbar-width:none}.depts button{flex:0 0 78px;display:grid;grid-template-columns:1fr;justify-items:center;align-content:start;gap:6px;padding:4px 2px;border:0;font-size:13px;line-height:1.2;text-align:center}.depts .shot{display:flex;--t:62px;width:62px;border-radius:50%}.depts small{display:none}.depts [aria-pressed=true]{box-shadow:none;padding-left:2px}.depts [aria-pressed=true] .shot{outline:3px solid var(--tag);outline-offset:2px}.depts [aria-pressed=true] b{border-bottom:3px solid var(--tag)}
 .bar3{margin-bottom:8px}.bar3 span{flex-basis:100%;order:3}.bar3 select{flex:1;min-width:0}
@@ -375,6 +377,8 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 </style>
 </head>
 <body>
+<script>{const h=document.documentElement,f=()=>h.style.setProperty('--fw',h.clientWidth+'px');f();new ResizeObserver(f).observe(h)}</script>
+
 <div id="compare" role="navigation" aria-label="Homepage designs">
 <strong>Coming Soon</strong><span>Compare homepages</span>
 <a href="./index.html">A · Local</a>
@@ -405,7 +409,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 <section class="bay mem" id="finds"></section>
 <div class="ask"><h2>Holding something in a store?</h2><button class="btn" data-do="tab" data-id="cheaper">See if it is cheaper</button></div>
 <section class="bay"><div class="wall cap"><h2>Under $10</h2><button data-do="low">Sort by lowest price</button></div><div class="row wall" data-shelf="ten" tabindex="0" role="region" aria-label="Under 10 dollars shelf"></div></section>
-<section class="s" id="big" hidden><div class="hd"><h2>Today at the big stores</h2><a href="#/cheaper">Search deals ›</a></div><div data-big></div></section>
+<section class="s" id="big" hidden><div class="hd"><h2>Today at the big stores</h2><a href="#/cheaper">Search ›</a></div><div data-big></div></section>
 <section class="bay" id="online" style="margin-top:46px"><div class="wall w-kraft cap"><h2>Online deals</h2><button data-do="online">See all</button></div><div class="row wall w-kraft" data-shelf="online" tabindex="0" role="region" aria-label="Online deals shelf"></div></section>
 <section class="s" id="ads"><div class="hd"><h2>Weekly ads, coupons and outlets</h2></div><div class="stores">
 <a href="https://www.target.com/help/articles/promotions-coupons/weekly-ad"><span class="lg" aria-hidden="true"><img src="https://www.target.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="T"></span><span>Target<small>Weekly ad</small></span></a><a href="https://www.shoprite.com/circulars"><span class="lg" aria-hidden="true">S</span><span>ShopRite<small>Weekly ad</small></span></a><a href="https://www.aldi.us/store/aldi/pages/weekly-specials"><span class="lg" aria-hidden="true"><img src="https://www.aldi.us/favicon.ico" alt="" loading="lazy" data-letter="A"></span><span>ALDI<small>Weekly ad</small></span></a><a href="https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp"><span class="lg" aria-hidden="true"><img src="https://www.walgreens.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="W"></span><span>Walgreens<small>Weekly ad</small></span></a><a href="https://pgbrandsaver.com/savings-hub/"><span class="lg" aria-hidden="true">P</span><span>P&amp;G brandSAVER<small>Coupons</small></span></a><a href="https://www.kellanovaus.com/us/en/promotions.html"><span class="lg" aria-hidden="true">K</span><span>Kellanova<small>Coupons</small></span></a><a href="https://www.apple.com/shop/refurbished"><span class="lg" aria-hidden="true"><img src="https://www.apple.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="A"></span><span>Apple<small>Refurbished</small></span></a><a href="https://www.dell.com/en-us/shop/outlet/lp/outlet-deals"><span class="lg" aria-hidden="true"><img src="https://www.dell.com/apple-touch-icon.png" alt="" loading="lazy" data-letter="D"></span><span>Dell<small>Outlet</small></span></a><a href="https://www.lenovo.com/us/outletus/en/"><span class="lg" aria-hidden="true"><img src="https://www.lenovo.com/favicon.ico" alt="" loading="lazy" data-letter="L"></span><span>Lenovo<small>Outlet</small></span></a></div></section>
@@ -424,7 +428,7 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 </main>
 
 <main id="cheaper" class="wrap pg flush" data-page hidden>
-<div class="lane"><div class="signrow"><div class="sign"><h1>Is it cheaper?</h1><p>Search it here before you pay for it there.</p></div></div>
+<div class="lane"><div class="signrow"><div class="sign"><h1>Is it cheaper?</h1><p>Search it before you pay for it.</p></div></div>
 <form class="find" id="cform" role="search"><input id="cq" type="search" aria-label="What are you buying?" placeholder="What are you buying?" autocomplete="off" enterkeyhint="search"><button>Search</button></form><div class="tries" id="tries"></div></div>
 <div class="res" id="hits" aria-live="off"></div><p class="vh" id="said" aria-live="polite"></p>
 <section class="s" id="cbig" hidden><div class="hd"><h2>Today at the big stores</h2></div><div data-big></div></section>
@@ -484,14 +488,15 @@ const full=()=>asked||(asked=fetch(FULL).then(r=>{if(!r.ok)throw r.status;return
   const low=+v[at.lowest_c],now=+v[at.common_c],was=+v[at.usual_c],p=v[at.photo]||'';if(!(low>1&&low<=now&&now<was)||p.length!==32)continue; // penny items are for members only
   const pic=p.replace(/(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');if(mine.has(pic))continue;
   const name=v[at.name].replace(/[™®©]/g,'').trim(),id='hd-'+p.slice(0,8)+[...name].reduce((h,c)=>(h*31+c.charCodeAt())>>>0,7).toString(36);if(byId.has(id))continue;
-  const head=norm(name.split(/,| - | with | w\/| for | \(/i)[0]),x={id,name,dept:deptOf(head),low,now,was,stores:+v[at.stores],iso:v[at.since],since:day(v[at.since]),pic,box:[0,0,600,600],W:600,H:600,mode:'m',hay:norm(name),head};
+  const head=norm(name.split(/,| - | with | w\/| for | \(/i)[0]),x={id,name,dept:deptOf(head),low,now,was,stores:+v[at.stores],iso:v[at.since],since:day(v[at.since]),pic,box:[0,0,600,600],W:600,H:600,mode:'m',hay:norm(name.replace(/,? not for .*/i,'')),head};
   byId.set(id,x);rest.push(x)}
  readOn=j.made.slice(0,10);lost=false;ALL=[...D,...rest.sort(by.stores)];
 }).catch(()=>{lost=true;asked=null}));
 const find1=id=>byId.get(id)||S.kept[id];
-// every word has to start a word of the name; naming the thing itself ("drill", not "drill bit") counts most
+// whole words first, and beginnings of words only while nothing matches yet; naming the thing itself ("drill", not "drill bit") counts most
 function seek(l,t,key='hay'){const w=norm(t).trim().split(' ').filter(Boolean).map(k=>k.length>3?k.replace(/(?<=ch|sh|x|ss)es$|(?<!s)s$/,''):k);if(!w.length)return [];const last=w.at(-1),p=' '+w.join(' ');
- return l.map(x=>{const h=x[key];if(!w.every(k=>h.includes(' '+k)))return 0;const e=(x.head||h).trim().split(' ').pop();return [x,(e===last||e===last+'s'||e===last+'es'?4:0)+(h.includes(p)?2:0)+(x.clean!==undefined?.5:0)]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(a=>a[0])}
+ const word=(h,k)=>h.includes(` ${k} `)||h.includes(` ${k}s `)||h.includes(` ${k}es `),exact=l.filter(x=>w.every(k=>word(x[key],k)));
+ return (exact.length?exact:l.filter(x=>w.every(k=>x[key].includes(' '+k)))).map(x=>{const h=x[key];const e=(x.head||h).trim().split(' ').pop();return [x,(e===last||e===last+'s'||e===last+'es'?4:0)+(h.includes(p)?2:0)+(x.clean!==undefined?.5:0)]}).sort((a,b)=>b[1]-a[1]).map(a=>a[0])}
 const HEART='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2.200A4.300 4.300 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
 const heart=x=>`<button class="heart" data-do="save" data-id="${x.id}" aria-pressed="${has(x.id)}" aria-label="Save ${esc(x.name)}">${HEART}</button>`;
 // prices look like a shelf tag, and read as plain text to a screen reader
@@ -599,8 +604,8 @@ function drawVs(){
  if(!t&&!only){$('hits').innerHTML='';$('said').textContent='';$('cbig').hidden=!BIG.length;return}
  const l=only?[only]:seek(ALL||D,t),b=only?[]:deals(t),o=only?[]:seek(O.map(x=>({...x,hay:norm(x.name)})),t),n=l.length,q=only?only.name.split(',')[0]:t,wait=!only&&!ALL;
  const sec=(h,c,body)=>`<section class="s"><div class="hd"><h2>${h}${c?` <small>${c.toLocaleString('en-US')}</small>`:''}</h2></div>${body}</section>`;
- $('hits').innerHTML=(n||wait?sec('On clearance at Home Depot',wait||only?0:n,l.slice(0,hitsN).map(row).join('')+(wait?`<p class="wait">${lost?'The full clearance list did not load, so these are only our picks.':`Looking through ${LIST.total.toLocaleString('en-US')} clearance items.`}</p>`:n>hitsN?`<div class="more"><button class="btn o" data-do="hits">Show more of ${n.toLocaleString('en-US')}</button></div>`:'')):'')
-  +(b.length?sec('Deals at other stores',b.length,b.slice(0,8).map(d=>{const [p,h,c]=deal(d);return `<article class="hit">${p}<div style="grid-column:2/-1">${h}<p>${esc(d.shop)}, ${c}</p></div></article>`}).join('')+CREDIT):'')
+ $('hits').innerHTML=(n||wait?sec('On clearance at Home Depot',wait||only?0:n,l.slice(0,hitsN).map(row).join('')+(wait?`<p class="wait">${lost?n?'The full clearance list did not load, so these are only our picks.':'The full clearance list did not load, and none of our picks match. Try again in a minute.':`Looking through ${LIST.total.toLocaleString('en-US')} clearance items.`}</p>`:n>hitsN?`<div class="more"><button class="btn o" data-do="hits">Show more of ${n.toLocaleString('en-US')}</button></div>`:'')):'')
+  +(b.length?sec('Deals at the big stores',b.length,b.slice(0,8).map(d=>{const [p,h,c]=deal(d);return `<article class="hit">${p}<div style="grid-column:2/-1">${h}<p>${esc(d.shop)}, ${c}</p></div></article>`}).join('')+CREDIT):'')
   +(o.length?sec('Online deals',o.length,o.slice(0,4).map(offer).join('')):'')
   +(n||b.length||o.length||wait?'':`<p class="wait">Nothing on our lists matches "${esc(t)}" today. One of these stores may have it.</p>`)
   +sec('See the price at',0,`<div class="go">${LOOK.map(([s,u])=>`<a href="https://www.${u}${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${icon(s)}${esc(s)}</a>`).join('')}</div><p class="credit">Opens each store's own search for "${esc(q)}". We have not checked these prices.</p>`);
@@ -640,7 +645,7 @@ let fwd=false,to='',lastY=0,moved=false;history.scrollRestoration='manual';addEv
 function route(){
  const [p,id]=location.hash.replace(/^#\/?/,'').split('/');pos[page+openId]=lastY;
  if(page!=='me')seen=NAMES[page];page=PAGES[p]?p:'home';openId=page==='item'&&(find1(id)||id?.startsWith('hd-')&&!ALL&&!lost)?id:'';if(page==='item'&&!openId)page='home';if(openId&&!find1(openId))full().then(()=>{if(openId===id)route()});
- document.querySelectorAll('[data-page]').forEach(m=>m.hidden=m.id!==PAGES[page]);
+ document.body.dataset.on=page;document.querySelectorAll('[data-page]').forEach(m=>m.hidden=m.id!==PAGES[page]);
  const tab=page==='item'?'clearance':page,mark=(n,on)=>on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
  document.querySelectorAll('.dock [data-tab]').forEach(b=>mark(b,b.dataset.tab===tab));document.querySelectorAll('.strip a').forEach(a=>mark(a,!a.dataset.to&&a.hash==='#/'+tab));
  draw();

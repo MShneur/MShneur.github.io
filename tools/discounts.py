@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild d-discounts.json: discounts for who you are, and who sells refurbished with what warranty.
+"""Rebuild d-discounts.json: discounts for who you are, who sells refurbished with what warranty, and what is free.
 
 Each line below was read on the page it links to. Every run opens those pages again and looks for the words that back
 the claim. Found: the line gets today's date. The page opens but the words are gone for three days: the figure comes
@@ -90,6 +90,26 @@ AGAIN = [
     ('Reebelo', 'p', 'Phones, laptops and home', '1 year', 'https://reebelo.com/', [r'12-Month Warranty']),
     ('Amazon Renewed', 'p', 'Many brands', '90 days', 'https://www.amazon.com/b/?node=12653393011', [r'within 90 days of receipt']),
 ]
+# id, name, t a free trial, f free for good or k for kids, figure, what, the catch, page, words. A trial always says what it costs afterwards.
+FREE = [
+    ('spotify-t', 'Spotify Premium', 't', '3 months', 'Then $12.99 a month.', 'If you have not had Premium before.', 'https://www.spotify.com/us/premium/', [r'\$0 for 3 months, then \$12\.99 per month', r"haven't tried Premium before"]),
+    ('apple-music', 'Apple Music', 't', '3 months', 'Then $11.99 a month.', 'For a limited time.', 'https://www.apple.com/apple-music/', [r'For a limited time, get 3 months of Apple Music free', r'\$11\.99 per month after your free trial']),
+    ('prime-t', 'Amazon Prime', 't', '30 days', 'Then $14.99 a month.', 'Cancel any time.', 'https://www.amazon.com/amazonprime', [r'free 30-day trial of Prime', r'\$14\.99 per month']),
+    ('strava-t', 'Strava', 't', '30 days', 'Then $79.99 a year, plus tax.', 'You get a reminder two days before.', 'https://www.strava.com/subscribe', [r'30-day trial for \$0', r'\$79\.99/year', r'2 days before Get a reminder']),
+    ('instacart-t', 'Instacart+', 't', '14 days', 'Then $99 a year.', 'Grocery delivery. Service fees still apply.', 'https://www.instacart.com/instacart-plus', [r'Try free for (?:14 days|2 weeks)', r'\$99/year']),
+    ('calm-t', 'Calm Premium', 't', '14 days', 'Then $79.99 a year.', 'Sleep and meditation.', 'https://www.calm.com/', [r'14-Day Free Trial', r'yearly subscription is \$79\.99']),
+    ('appletv-t', 'Apple TV', 't', '7 days', 'Then $14.99 a month.', 'For new subscribers.', 'https://www.apple.com/apple-tv/', [r'\$14\.99 per month after a free 7-day trial']),
+    ('philo-t', 'Philo', 't', '7 days', 'Then from $25 a month.', 'Live TV, with 70 or more channels.', 'https://www.philo.com/', [r'free 7 ?-day trial', r'\$ ?25']),
+    ('britbox-t', 'BritBox', 't', '7 days', 'Then $10.99 a month.', 'British shows, without ads.', 'https://www.britbox.com/us/', [r'\$10\.99/month After 7-day free trial']),
+    ('dolly', 'Dolly Parton’s Imagination Library', 'k', 'A book every month', 'Mailed to your child from birth to age five.', 'Where a local partner takes part.', 'https://imaginationlibrary.com/', [r'mails free books to children from birth', r'each month']),
+    ('lowes-k', 'Lowe’s Kids Club', 'k', 'A workshop every month', 'Build something together at the store.', 'Usually the third Saturday. Sign up first.', 'https://www.lowes.com/events', [r'free monthly DIY workshops', r'typically on the third Saturday']),
+    ('outdoors', 'Every Kid Outdoors', 'k', 'A park pass for a year', 'Hundreds of parks, for fourth graders and their family.', 'Get the pass on their site.', 'https://everykidoutdoors.gov/index.htm', [r'fourth graders', r'free access to hundreds of parks']),
+    ('libby', 'Libby', 'f', 'Ebooks and audiobooks', 'Borrow them from your own library, on your phone.', 'You need a library card.', 'https://www.overdrive.com/apps/libby', [r'free ebooks and audiobooks from your library']),
+    ('hoopla', 'hoopla', 'f', 'Movies, music and comics', 'Stream them through your library.', 'If your library takes part.', 'https://www.hoopladigital.com/', [r'offers free streaming']),
+    ('pluto', 'Pluto TV', 'f', 'Live TV and movies', 'No subscription.', 'Watch online or in the app.', 'https://pluto.tv/', [r'Pay Never']),
+    ('credit', 'AnnualCreditReport.com', 'f', 'Your credit reports', 'From all three bureaus, every week.', 'No credit card needed.', 'https://www.annualcreditreport.com/index.action', [r'free once every week', r'no credit card']),
+    ('freefile', 'IRS Free File', 'f', 'Your federal tax return', 'Guided tax software, at no cost.', 'For incomes of $95,000 or less.', 'https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free', [r'\$95,000 adjusted gross income \(AGI\) or less']),
+]
 
 
 def page(url):
@@ -113,13 +133,13 @@ def main():
     look, was = '--look' in sys.argv, {}
     if os.path.exists(OUT):
         j = json.load(open(OUT))
-        was = {x[0]: x[-2:] for x in j['who'] + j['again']}
-    urls = sorted({x[-2] for x in WHO + AGAIN})
+        was = {x[0]: x[-2:] for x in j['who'] + j['again'] + j.get('free', [])}
+    urls = sorted({x[-2] for x in WHO + AGAIN + FREE})
     with cf.ThreadPoolExecutor(12) as p:
         text = dict(zip(urls, p.map(page, urls)))
     opened = sum(t is not None for t in text.values())
-    rows, gone = {'who': [], 'again': []}, []
-    for part, l in (('who', WHO), ('again', AGAIN)):
+    rows, gone = {'who': [], 'again': [], 'free': []}, []
+    for part, l in (('who', WHO), ('again', AGAIN), ('free', FREE)):
         for x in l:
             *keep, url, words = x
             seen, lost_on = was.get(x[0], [READ, ''])

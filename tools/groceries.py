@@ -28,7 +28,7 @@ FOOD = [
     ('yogurt', 'Greek yogurt', 'a small cup', 'dybretail', r'^Yogurt +Greek +4-6 oz '),
     ('bananas', 'Bananas', 'a pound', 'fvwretail', r'^Bananas +per lb '),
     ('apples', 'Gala apples', 'a pound', 'fvwretail', r'^Apples +Gala/Royal Gala +per lb '),
-    ('mandarins', 'Mandarins', 'a 3 lb bag', 'fvwretail', r'^Tangerines/Mandarins +3 lb bag '),
+    ('mandarins', 'Mandarins', 'a 3 lb bag', 'fvwretail', r'^Tangerines/Man(?:darins)? +3 lb bag '),
     ('oranges', 'Navel oranges', 'a 4 lb bag', 'fvwretail', r'^Oranges +Navel +4 lb bag '),
     ('grapes', 'Red grapes', 'a pound', 'fvwretail', r'^Grapes +Red Seedless +per lb '),
     ('strawberries', 'Strawberries', 'a 1 lb box', 'fvwretail', r'^Strawberries +1 lb package '),

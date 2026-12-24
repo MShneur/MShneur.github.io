@@ -978,7 +978,7 @@ async function myCard(){if(!acct())return;cardErr=false;try{mine0=await AC.card(
  if(page==='me'&&!document.activeElement?.closest('#desk form'))drawMe();if(page!=='receipts'&&acct())AC.waiting().then(ready,()=>{})}
 addEventListener('storage',e=>{if(e.key==='sfm-account'){if(acct()){S.member=true;draw();myCard()}else if(S.member&&LIVE)gone()}});
 // The receipt page loads when someone opens it. A second address is tried once, in case a bad copy was saved on the way.
-let slipP;const slips=()=>slipP||(slipP=['./receipts.js?v=1','./receipts.js?t='+Date.now()].reduce((p,u)=>p.catch(()=>new Promise((ok,no)=>{const n=document.createElement('script');n.src=u;n.onload=()=>window.Slips?ok():no();n.onerror=()=>{n.remove();no()};document.head.append(n)})),Promise.reject()).catch(()=>{slipP=0;throw 0}));
+let slipP;const slips=()=>slipP||(slipP=['./receipts.js?v=2','./receipts.js?t='+Date.now()].reduce((p,u)=>p.catch(()=>new Promise((ok,no)=>{const n=document.createElement('script');n.src=u;n.onload=()=>window.Slips?ok():no();n.onerror=()=>{n.remove();no()};document.head.append(n)})),Promise.reject()).catch(()=>{slipP=0;throw 0}));
 const NOLOAD='<section class="s"><h1 style="font-size:29px">Receipts did not load</h1><p class="lead">Check your signal and try again.</p><button class="btn" data-do="send">Try again</button></section>';
 function drawSlips(){if(window.Slips){Slips.show();return}$('receipts').innerHTML='<section class="s"><p role="status">Opening receipts.</p></section>';slips().then(()=>{if(page==='receipts')Slips.show()},()=>{$('receipts').innerHTML=NOLOAD})}
 // How many items are waiting for this member to confirm. It shows on the Me button.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the everyday prices behind "Is it cheaper?" on Demo D. Once a day is enough: neither source changes faster.
+"""Rebuild the everyday prices behind "Is it cheaper?" on the site. Once a day is enough: neither source changes faster.
 
   d-shelf.json    shelf prices people read off tags and receipts in US stores, from Open Prices (prices.openfoodfacts.org).
                   Open data under the ODbL, so this file is too. Nothing from a store or from our own lists is mixed into it,

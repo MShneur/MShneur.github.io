@@ -351,6 +351,18 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .go{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:16px}.go a{display:grid;justify-items:center;gap:7px;padding:14px 4px 11px;border-radius:5px;background:var(--soft);font-weight:700;font-size:13px;text-align:center}.go a:hover{background:var(--tag);color:var(--blk)}.go .lg{width:46px;height:46px;font-size:20px;border-radius:9px}.go .lg img{width:32px;height:32px}
 .hit h3 button{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .wait{padding:22px 0;color:var(--mute)}
+/* everyday things: price by the roll, load, piece or ounce */
+.cam{position:relative;flex:none;display:grid;place-items:center;width:52px;cursor:pointer;color:#1C2126}.cam input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer;font-size:0}.cam svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.cam:focus-within{outline:3px solid #6FB1FF;outline-offset:-4px;border-radius:8px}
+.scansay{width:min(640px,100%);margin:12px auto 0;padding:10px 16px;border-radius:5px;background:var(--blk);color:#fff;text-align:center}
+.fromp{max-width:920px;margin:22px auto 0;color:var(--mute);font-size:15px}.fromp select{min-height:44px;margin-left:6px;padding:0 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:600 15px "Open Sans",sans-serif}
+.vs.top{padding:26px 0 0;border:0}.for{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px}.for input{width:74px;min-height:44px;text-align:center;border:0;border-bottom:3px solid currentColor;background:none;color:inherit;font:700 20px Archivo,sans-serif}
+.ev .cost strong{display:block;font:800 30px/1.05 Archivo,sans-serif;letter-spacing:-.02em;color:var(--ink)}.ev .cost .less{display:block;min-height:0}.ev[data-less]::before{content:"";position:absolute;left:-12px;top:14px;bottom:14px;width:5px;border-radius:3px;background:var(--tag)}
+.got .at{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}.got .at small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.got .at strong{font:800 26px/1 Archivo,sans-serif}.got h2{white-space:normal}.got .note{margin-top:14px}
+.vs.top .side{gap:3px;padding:20px 12px}.vs.top .side.y{padding:20px 8px 20px 24px}.vs.top .side.y span{font-size:15px;white-space:nowrap}.vs.top .side small{font-size:13px;line-height:1.35;color:#3B3510}
+.lane .find input{outline:none}.lane .find:has(#cq:focus-visible){outline:3px solid #1769E0;outline-offset:3px}
+@media(max-width:720px){.hit.ev{grid-template-columns:72px minmax(0,1fr) auto;gap:4px 12px}.hit.ev .pic{width:72px;height:72px;padding:3px}.ev .shot{--t:72px}.ev h3{font-size:15px}.ev p,.ev .cost{font-size:13px}.ev .cost strong{font-size:26px}.lane .find input{padding-left:18px}}
+.alw{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.alw a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}.alw a:hover b{text-decoration:underline;text-underline-offset:3px}.alw small{display:block;font-weight:400;font-size:14px;color:var(--mute)}@media(max-width:720px){.alw{grid-template-columns:1fr}}
+.also{margin:2px 0 14px;font-weight:700}
 /* deals at the big stores: one store at a time, hairlines between */
 .sel{display:flex;gap:4px;margin-inline:calc(50% - var(--fw,100vw)/2);padding:12px max(16px,calc(var(--fw,100vw)/2 - 660px)) 0}.sel button{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px 0 8px;border-bottom:4px solid transparent;font-weight:600;white-space:nowrap}.sel button[aria-pressed=true]{border-color:var(--tag);font-weight:800}
 .sel .lg{width:32px;height:32px;border-radius:7px;font-size:15px;box-shadow:0 0 0 1px var(--line)}.sel .lg img{width:24px;height:24px}
@@ -420,7 +432,7 @@ body[data-on=cheaper] .top .find{display:none}
 <header class="cathead"><h1>Clearance</h1><p id="made"></p></header>
 <div class="catalog"><nav class="depts" id="chips" aria-label="Departments"></nav><div>
 <div class="bar3"><span id="count" aria-live="polite"></span><select id="price" aria-label="Price"><option value="0,1e9">Any price</option><option value="0,1000">Under $10</option><option value="1000,5000">$10 to $50</option><option value="5000,20000">$50 to $200</option><option value="20000,1e9">$200 and up</option></select><select id="sort" aria-label="Sort by"><option value="picks">Our picks first</option><option value="stores">Most stores</option><option value="off">Biggest markdown</option><option value="low">Lowest price</option><option value="new">Newest</option></select></div>
-<div class="shop" id="grid"></div><div class="more" id="more" hidden><p class="mute" id="morep"></p><button class="btn k" id="moreb" data-do="more">Show more items</button></div>
+<p class="also" id="also" hidden></p><div class="shop" id="grid"></div><div class="more" id="more" hidden><p class="mute" id="morep"></p><button class="btn k" id="moreb" data-do="more">Show more items</button></div>
 <p class="none" id="none" hidden>Nothing on this shelf matches. <button class="link" data-do="clear">Show everything</button></p>
 </div></div>
 <section class="s" id="online2" hidden><div class="hd"><h2>Online deals from partner stores</h2></div><div class="shop" id="oshop"></div></section>
@@ -429,14 +441,16 @@ body[data-on=cheaper] .top .find{display:none}
 
 <main id="cheaper" class="wrap pg flush" data-page hidden>
 <div class="lane"><div class="signrow"><div class="sign"><h1>Is it cheaper?</h1><p>Search it before you pay for it.</p></div></div>
-<form class="find" id="cform" role="search"><input id="cq" type="search" aria-label="What are you buying?" placeholder="What are you buying?" autocomplete="off" enterkeyhint="search"><button>Search</button></form><div class="tries" id="tries"></div></div>
+<form class="find" id="cform" role="search"><input id="cq" type="search" aria-label="What are you buying?" placeholder="Item or barcode" autocomplete="off" enterkeyhint="search"><label class="cam"><input type="file" id="scanf" accept="image/*" capture="environment" aria-label="Scan a barcode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></label><button>Search</button></form><p class="scansay" id="scansay" role="status" hidden></p><div class="tries" id="tries"></div></div>
+<p class="fromp" id="fromp" hidden><label>Shelf prices from <select id="from"></select></label></p>
 <div class="res" id="hits" aria-live="off"></div><p class="vh" id="said" aria-live="polite"></p>
 <section class="s" id="cbig" hidden><div class="hd"><h2>Today at the big stores</h2></div><div data-big></div></section>
+<section class="s" id="always" hidden><div class="hd"><h2>Discounts that run all year</h2></div><p class="note">For teachers, students, nurses, first responders and military families. Each store checks who qualifies.</p><div class="alw"></div></section>
 </main>
 <main id="me-page" class="wrap pg flush" data-page hidden></main>
 <main id="item" class="wrap pg" data-page hidden></main>
 
-<footer><div class="wrap"><button class="logo" data-do="home" aria-label="SavingsFor.me home">SavingsFor<i aria-hidden="true"></i>Me</button><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere. Product photos and store logos load from their own picture servers and belong to their owners. Big-store deals are found by DealNews. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot, Amazon or any other store named here.<br><button class="link" data-do="report">Report a problem</button> <button class="link" style="margin-left:18px" data-do="reset">Start over</button> <button class="link lo" style="margin-left:18px" data-do="dark">Light or dark</button></p></div></footer>
+<footer><div class="wrap"><button class="logo" data-do="home" aria-label="SavingsFor.me home">SavingsFor<i aria-hidden="true"></i>Me</button><p>Demo D. There are no real accounts here, and nothing you type or pick is sent anywhere, except that a barcode number we do not know is looked up at Open Food Facts. Product photos and store logos load from their own picture servers and belong to their owners. Big-store deals are found by DealNews. Shelf prices come from Open Prices. SavingsFor.me is independent and is not affiliated with or endorsed by The Home Depot, Amazon or any other store named here.<br><button class="link" data-do="report">Report a problem</button> <button class="link" style="margin-left:18px" data-do="reset">Start over</button> <button class="link lo" style="margin-left:18px" data-do="dark">Light or dark</button></p></div></footer>
 
 <nav class="dock" aria-label="Sections">
 <button data-do="home" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
@@ -472,7 +486,7 @@ const $=i=>document.getElementById(i),money=c=>'$'+(c/100).toFixed(2),off=x=>Mat
 const KEY='sfm-demo-d',fresh=()=>({member:false,penny:false,saved:[],zip:'',dark:null,name:''});
 let S=fresh();try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}
 S.kept=S.kept||{};S.saved=S.saved.filter(id=>D.some(x=>x.id===id)||S.kept[id]);
-let dept='All',openId='',page='home',vsId='',mine='',photo='',shown=11,every=false,shop='',hitsN=5,listed=0,drawn='',peek='',seen='Home',draft={kind:'Broken',text:''};
+let dept='All',openId='',page='home',vsId='',mine='',amt='',photo='',shown=11,every=false,shop='',hitsN=5,listed=0,drawn='',peek='',seen='Home',draft={kind:'Broken',text:''};
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}},has=id=>S.saved.includes(id);
 const DEPTS=[['Holiday','w-door'],['Tools','w-peg'],['Grilling','w-aisle'],['Garden','w-fence'],['Yard power','w-siding'],['Kitchen and bath','w-tile'],['Home','w-room'],['Lighting','w-glow']].filter(([n])=>D.some(x=>x.dept===n)),wall=x=>x.shop?'w-kraft':DEPTS.find(d=>d[0]===x.dept)?.[1]||'w-peg';
 // The whole clearance list, straight from Penny Clearance, so a search is as fresh as Penny is. It loads the first time someone searches.
@@ -550,8 +564,83 @@ function drawBig(focus){
   n.querySelector('.sel').scrollLeft=x}
 }
 function drawOnline(){SHELF.online=[160,O.slice(0,9)];stock('online');$('online2').hidden=!O.length;$('oshop').innerHTML=O.map(card).join('')}
-function late(){online();drawBig();drawOnline();$('tries').innerHTML=['drill','air fryer','vacuum','faucet','TV','laptop','heater','grill cover','light bulbs'].filter(t=>seek(D,t).length||deals(t).length).slice(0,4).map(t=>`<button data-do="try" data-id="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');if(page==='cheaper')drawVs()}
-const deals=t=>seek(BIG.flatMap(b=>b[1]),t);
+function late(){online();gather();drawBig();drawOnline();$('tries').innerHTML=['paper towels','coffee','laundry detergent',...['drill','air fryer','vacuum','TV','laptop','heater'].filter(t=>seek(D,t).length||deals(t).length).slice(0,2)].map(t=>`<button data-do="try" data-id="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');if(page==='cheaper')drawVs()}
+const deals=t=>seek(dealList,t);
+let dealList=[],ALWAYS=[],shelfList=null,shelfOff=false,askedShelf,askedStaples,scanned=null;
+const asDeal=(shop,[title,link,pic,at,ends])=>({shop,title,url:'https://www.dealnews.com/'+link,pic,at,ends,hay:norm(shop+' '+title)});
+function gather(more=[]){const m=new Map();for(const d of [...BIG.flatMap(b=>b[1]),...more])if(!d.ends||new Date(d.ends)>new Date())m.set(d.url,d);dealList=[...m.values()]}
+const again=()=>{if(page==='cheaper')drawVs()};
+// Two lists only this page needs. Either can fail and the rest still works.
+const staples=()=>askedStaples||(askedStaples=fetch('./d-staples.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(Date.now()-new Date(j.made)<4*864e5)gather(j.items.map(([shop,...d])=>asDeal(shop,d)));again()}).catch(()=>{askedStaples=0}));
+const shelfPrices=()=>askedShelf||(askedShelf=fetch('./d-shelf.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+ const old=new Date(Date.now()-200*864e5).toISOString().slice(0,10);
+ shelfList=j.items.map(([code,name,brand,oz,img,tags,at])=>({code,name,brand,oz,img,tags:tags.map(t=>j.tags[t]),at:at.filter(a=>a[2]>old).map(([p,c,d,sale])=>({shop:j.places[p][0],city:j.places[p][1],st:j.places[p][2],c,d,sale})),hay:norm(brand+' '+name),head:norm(brand+' '+name.split(',')[0])})).filter(x=>x.at.length);
+ $('from').innerHTML='<option value="">every state</option>'+[...new Set(j.places.map(p=>p[2]))].sort().map(s=>`<option>${s}</option>`).join('');$('from').value=S.st||'';again()}).catch(()=>{shelfOff=true;askedShelf=0;again()}));
+let askedAlways;const always=()=>askedAlways||(askedAlways=fetch('https://penny.mstep.org/evergreen-savings.json').then(r=>r.json()).then(j=>{
+ ALWAYS=j.offers.filter(x=>/^(eligibility_discount|education_pricing)$/.test(x.evergreen_class)&&/^https:/.test(x.source_url));
+ $('always').querySelector('.alw').innerHTML=ALWAYS.map(x=>`<a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.retailer)}</b><small>${esc(x.title)}. Checked ${ago(x.last_checked+'T12:00')} at ${esc(x.source_name)}.</small></a>`).join('');again()}).catch(()=>{askedAlways=0}));
+const TAGS={cereal:'breakfast-cereals',soda:'sodas',chips:'crisps',water:'waters',juice:'fruit-juices'};
+const tagOf=t=>{const w=t.toLowerCase().trim().replace(/\s+/g,'-'),l=[TAGS[w],w,w+'s',w+'es',w.replace(/y$/,'ies'),w.replace(/s$/,'')];return l.find(k=>k&&shelfList.some(x=>x.tags.includes(k)))};
+// How much is in the pack, read from the name: rolls, loads, pieces or ounces.
+const PAPER=/paper towel|toilet paper|bath tissue|toilet tissue/;
+function pack(text,oz=0){
+ const t=text.toLowerCase().replace(/(\d),(\d)/g,'$1$2'),num=m=>m?+m[1]:0,u={},packs=num(t.match(/(\d+)[- ]?(?:pack|pk)\b/))||num(t.match(/pack of (\d+)/))||1;
+ const rolls=num(t.match(/(\d+)[- ]?(?:(?:double|triple|mega|super|family|plus|giant|jumbo|huge|big|xl|regular|rolls?)[- ]+)*rolls?\b/))||(PAPER.test(t)&&packs>1?packs:0);
+ const loads=num(t.match(/(\d+)[- ]?loads?\b/)),count=num(t.match(/(\d+)[- ]?(?:count|ct\b)/)),wash=/detergent|dishwasher|laundry/.test(t);
+ const lb=num(t.match(/(\d+(?:\.\d+)?)[- ]?(?:lbs?|pounds?)\b/)),o=num(t.match(/(\d+(?:\.\d+)?)[- ]?(?:fl\.? ?)?(?:oz|ounces?)\b/)),gal=num(t.match(/(\d+(?:\.\d+)?)[- ]?gal(?:lons?)?\b/));
+ if(PAPER.test(t)){if(rolls)u.roll=rolls;return u}
+ if(loads)u.load=loads*(packs>1&&packs<13?packs:1);
+ const each=count||(packs>1&&!o&&!lb&&!gal&&!oz?packs:0);if(each)u[wash&&!loads?'load':'count']=each*(count&&packs>1&&packs<13?packs:1);
+ const w=oz||((o||lb*16||(count?0:gal*128))*(packs>1?packs:1));if(w)u.oz=w;
+ return u}
+const UNIT={roll:['a roll','rolls'],load:['a load','loads'],count:['each','pieces'],oz:['an ounce','ounces']};
+const cents=c=>c>=99.5?money(Math.round(c)):c>=9.95?Math.round(c)+'¢':c.toFixed(1).replace(/\.0$/,'')+'¢';
+const dealPrice=t=>{const m=/[^\d] for \$(\d[\d,]*(?:\.\d\d)?)(?![\d.])(?! (?:off|credit|amazon))/i.exec(t);return m?Math.round(m[1].replace(/,/g,'')*100):0};
+// A name has to be the thing itself: a paper towel holder is not paper towels. Sizes and pack words at the end do not count.
+const TAIL=/ (?:\d[\d.]*[a-z]{0,3}|rolls?|packs?|pk|count|ct|loads?|pods|pacs|paks|power|packets|tablets|flings|sheets|liquid|powder|refills?|bulbs?|bags?|bottles?|box|boxes|jars?|cans?|canister|case|tub|fl|oz|lbs?|double|triple|mega|super|family|xl|jumbo|giant|per|bundle|in|x)$/;
+const root=k=>k.replace(/s$/,''),headOf=n=>norm(n.split(/,| with | w\/| at | for | - /i)[0]).trim();
+function isIt(name,t){const h=headOf(name),w=norm(t).trim().split(' ').map(root),all=h.split(' ').map(root);let k=h,p;do{p=k;k=k.replace(TAIL,'')}while(k!==p);return w.every(x=>all.includes(x))&&w.includes(root(k.split(' ').at(-1)))}
+const SAME=[['toilet paper','bath tissue','toilet tissue'],['trash bags','garbage bags'],['batteries','battery'],['dish soap','dish liquid'],['laundry detergent','laundry soap'],['k-cups','k-cup coffee','coffee pods']];
+const kin=t=>{const k=root(t.toLowerCase().trim());return SAME.find(g=>g.some(w=>root(w)===k))||[t]};
+const DAILY=/towel|tissue|toilet paper|detergent|softener|dryer sheet|soap|(trash|garbage|storage|freezer|sandwich) bag|foil|paper plate|sponge|wipe|cleaner|bleach|body wash|shampoo|conditioner|deodorant|toothpaste|razor|diaper|batter|bulb|filter|coffee|k-?cup|\btea\b|food|litter|vitamin|sunscreen/i;
+const NOTIT=/holder|dispenser|organizer|backpack|diaper bag|booster|\brack\b|maker|grinder|machine|\bmug\b|\bcart\b|washable|reusable|shower|\bah\b|starter kit|charger|operated|cordless|carpet|upholstery/i,BOTTLED=/drink|latte|cold brew|mocha|juice|iced/i;
+const days=t=>(Date.now()-Date.parse(t))/864e5;
+function everyday(t){
+ const all=[],seenIt=new Set(),names=kin(t),put=(k,e)=>{if(!seenIt.has(k)){seenIt.add(k);all.push(e)}},tag=shelfList&&tagOf(t),fair=n=>NOTIT.test(t)||!NOTIT.test(n);
+ if(shelfList){const l=tag?shelfList.filter(x=>x.tags.includes(tag)&&!(/^(coffees|teas)$/.test(tag)&&BOTTLED.test(x.name+' '+x.tags))):names.flatMap(k=>seek(shelfList,k).filter(x=>isIt(x.brand+' '+x.name,k)));
+  for(const x of l){const at=x.at.filter(a=>!S.st||a.st===S.st);if(at.length)put(x.code,{shelf:x,at,c:at[0].c,u:pack(x.name,x.oz),wide:true,fresh:days(at[0].d)<100})}}
+ // Drills and heaters are not sold by the ounce. A brand such as Tide counts when what it sells is.
+ const brand=!all.length&&!tag&&!DAILY.test(t),is=(n,k)=>isIt(n,k)||brand&&DAILY.test(n)&&(headOf(n)+' ').startsWith(norm(k).trim()+' ');
+ if(brand&&seek(ALL||D,t).some(x=>isIt(x.name,t)))return null;
+ for(const k of names){
+  for(const x of seek(ALL||D,k))if(is(x.name,k)&&fair(x.name))put(x.id,{hd:x,c:x.now,u:pack(x.name),wide:x.stores>=100,fresh:true});
+  for(const d of deals(k)){const c=dealPrice(d.title),n=d.title.split(' for $')[0];if(c&&is(n,k)&&fair(n))put(d.url,{deal:d,c,u:pack(n),wide:true,fresh:days(d.at)<45})}}
+ const n={};all.forEach(e=>Object.keys(e.u).forEach(k=>n[k]=(n[k]||0)+1));
+ const unit=['roll','load','count','oz'].filter(k=>n[k]).sort((a,b)=>n[b]-n[a])[0];
+ if(!unit)return null;
+ let l=all.filter(e=>e.u[unit]).map(e=>({...e,n:e.u[unit],per:e.c/e.u[unit]})).sort((a,b)=>a.per-b.per);
+ const usual=l.filter(e=>e.shelf);if(usual.length>5){const low=usual[usual.length>>1].per*.3;l=l.filter(e=>!e.shelf||e.per>=low)} // far below the rest is a typing slip
+ const wide=l.filter(e=>e.wide),few=wide.length?l.filter(e=>!e.wide):[];l=wide.length?wide:l;
+ return {unit,l,few,best:l.find(e=>e.fresh&&e.c<=4000)||l.find(e=>e.c<=4000)||l[0]}}
+const amount=(n,unit)=>`${Number.isInteger(n)?n:n.toFixed(1)} ${unit==='oz'?'oz':n===1?UNIT[unit][1].slice(0,-1):UNIT[unit][1]}`;
+const seller=e=>e.hd?'Home Depot clearance':e.deal?e.deal.shop:e.at[0].shop,terms=e=>e.deal&&/sub\.? ?& ?save/i.test(e.deal.title)?'with Subscribe & Save, ':'',when=e=>e.hd?`read ${ago(readOn+'T12:00')}`:e.deal?`posted ${ago(e.deal.at)}`:`seen ${ago(e.at[0].d+'T12:00')} in ${e.at[0].st}`;
+const called=(brand,name)=>brand&&!norm(name).includes(norm(brand).trimEnd())?brand+' '+name:name;
+const place=a=>`${esc(a.shop)}, ${esc(a.city?a.city+' ':'')}${a.st}`;
+function line(e,unit){
+ const per=`<div class="cost"><strong>${cents(e.per)}</strong>${UNIT[unit][0]}<br>${money(e.c)} for ${amount(e.n,unit)}<b class="less" data-per="${e.per}"></b></div>`;
+ if(e.hd){const x=e.hd;return `<article class="hit ev"><span class="shot${up(x)}">${cut(x,84)}</span><div><h3>${go(x,'',esc(x.name))}</h3><p>Home Depot clearance, ${x.stores.toLocaleString('en-US')} store${x.stores===1?'':'s'}</p><p>Regular price ${cents(x.was/e.n)} ${UNIT[unit][0]}</p></div>${per}</article>`}
+ if(e.deal){const [p,h,c]=deal(e.deal);return `<article class="hit ev">${p}<div>${h}<p>${esc(e.deal.shop)}, ${c}</p></div>${per}</article>`}
+ const x=e.shelf,[a,...rest]=e.at,q=x.code,img=x.img?`<img src="https://images.openfoodfacts.org/images/products/${q.slice(0,3)}/${q.slice(3,6)}/${q.slice(6,9)}/${q.slice(9)}/front_${x.img}.200.jpg" alt="" loading="lazy" decoding="async" data-letter="${esc(x.name[0])}">`:esc(x.name[0]);
+ return `<article class="hit ev"><span class="pic">${img}</span><div><h3>${esc(called(x.brand,x.name))}</h3><p>${place(a)}. Shelf price seen ${ago(a.d+'T12:00')}${a.sale?', on sale':''}</p>${rest.length?`<p>Also ${rest.slice(0,2).map(r=>`${money(r.c)} at ${place(r)}`).join('; ')}</p>`:''}</div>${per}</article>`}
+const OPEN='<p class="credit">Shelf prices are read off tags and receipts by <a href="https://prices.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Prices</a> volunteers, with photos from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a> (CC BY-SA). Open data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>.</p>';
+// The shelf in front of you against the lowest price anyone can get, by the roll, load, piece or ounce.
+const till=({unit,best:b})=>`<div class="vs top"><div class="duel"><div class="side"><span>In front of you</span><input class="big-in" id="mine" inputmode="decimal" autocomplete="off" aria-label="Price in front of you" placeholder="$0.00" value="${esc(mine)}"><label class="for">for <input id="amt" inputmode="decimal" autocomplete="off" placeholder="${Number.isInteger(b.n)?b.n:Math.round(b.n)}" value="${esc(amt)}"> ${UNIT[unit][1]}</label></div><span class="vsb" aria-hidden="true">vs</span><div class="side y"><span>${esc(seller(b))}</span><strong>${cents(b.per)}</strong><span>${UNIT[unit][0]}</span><span>${money(b.c)} for ${amount(b.n,unit)}</span><small>${terms(b)}${when(b)}</small></div></div><p class="verdict" id="verdict" aria-live="polite"></p></div>`;
+function judge({unit,l,few,best}){
+ const c=Math.round(mine.replace(/[$,\s]/g,'')*100),n=+(amt.replace(/,/g,'')||(Number.isInteger(best.n)?best.n:Math.round(best.n))),my=c>0&&n>0?c/n:0,v=$('verdict'),u=UNIT[unit][0];
+ document.querySelectorAll('#hits .less').forEach(b=>{const g=my-b.dataset.per;b.textContent=my&&g>.05?`${cents(g)} less`:'';b.closest('.hit').toggleAttribute('data-less',!!(my&&g>.05))});
+ if(!my){v.textContent='Type the price and size on the shelf.';return}
+ const g=my-best.per,k=[...l,...few].some(e=>e.per<my-.05);
+ const y=`At ${amount(n,unit)}, yours is ${cents(my)} ${u}.`;v.textContent=y+(g>.05?` ${seller(best)} beats it by ${cents(g)}.`:k?' Only a few prices we know of go lower.':' That is the lowest we know of.')}
 
 // The catalog loads 11 items at a time and is only rebuilt when the search, department or order changes.
 function drawGrid(add){
@@ -563,6 +652,7 @@ function drawGrid(add){
  if(add){const from=$('grid').children.length;$('grid').insertAdjacentHTML('beforeend',l.slice(from,shown).map((x,i)=>card(x,from+i)).join(''));$('grid').children[from]?.querySelector('h3 button').focus({preventScroll:true})}
  else if(k!==drawn){drawn=k;$('grid').innerHTML=l.slice(0,shown).map(card).join('');
   if(D.length){$('chips').innerHTML=['All',...DEPTS.map(d=>d[0])].map(n=>{const m=D.filter(x=>n==='All'||x.dept===n),f=m.find(x=>x.clean&&(n!=='All'||x.was>50000))||m[0];return `<button data-do="dept" data-id="${n}" aria-pressed="${n===dept}"><span class="shot${up(f)}">${cut(f,50)}</span><b>${n}</b><small>${m.length}</small></button>`}).join('');const on=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=on.offsetLeft-$('chips').offsetLeft-20}}
+ $('also').hidden=!q;$('also').innerHTML=q?`<button class="link" data-do="also">See if ${esc(q)} costs less somewhere else ›</button>`:'';
  $('none').hidden=!!n;$('grid').hidden=!n;const N=n.toLocaleString('en-US'),rest=!wide&&LIST.total>D.length;
  $('count').textContent=wide&&!ALL?lost?`${N} of our picks. The full list did not load.`:`Looking through ${LIST.total.toLocaleString('en-US')} items`:rest?`${n} picks`:`${N} item${n===1?'':'s'}`;$('qd').value=dept;
  $('more').hidden=n<=shown&&!rest;$('morep').textContent=n>shown?`Showing ${Math.min(shown,n)} of ${N}`:'That is every pick.';$('moreb').textContent=n>shown?'Show more items':dept==='All'?`Show all ${LIST.total.toLocaleString('en-US')} markdowns`:`Show everything in ${dept.toLowerCase()}`;$('moreb').dataset.do=n>shown?'more':'every';
@@ -597,21 +687,48 @@ function verdict(){const x=find1(vsId),raw=mine.replace(/[$,\s]/g,''),c=Math.rou
 const duel=x=>`<div class="vs" id="vs"><div class="duel"><div class="side y"><span>Home Depot clearance</span><strong>${pr(x.now)}</strong><span>most of ${x.stores} stores</span></div><span class="vsb" aria-hidden="true">vs</span><label class="side"><span>In front of you</span><input class="big-in" id="mine" inputmode="decimal" autocomplete="off" placeholder="$0.00" value="${esc(mine)}"><span class="mute">any store, any site</span></label></div><p class="verdict" id="verdict" aria-live="polite"></p><p class="two"><button class="btn k" data-do="open" data-id="${x.id}">Open item</button></p></div>`;
 const row=x=>{const on=x.id===vsId;return `<article class="hit"${on?' data-on':''}><span class="shot${up(x)}">${cut(x,84)}</span><div><h3><button data-do="pick" data-id="${x.id}" aria-expanded="${on}">${esc(x.name)}</button></h3><p>${x.stores.toLocaleString('en-US')} store${x.stores===1?'':'s'}. Regular <s>${money(x.was)}</s></p></div><div class="cost">as low as${pr(x.low)}<b>${off(x)}% off</b></div></article>${on?duel(x):''}`};
 const offer=x=>`<article class="hit"><span class="shot${up(x)}">${cut(x,84)}</span><div><h3>${go(x,'',esc(x.name))}</h3><p>Sold by ${esc(x.shop)}. Regular <s>${money(x.was)}</s></p></div><div class="cost">${pr(x.low)}<b>${off(x)}% off</b></div></article>`;
+let evN=8,few=4,lastEv;
 function drawVs(){
- const t=$('cq').value.trim(),only=!t&&vsId&&find1(vsId);
- if(t&&!ALL)full().then(()=>{if(page==='cheaper')drawVs()});
+ let t=$('cq').value.trim();const only=!t&&vsId&&find1(vsId),digits=/^[\d\s-]{8,18}$/.test(t)&&t.replace(/\D/g,'');
  $('tries').hidden=!!(t||only);
- if(!t&&!only){$('hits').innerHTML='';$('said').textContent='';$('cbig').hidden=!BIG.length;return}
- const l=only?[only]:seek(ALL||D,t),b=only?[]:deals(t),o=only?[]:seek(O.map(x=>({...x,hay:norm(x.name)})),t),n=l.length,q=only?only.name.split(',')[0]:t,wait=!only&&!ALL;
- const sec=(h,c,body)=>`<section class="s"><div class="hd"><h2>${h}${c?` <small>${c.toLocaleString('en-US')}</small>`:''}</h2></div>${body}</section>`;
- $('hits').innerHTML=(n||wait?sec('On clearance at Home Depot',wait||only?0:n,l.slice(0,hitsN).map(row).join('')+(wait?`<p class="wait">${lost?n?'The full clearance list did not load, so these are only our picks.':'The full clearance list did not load, and none of our picks match. Try again in a minute.':`Looking through ${LIST.total.toLocaleString('en-US')} clearance items.`}</p>`:n>hitsN?`<div class="more"><button class="btn o" data-do="hits">Show more of ${n.toLocaleString('en-US')}</button></div>`:'')):'')
-  +(b.length?sec('Deals at the big stores',b.length,b.slice(0,8).map(d=>{const [p,h,c]=deal(d);return `<article class="hit">${p}<div style="grid-column:2/-1">${h}<p>${esc(d.shop)}, ${c}</p></div></article>`}).join('')+CREDIT):'')
+ if(!t&&!only){$('hits').innerHTML='';$('said').textContent='';$('cbig').hidden=!BIG.length;always();$('always').hidden=!ALWAYS.length;$('fromp').hidden=true;return}
+ $('always').hidden=true;$('cbig').hidden=true;
+ if(t){staples();shelfPrices();if(!ALL)full().then(again)}
+ if(digits){if(scanned?.code!==digits.padStart(13,'0')){find(digits);$('hits').innerHTML='<p class="wait">Looking up that barcode.</p>';return}if(!scanned.done){return}t=scanned.ask}else scanned=null;
+ const ev=only||!t?null:everyday(t),inn=new Set(ev?[...ev.l,...ev.few].map(e=>e.hd?.id||e.deal?.url).filter(Boolean):[]);
+ const l=only?[only]:t?seek(ALL||D,t).filter(x=>!inn.has(x.id)&&(!ev||kin(t).some(k=>isIt(x.name,k)))):[],b=only||!t?[]:deals(t).filter(d=>!inn.has(d.url)),o=only||!t?[]:seek(O.map(x=>({...x,hay:norm(x.name)})),t),n=l.length,q=only?only.name.split(',')[0]:t||digits,wait=!only&&!!t&&!ALL,N=ev?.l.length||0;
+ const sec=(h,c,body)=>`<section class="s"><div class="hd"><h2>${h}${c?` <small>${c.toLocaleString('en-US')}</small>`:''}</h2></div>${body}</section>`,more=(d,k)=>`<div class="more"><button class="btn o" data-do="${d}">Show more of ${k.toLocaleString('en-US')}</button></div>`;
+ $('hits').innerHTML=(scanned?.done?known():'')
+  +(ev?till(ev)+sec(`Cheapest first, by the ${{roll:'roll',load:'load',count:'piece',oz:'ounce'}[ev.unit]}`,N,ev.l.slice(0,evN).map(e=>line(e,ev.unit)).join('')+(N>evN?more('evs',N):'')+`<p class="credit">${ev.unit==='roll'?'Roll sizes differ, so check the sheet count too. ':ev.unit==='count'?'Sizes differ, so check that too. ':''}We work out the price per ${{roll:'roll',load:'load',count:'piece',oz:'ounce'}[ev.unit]} from the price and the pack size.</p>`+(ev.l.some(e=>e.deal)?CREDIT:'')+(ev.l.some(e=>e.shelf)?OPEN:'')):'')
+  +(ev?.few.length?sec('At a few Home Depots',ev.few.length,ev.few.slice(0,few).map(e=>line(e,ev.unit)).join('')+(ev.few.length>few?more('few',ev.few.length):'')):'')
+  +(n||wait?sec(ev?'Also on clearance at Home Depot':'On clearance at Home Depot',wait||only?0:n,l.slice(0,hitsN).map(row).join('')+(wait?`<p class="wait">${lost?n||ev?.few.concat(ev.l).some(e=>e.hd)?'The full clearance list did not load, so these are only our picks.':'The full clearance list did not load, and none of our picks match. Try again in a minute.':`Looking through ${LIST.total.toLocaleString('en-US')} clearance items.`}</p>`:n>hitsN?more('hits',n):'')):'')
+  +(b.length?sec(ev?'More deals':'Deals at the big stores',b.length,b.slice(0,8).map(d=>{const [p,h,c]=deal(d);return `<article class="hit">${p}<div style="grid-column:2/-1">${h}<p>${esc(d.shop)}, ${c}</p></div></article>`}).join('')+CREDIT):'')
   +(o.length?sec('Online deals',o.length,o.slice(0,4).map(offer).join('')):'')
-  +(n||b.length||o.length||wait?'':`<p class="wait">Nothing on our lists matches "${esc(t)}" today. One of these stores may have it.</p>`)
-  +sec('See the price at',0,`<div class="go">${LOOK.map(([s,u])=>`<a href="https://www.${u}${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${icon(s)}${esc(s)}</a>`).join('')}</div><p class="credit">Opens each store's own search for "${esc(q)}". We have not checked these prices.</p>`);
- $('said').textContent=wait||only?'':`${n} on clearance, ${b.length+o.length} other deals`;
- $('cbig').hidden=!BIG.length||!!t;
- if($('verdict'))verdict();
+  +(ev||n||b.length||o.length||wait||!t?'':`<p class="wait">Nothing on our lists matches "${esc(t)}" today. One of these stores may have it.</p>`)
+  +sec('See the price at',0,`<div class="go">${(ev?HOUSE:LOOK).map(([s,u])=>`<a href="https://www.${u}${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${icon(s)}${esc(s)}</a>`).join('')}</div><p class="credit">Opens each store's own search for "${esc(q)}". We have not checked these prices.</p>`);
+ $('fromp').hidden=!(shelfList&&(ev?.l.some(e=>e.shelf)||S.st));
+ $('said').textContent=wait||only?'':ev?`${N} prices, cheapest ${cents(ev.l[0].per)} ${UNIT[ev.unit][0]}`:`${n} on clearance, ${b.length+o.length} other deals`;
+ if(ev)judge(lastEv=ev);else if($('verdict'))verdict();
+}
+const HOUSE=[...LOOK.filter(l=>!/Best Buy|Lowe|Home Depot|eBay/.test(l[0])),["Sam's Club",'samsclub.com/s/'],['Walgreens','walgreens.com/search/results.jsp?Ntt='],['Home Depot','homedepot.com/s/'],['eBay','ebay.com/sch/i.html?_nkw=']];
+// A barcode: first our shelf prices, then the open product list, which knows names but not prices.
+const THINGS=['paper towel','toilet paper','bath tissue','laundry detergent','fabric softener','dryer sheet','dish soap','dishwasher detergent','trash bag','baby wipe','diaper','shampoo','body wash','toothpaste','deodorant','battery','light bulb','dog food','cat food','cat litter','peanut butter','olive oil','coffee','cereal','pasta','soda','tea'];
+const askFor=(name,tags=[])=>[norm(name),norm(tags.join(' '))].map(n=>THINGS.find(k=>n.includes(' '+k.replace(/y$/,'')))).find(Boolean)||tags.map(k=>[k,shelfList?.filter(x=>x.tags.includes(k)).length||0]).filter(k=>k[1]>=8).sort((a,b)=>a[1]-b[1])[0]?.[0].replace(/-/g,' ')||name.split(/,| - |\(/)[0].split(' ').slice(-3).join(' ');
+async function find(digits){
+ const code=digits.padStart(13,'0'),me=scanned={code,done:false,ask:''};await shelfPrices();if(scanned!==me)return;
+ const x=shelfList?.find(x=>x.code===code);
+ if(x){me.item=x;me.name=called(x.brand,x.name);me.ask=askFor(me.name,x.tags)}
+ else try{const j=await (await fetch(`https://world.openfoodfacts.org/api/v2/product/${digits}.json?product_type=all&fields=product_name,brands,quantity,categories_tags`,{signal:AbortSignal.timeout?.(8000)})).json(),p=j.product;if(p?.product_name){me.name=called((p.brands||'').split(',')[0].trim(),p.product_name.trim());me.ask=askFor(me.name,(p.categories_tags||[]).map(t=>t.replace(/^en:/,'')))}}catch{}
+ if(scanned===me){me.done=true;again()}
+}
+const known=()=>{const x=scanned.item;return `<section class="s got"><div class="hd"><h2>${scanned.name?esc(scanned.name):'We do not know that barcode yet'}</h2></div>${x?x.at.map(a=>`<p class="at"><span>${place(a)}<small>Seen ${ago(a.d+'T12:00')}${a.sale?', on sale':''}</small></span><strong>${money(a.c)}</strong></p>`).join('')+(scanned.ask?`<p class="note">Below: every ${esc(scanned.ask)} price we know of.</p>`:''):`<p class="note">${scanned.name?`We have no store price for this exact one yet. Below: other ${esc(scanned.ask)} prices.`:'Type what it is above, or open the number at a store below.'}</p>`}</section>`};
+// Reads the barcode on the phone. The photo is never sent anywhere. The reader is only fetched when someone scans.
+let reader;const loadReader=()=>reader||(reader=new Promise((ok,no)=>{const s=document.createElement('script');s.src='./scan/zxing.js';s.onload=()=>{ZXingWASM.prepareZXingModule({overrides:{locateFile:f=>'./scan/'+f}});ok(ZXingWASM)};s.onerror=()=>{reader=0;no()};document.head.append(s)}));
+const readCode=async file=>{const z=await loadReader(),l=await z.readBarcodes(file,{formats:['EAN-13','EAN-8','UPC-A','UPC-E'],tryHarder:true,maxNumberOfSymbols:1});return (l.find(x=>x.isValid)?.text||'').replace(/^0(?=\d{12}$)/,'')};
+async function scanPrice(file){
+ const say=t=>{$('scansay').textContent=t;$('scansay').hidden=!t};say('Reading the barcode.');
+ try{const c=await readCode(file);if(!c){say('No barcode found in that photo. Fill the frame with the bars, or type the numbers under them.');return ''}say('');$('cq').value=c;vsId='';mine=amt='';evN=8;few=4;if(page!=='cheaper')nav('cheaper');else drawVs();return c}
+ catch{say('The barcode reader did not load. Type the numbers under the bars instead.');return ''}
 }
 const NAMES={home:'Home',clearance:'Clearance',item:'Item page',cheaper:'Is it cheaper?',me:'Profile'};
 const IC={cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',rec:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',msg:'M4 5h16v11H9l-5 4z',book:'M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM21 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'};
@@ -664,7 +781,7 @@ const SH={
  proofs:()=>`<h2 id="dlgh">My receipts</h2><p>Nothing sent in yet. When you share a find, its receipt and status show here.</p><button class="btn" data-do="scan">Share a find</button>${CL}`,
  inbox:()=>`<h2 id="dlgh">Messages</h2><p>No messages. Replies, alerts on tracked items and support tickets will arrive here.</p>${CL}`,
  guide:()=>`<h2 id="dlgh">Field guide</h2><p><b>What is a penny item?</b><br>Clearance a store has finished selling. If one is still on the shelf, it can ring up for a penny.</p><p><b>Is it a sure thing?</b><br>No. Stores often pull them first, and a cashier can decline the sale.</p><p><b>What helps other hunters?</b><br>A clear photo of the receipt line and the barcode.</p>${CL}`,
- scan:()=>`<h2 id="dlgh">${photo?'Nice shot':'Scan or add a photo'}</h2>${photo?`<img src="${photo}" alt="The photo you picked"><p>On the real site we would read the barcode or receipt now. In this demo the photo stays on your phone.</p>`:'<p>Point your camera at a barcode, a shelf tag or a receipt.</p>'}<label class="btn file">${photo?'Try another photo':'Open camera or photos'}<input type="file" accept="image/*" id="file"></label>${CL}`
+ scan:busy=>`<h2 id="dlgh">${busy?'Reading it':photo?'No barcode in that one':'Scan or add a photo'}</h2>${photo?`<img src="${photo}" alt="The photo you picked"><p>${busy?'Looking for a barcode.':'Fill the frame with the bars and try again. Receipts are not read in this demo. The photo stays on your phone.'}</p>`:'<p>Point your camera at a barcode to see if it costs less somewhere else. The photo stays on your phone.</p>'}<label class="btn file">${photo?'Try another photo':'Open camera or photos'}<input type="file" accept="image/*" id="file"></label>${photo&&!busy?'<button class="link" data-do="typeit">Type the numbers instead</button>':''}${CL}`
 };
 // one tag is turned over at a time
 function shut(but){document.querySelectorAll('[data-turn].on').forEach(i=>{if(i===but)return;i.classList.remove('on');i.querySelector('.back').hidden=true;const t=i.querySelector('[data-do=turn]');t.style.visibility='';t.classList.add('home');t.setAttribute('aria-expanded','false');if(!but||but.parentNode!==i.parentNode)i.parentNode.classList.remove('up')})}
@@ -677,10 +794,10 @@ const DO={
  turn(_,b){const it=b.closest('[data-turn]');shut(it);it.classList.add('on');it.querySelector('.back').hidden=false;b.style.visibility='hidden';b.setAttribute('aria-expanded','true');it.parentNode.classList.add('up');(it.querySelector('.back .btn')||it.querySelector('.x')).focus({preventScroll:true});it.querySelector('.back').scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})},
  turnback(_,b){const it=b.closest('[data-turn]');shut();it.querySelector('[data-do=turn]').focus({preventScroll:true})},
 vs(id){vsId=id;mine='';$('cq').value='';nav('cheaper')},pick(id){vsId=vsId===id?'':id;mine='';drawVs();const b=[...document.querySelectorAll('#hits [data-do=pick]')].find(n=>n.dataset.id===id);b?.focus({preventScroll:true});if(vsId&&b)$('vs').scrollIntoView({block:'nearest',behavior:'smooth'})},hits(){const n=hitsN;hitsN+=10;drawVs();document.querySelectorAll('#hits [data-do=pick]')[n]?.focus({preventScroll:true})},
- try(id){$('cq').value=id;vsId='';hitsN=5;drawVs()},shop(id,b){const h=b.closest('section').id;shop=id;drawBig();[...document.querySelectorAll(`#${h} .sel button`)].find(n=>n.dataset.id===id)?.focus({preventScroll:true})},
+ try(id){$('cq').value=id;vsId='';mine=amt='';hitsN=5;evN=8;few=4;drawVs()},few(){few+=10;drawVs()},evs(){evN+=12;const y=document.querySelectorAll('#hits .ev').length;drawVs();document.querySelectorAll('#hits .ev')[y]?.querySelector('a,button')?.focus({preventScroll:true})},also(){$('cq').value=$('q').value;vsId='';mine=amt='';evN=8;few=4;nav('cheaper')},shop(id,b){const h=b.closest('section').id;shop=id;drawBig();[...document.querySelectorAll(`#${h} .sel button`)].find(n=>n.dataset.id===id)?.focus({preventScroll:true})},
  dark(){S.dark=document.documentElement.dataset.dark!=='on';draw()},info(id){sheet(SH[id]())},join(){sheet(SH.join())},joined(){S.name=clean($('uname')?.value);S.member=true;draw();sheet(SH.ask())},rename(){sheet(SH.rename())},named(){S.name=clean($('uname').value);dlg.close();draw()},peek(id){peek=peek===id||id==='Scout'?'':id;drawMe();document.querySelector(`.ranks .tag[data-id=${id}]`).focus({preventScroll:true})},
  async copy(){try{await navigator.clipboard.writeText($('rep').textContent);$('copied').textContent='Copied. Paste it under Feedback & Reports, in the Description box.'}catch{getSelection().selectAllChildren($('rep'));$('copied').textContent='Press and hold the text above to copy it.'}},
- opt(){S.penny=true;dlg.close();nav('home','finds')},optout(){S.penny=false;draw()},me(){S.member?nav('me'):sheet(SH.join())},scan(){photo='';sheet(SH.scan())},
+ opt(){S.penny=true;dlg.close();nav('home','finds')},optout(){S.penny=false;draw()},typeit(){dlg.close();$('cq').value='';vsId='';nav('cheaper');$('cq').focus()},me(){S.member?nav('me'):sheet(SH.join())},scan(){photo='';sheet(SH.scan())},
  gozip(){nav('home');setTimeout(()=>{$('zip').scrollIntoView({block:'center'});$('zip').focus({preventScroll:true})},60)},reset(){S=fresh();if(dlg.open)dlg.close();DO.home()},close(){dlg.close()}
 };
 document.addEventListener('keydown',e=>{const b=e.key==='Escape'&&!dlg.open&&document.querySelector('[data-turn].on .x');if(b)DO.turnback('',b)});
@@ -692,14 +809,14 @@ document.addEventListener('click',e=>{
 });
 $('q').addEventListener('input',()=>{if(page!=='clearance'&&$('q').value){dept='All';nav('clearance')}else drawGrid()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();if(page!=='clearance')nav('clearance')}});
-$('qd').addEventListener('change',e=>DO.dept(e.target.value));$('sort').addEventListener('change',()=>drawGrid());$('price').addEventListener('change',()=>drawGrid());$('cq').addEventListener('input',()=>{vsId='';mine='';hitsN=5;drawVs()});$('cq').addEventListener('focus',()=>full());$('cform').addEventListener('submit',e=>{e.preventDefault();$('cq').blur()});
-$('hits').addEventListener('input',e=>{if(e.target.id==='mine'){mine=e.target.value;verdict()}});
+$('qd').addEventListener('change',e=>DO.dept(e.target.value));$('sort').addEventListener('change',()=>drawGrid());$('price').addEventListener('change',()=>drawGrid());let typing;$('cq').addEventListener('input',()=>{vsId='';mine=amt='';hitsN=5;evN=8;few=4;clearTimeout(typing);typing=setTimeout(drawVs,$('cq').value.length<3?0:140)});$('cq').addEventListener('focus',()=>{full();staples();shelfPrices()});$('from').addEventListener('change',e=>{S.st=e.target.value;keep();drawVs()});$('scanf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)scanPrice(f)});$('cform').addEventListener('submit',e=>{e.preventDefault();$('cq').blur()});
+$('hits').addEventListener('input',e=>{if(e.target.id==='amt')amt=e.target.value;else if(e.target.id==='mine')mine=e.target.value;else return;vsId?verdict():$('amt')&&judge(lastEv)});
 $('me-page').addEventListener('submit',e=>{e.preventDefault();draft.text=$('dtext').value.trim();if(draft.text.length<3){$('dnote').textContent='Tell us a little more first.';$('dtext').focus();return}sheet(SH.report())});
 $('me-page').addEventListener('input',e=>{const t=e.target;if(t.id==='dtext')draft.text=t.value;if(t.name==='kind')draft.kind=t.value;if(t.id==='dpage')seen=t.value});
 $('zip').value=S.zip;
 $('zipform').addEventListener('submit',e=>{e.preventDefault();const z=$('zip').value.trim();if(!/^\d{5}$/.test(z)){$('zipnote').textContent='Enter a 5-digit ZIP code.';return}
  S.zip=z;keep();$('zipnote').textContent=S.member?`ZIP ${z} is set. Open an item to see stores.`:`ZIP ${z} is set. Join to see stores near you.`});
-$('sheet').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);sheet(SH.scan())});
+$('sheet').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);sheet(SH.scan(true));scanPrice(f).then(c=>{if(!dlg.open)return;if(c)dlg.close();else sheet(SH.scan())})});
 // A picture that cannot load gives way to words, never a broken box.
 document.addEventListener('error',e=>{const n=e.target;if(n.tagName==='IMG'&&n.dataset.letter!==undefined)n.replaceWith(n.dataset.letter)},true);
 $('read').textContent=LIST.made?`Last read by ${day(LIST.made)}.`:'';

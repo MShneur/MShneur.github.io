@@ -74,5 +74,7 @@ async function share(i){
  const now=await purse();return had==null||now==null?null:now-had}
 const settle=(ref,i)=>i.key?ask('confirm_my_photo_card_v1',{p_photo_ref:ref,p_card_key:i.key,p_identifier:null,p_store_code:i.store||null,p_price_cents:i.cents}).then(r=>{if(!r?.ok)throw oops('refused',r?.reason_code)}):ask('add_member_photo_details_v1',{p_photo_ref:ref,p_identifier:i.value,p_store_code:i.store||null,p_price_cents:i.cents,p_note:null}).catch(()=>{});
 async function out(){const s=user();drop(ME);if(s)await call('/auth/v1/logout?scope=local',{},s.token,5000).catch(()=>{})}
-return {LIVE,user,start,finish,card,out,send,sent,waiting,picture,share,settle}
+// The penny shelf: items with their small picture, and one large picture at a time. Only a signed-in member gets an answer.
+const finds=(n,from)=>ask('penny_proof_shelf_v1',{p_limit:n,p_offset:from}),proof=id=>ask('penny_proof_picture_v1',{p_evidence_id:id});
+return {LIVE,user,start,finish,card,out,send,sent,waiting,picture,share,settle,finds,proof}
 })();

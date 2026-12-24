@@ -14,6 +14,7 @@ The site at https://savingsfor.me. Plain HTML, CSS and JavaScript, with no build
 - `receipts.js` is the Receipts page. It loads when someone opens it. A photo sends itself as soon as it is taken; if the person has not joined yet, it waits on their device until they do. Photos go through `auth.js` to the member's private folder, into the same queue Penny Clearance already reads, and the points come from there too. When it changes, raise its `?v=` number in `index.html`.
 - `auth.js` is Google sign-in. Google sends people back to `auth/callback.html` on this site, and `auth.js` trades Google's proof for a session at Supabase. Only this file knows about Supabase, so a move to another service changes one file. When it changes, raise the `?v=` number where the pages load it.
 - `privacy.html` says what is kept and where. Update it whenever sign-in or storage changes.
+- Amazon links: `onA` in `index.html` makes the button, `AMZ` holds the tag, and `wanted` turns a deal's title into a search (it returns nothing for trips, services, memberships and store-wide sales). Every link must keep the tag, the words "paid link" beside it, `rel="sponsored noopener"` and its own `referrerpolicy`; the rest of the site hides the referrer and Amazon needs it. Do not add Amazon prices from anywhere but Amazon's own program. The sentence in the footer and in `privacy.html` is Amazon's wording, so leave it as it is.
 - `scan/` reads barcodes on the visitor's own device.
 - `d.html` sends old links to the homepage.
 

@@ -38,8 +38,8 @@ def when(text):
     return t.astimezone(dt.timezone.utc)
 
 
-def store(xml):
-    """One store's feed as [title, link, picture, posted, ends], newest first."""
+def store(xml, named=False, oldest=OLDEST_DAYS, most=PER_STORE):
+    """One feed as [title, link, picture, posted, ends], newest first, with the store in front when named."""
     ns, out, seen = {'d': 'dn', 'm': 'http://search.yahoo.com/mrss/'}, [], set()
     root = ET.fromstring(xml)
     ns['d'] = next((e.tag[1:].split('}')[0] for e in root.iter() if e.tag.endswith('}retailer')), 'none')
@@ -50,11 +50,11 @@ def store(xml):
         if not title or not posted or title.startswith('Upcoming') or not link.startswith(NEWS) or not pic.startswith(PICS) or link in seen:
             continue
         posted, ends = when(posted), when(ends) if ends else None
-        if (ends and ends < NOW) or (NOW - posted).days >= (OLDEST_DAYS if ends else FRESH_DAYS):
+        if (ends and ends < NOW) or (NOW - posted).days >= (oldest if ends else FRESH_DAYS):
             continue
         seen.add(link)
-        out.append([title, link[len(NEWS):], pic[len(PICS):], f'{posted:%Y-%m-%dT%H:%MZ}', f'{ends:%Y-%m-%dT%H:%MZ}' if ends else ''])
-    return sorted(out, key=lambda x: x[3], reverse=True)[:PER_STORE]
+        out.append([(i.findtext('d:retailer', '', ns) or '').strip()] * named + [title, link[len(NEWS):], pic[len(PICS):], f'{posted:%Y-%m-%dT%H:%MZ}', f'{ends:%Y-%m-%dT%H:%MZ}' if ends else ''])
+    return sorted(out, key=lambda x: x[-2], reverse=True)[:most]
 
 
 def big(old):

@@ -9,7 +9,7 @@ never published). The result says how many stores, not which ones, and holds no 
 """
 import argparse, collections, concurrent.futures as cf, datetime as dt, gzip, hashlib, io, json, math, os, re, sys
 from PIL import Image
-from deals import FEED, PHOTO, bound_words, get, look, tidy
+from deals import FEED, PHOTO, bound_words, get, look, spell, tidy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'd-drops.json')
@@ -75,7 +75,7 @@ def plain(name, bound):
     t = tidy(name, bound)
     if t:
         return t[0], t[1], 1.7
-    n = re.sub(r'[™®©]', '', name).replace('’', "'")
+    n = spell(name)
     n = re.sub(r'\s*\([^)]*\)?', '', n)
     n = re.split(r'\s+[-–]\s+|\s+with\s+|\s+w/|\s+for\s+|\s+compatible\s+', n)[0].strip(' ,.-')
     short = re.split(r',\s+|\s+in\s+(?=[A-Z])|\s+and\s+', n)[0]

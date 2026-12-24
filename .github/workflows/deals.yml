@@ -1,4 +1,4 @@
-# Refreshes the deals on SavingsFor.me four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
+# Refreshes the deals on SavingsFor.me about four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
 # The owner asked for automatic updates on 2026-12-23. It costs nothing, because this repository is public,
 # and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
 # tools/deals.py makes the clearance picks, tools/drops.py the price drops, tools/stores.py the online deals, tools/recalls.py the recall notices,
@@ -9,7 +9,7 @@
 name: Refresh deals
 on:
   schedule:
-    - cron: '20 5,11,17,23 * * *'
+    - cron: '17 * * * *'   # GitHub skips many scheduled starts, so it asks every hour and works only when the lists are due
   workflow_dispatch:
   push:            # also right after the job itself changes, so a mistake shows the same day
     branches: [main]
@@ -20,7 +20,27 @@ permissions:
 concurrency:
   group: refresh-deals
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.age.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: age
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          made=$(grep -oP '"bigMade":"\K[^"]+' d-stores.js || true)
+          then=$(date -d "${made:-1970-01-01}" +%s 2>/dev/null || echo 0)
+          minutes=$(( ($(date +%s) - then) / 60 ))
+          go=true
+          if [ "$EVENT" = schedule ] && [ "$minutes" -lt 330 ]; then go=false; fi
+          echo "The lists are $minutes minutes old. Refresh: $go"
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   refresh:
+    needs: due
+    if: needs.due.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -76,9 +76,10 @@ def big(old):
 
 AGAIN = ['f9/Refurbished', 'f1906/Open-Box', 'c142/Electronics/f9/Refurbished', 'c196/Home-Garden/f9/Refurbished', 's1692/Woot-An-Amazon-Company/f9/Refurbished', 's50/eBay/f9/Refurbished']
 USED = [('o', r'open[- ]?box'), ('r', r'refurb|renewed|recertified|reconditioned|\brestored|factory[- ]blem|resold')]
-KIND = [('Phones and watches', r'phone|galaxy (?:z|s\d|a\d)|pixel|smart ?watch|\bwatch|garmin|fitbit'),
-        ('Computers', r'laptop|macbook|\bmac\b|imac|desktop|latitude|optiplex|thinkpad|chromebook|monitor|tablet|ipad|\btab\b|\bssd\b|router|network|printer|\bups\b'),
-        ('TV, sound and games', r'\btv|soundbar|speaker|headphone|earbud|airpods|jbuds|bose|sonos|projector|playstation|\bps5|xbox|nintendo|switch|quest|camera|gopro|glasses|game')]
+KIND = [('TV, sound and games', r'headphone|earbud|airpods|jbuds'),
+        ('Phones and watches', r'phone|galaxy (?:z|s\d|a\d)|pixel|smart ?watch|\bwatch|garmin|fitbit'),
+        ('Computers', r'laptop|\bdell\b|macbook|\bmac\b|imac|desktop|latitude|optiplex|thinkpad|chromebook|monitor|tablet|ipad|\btab\b|\bssd\b|router|network|printer|\bups\b'),
+        ('TV, sound and games', r'\btv|soundbar|speaker|bose|sonos|projector|playstation|\bps5|xbox|nintendo|switch|quest|camera|gopro|glasses|game')]
 
 
 def again(old):
@@ -92,9 +93,9 @@ def again(old):
             continue
         for d in deals:
             how = next((k for k, w in USED if re.search(w, d[1], re.I)), '')
-            if not how or not d[0] or d[2] in seen or re.search(r'auction|bidding|ebay live', d[1], re.I):
+            if not how or not d[0] or d[1] in seen or re.search(r'auction|bidding|ebay live', d[1], re.I):
                 continue
-            seen.add(d[2])
+            seen.add(d[1])
             out.append([*d, how, next((k for k, w in KIND if re.search(w, d[1], re.I)), 'Home and tools')])
     if len(out) < 6:
         raise ValueError(f'only {len(out)} refurbished deals')

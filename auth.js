@@ -57,7 +57,7 @@ async function send(blob,tell){
  let r,twice=false;try{r=await tie()}catch(e){if(e.code==='out')throw e;twice=true;r=await tie()}
  if(!r?.ok){toss();throw oops(r?.reason_code==='slow_down'?'slow':'refused',r?.reason_code)}
  const again=r.reason_code==='photo_already_sent';if(again&&!twice)toss();// the same picture is already there; after a second try it may be this very one, so that one stays
- return {ref:r.photo_ref,again}}
+ return {ref:r.photo_ref,again:again&&!twice}}
 // Every photo the member sent, with the items found on it.
 async function sent(){
  const [p,c]=await Promise.all([ask('get_my_photos_v1',{p_limit:40}),ask('get_my_photo_cards_v1',{p_limit:40}).catch(e=>{if(e.code==='out')throw e;return null})]);

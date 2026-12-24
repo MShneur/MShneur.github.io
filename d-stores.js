@@ -1,5 +1,5 @@
 // Made by tools/stores.py. Do not edit by hand. "big" comes from DealNews (dealnews.com), in their words and with their links.
-const STORES={"bigMade":"2026-12-24T04:46Z","onlineMade":"2026-12-24T04:46Z","online":[
+const STORES={"bigMade":"2026-12-24T05:41Z","onlineMade":"2026-12-24T05:41Z","online":[
 ["Best Choice Products","Square solar LED lighted patio umbrella",5999,19999,"https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372453562","0636/7991/files/SKY7972LRG-1.jpg?v=1738624542",33479,[6,23,390,365],"s",400,400,"Patio umbrella"],
 ["ProtoArc","Flexer Pro office chair",12999,39999,"https://www.protoarc.com/products/flexer-pro-ergonomic-chair","0551/3972/9497/files/43.webp?v=1767778345",56905,[72,53,256,394],"s",400,500,"Office chair"],
 ["Tiny Land","Doctor kit",1999,5999,"https://www.tinylandus.com/products/doctor-kit-for-kids","1558/2319/files/ST3020.webp?v=1797234226",19135,[0,0,400,400],"p",400,400,"Doctor kit"],
@@ -87,7 +87,6 @@ const STORES={"bigMade":"2026-12-24T04:46Z","onlineMade":"2026-12-24T04:46Z","on
 ["Insta360 Link 2 Pro 4K Webcam w/ AI Tracking for $200 + free shipping","products/Insta360-Link-2-Pro-4-K-Webcam-w-AI-Tracking/575701.html?iref=rss","64599/1798055326-product-trimmed.jpg?h=250&w=205","2026-12-23T19:48Z","2027-03-23T19:48Z"]
 ]],
 ["Lowe's",[
-["Kobalt 24V 10W Bluetooth Portable Speaker for $39 + free shipping","products/Kobalt/Kobalt-24-V-10-W-Bluetooth-Portable-Speaker/575770.html?iref=rss","64599/1798070992-08864924.avif?h=250&w=250","2026-12-24T00:09Z","2026-12-24T04:59Z"],
 ["Klein Tools KNECT 44-Piece SAE/Metric Impact Socket Set for $100 + free shipping","products/Klein-Tools/Klein-Tools-KNECT-44-Piece-SAE-Metric-Impact-Socket-Set/575769.html?iref=rss","64599/1798070518-83852687.webp?h=250&w=250","2026-12-24T00:03Z","2027-03-24T00:03Z"],
 ["Kobalt Rechargeable Portable Work Light w/ Multi-Tool for $10 + free shipping","products/Kobalt/Kobalt-Rechargeable-Portable-Work-Light-w-Multi-Tool/575703.html?iref=rss","64599/1798056015-product-trimmed.png?h=250&w=131","2026-12-23T20:00Z","2027-01-23T04:59Z"],
 ["Klein Tools MODbox Folding Work Bench for $100 + free shipping","products/Klein-Tools/Klein-Tools-MODbox-Folding-Work-Bench/575700.html?iref=rss","64599/1798055285-90171060.webp?h=250&w=250","2026-12-23T19:49Z","2027-01-28T04:59Z"],
@@ -100,9 +99,10 @@ const STORES={"bigMade":"2026-12-24T04:46Z","onlineMade":"2026-12-24T04:46Z","on
 ["Lowe's Electric Fireplace Deals: Up to 35% off + free shipping w/ $25","Lowes-Electric-Fireplace-Deals-Up-to-35-off-free-shipping-w-25/22533173.html?iref=rss","64599/1798051849-product-trimmed.jpg?h=250&w=250","2026-12-23T18:50Z","2027-03-23T18:50Z"],
 ["Lowe's Year End Store & Save Sale: Up to 50% off + free shipping w/ $25","Lowes-Year-End-Store-Save-Sale-Up-to-50-off-free-shipping-w-25/22533112.html?iref=rss","64599/1798048597-product-trimmed.jpg?h=250&w=250","2026-12-23T17:56Z","2027-03-23T17:56Z"],
 ["Project Source Garbage Disposal Daily Deals at Lowe's for From $55 + free shipping","Project-Source-Garbage-Disposal-Daily-Deals-at-Lowes-for-From-55-free-shipping/22533001.html?iref=rss","64599/1798043429-69012703.webp?h=250&w=250","2026-12-23T16:30Z","2026-12-24T06:00Z"],
-["DeWalt 20V MAX Li-Ion Right Angle Drill for $99 + free shipping","products/De-Walt/De-Walt-20-V-MAX-Li-Ion-Right-Angle-Drill/80185.html?iref=rss","64599/1798037447-02081160.webp?h=250&w=250","2026-12-23T14:51Z","2026-12-24T04:59Z"],
-["Kobalt 48V 20\" Single-Stage Snow Blower Kit w/ Free 12\" Snow Shovel for $499 + free shipping","Kobalt-48-V-20-Single-Stage-Snow-Blower-Kit-w-Free-12-Snow-Shovel-for-499-free-shipping/22532853.html?iref=rss","64599/1798036572-product-trimmed.jpg?h=250&w=250","2026-12-23T14:36Z","2026-12-24T04:59Z"],
-["Frigidaire 30\" 4-Burner 5.3-cu. ft. Slide-In Induction Range w/ Air Fry & Convection Oven for $999 + free shipping","products/Frigidaire/Frigidaire-30-4-Burner-5-3-cu-ft-Slide-In-Induction-Range-w-Air-Fry-Convection-Oven/575598.html?iref=rss","64599/1798035749-69376844.webp?h=250&w=183","2026-12-23T14:25Z","2026-12-24T04:59Z"]
+["Kitchen Countertop Daily Deals at Lowe's: Up to 35% off + free shipping","Kitchen-Countertop-Daily-Deals-at-Lowes-Up-to-35-off-free-shipping/22532830.html?iref=rss","64599/1798035705-69252379.webp?h=250&w=250","2026-12-23T14:21Z","2026-12-24T08:00Z"],
+["Lowe's December Deal Drops: Up to 67% off + free shipping w/ $25","Lowes-December-Deal-Drops-Up-to-67-off-free-shipping-w-25/22532713.html?iref=rss","64599/1798030636-product-trimmed.jpg?h=184&w=250","2026-12-23T13:01Z","2026-12-31T04:59Z"],
+["Holiday Living Christmas Critters 2.5-Ft. LED Crab Outdoor Decoration for $50 + free shipping","Holiday-Living-Christmas-Critters-2-5-Ft-LED-Crab-Outdoor-Decoration-for-50-free-shipping/22530462.html?iref=rss","64599/1797982452-88779412.avif?h=250&w=250","2026-12-22T23:34Z","2027-03-22T23:34Z"],
+["Lite Trends Jellyfish LED Mood Lamp for $10 + free shipping","Lite-Trends-Jellyfish-LED-Mood-Lamp-for-10-free-shipping/22530364.html?iref=rss","64599/1797977667-73150950.avif?h=250&w=250","2026-12-22T22:14Z","2027-03-22T22:14Z"]
 ]],
 ["Home Depot",[
 ["DeWalt MaxFit Right Angle Magnetic Attachment w/ Bit Set for $20 + free shipping","products/De-Walt/De-Walt-Max-Fit-Right-Angle-Magnetic-Attachment-w-Bit-Set/575795.html?iref=rss","64599/1798071422-dewalt-bit-holders-extensions-dwara60-64_600.avif?h=250&w=250","2026-12-24T00:19Z","2027-03-24T00:19Z"],
@@ -141,8 +141,6 @@ const STORES={"bigMade":"2026-12-24T04:46Z","onlineMade":"2026-12-24T04:46Z","on
 ["Sony PlayStation 5 Digital Slim Console & DualSense Controller Bundle for $650 for members + free shipping","Sony-Play-Station-5-Digital-Slim-Console-Dual-Sense-Controller-Bundle-for-650-for-members-free-shipping/22434545.html?iref=rss","64599/1795713725-product-trimmed.jpg?h=120&w=250","2026-11-26T17:22Z","2027-02-24T17:22Z"]
 ]],
 ["Kohl's",[
-["Kohl's Sale: Extra 40% off sitewide + free shipping w/ $49","Kohls-Sale-Extra-40-off-sitewide-free-shipping-w-49/22532733.html?iref=rss","64599/1701448358-dn-image-6648373.png?h=38&w=250","2026-12-23T13:14Z","2026-12-24T04:59Z"],
-["NutriBullet Juicer for $48 + free shipping w/ $49","Nutri-Bullet-Juicer-for-48-free-shipping-w-49/22532732.html?iref=rss","64599/1798031441-product-trimmed.jpg?h=250&w=197","2026-12-23T13:10Z","2026-12-24T04:59Z"],
 ["The Book of Useless Information Hardcover Book for $11 + free shipping w/ $49","The-Book-of-Useless-Information-Hardcover-Book-for-11-free-shipping-w-49/22527027.html?iref=rss","64599/1797902687-2988864.webp?h=250&w=250","2026-12-22T01:24Z","2027-03-22T01:24Z"],
 ["The Book of Unusual Knowledge Hardcover for $11 + free shipping w/ $49","The-Book-of-Unusual-Knowledge-Hardcover-for-11-free-shipping-w-49/22527026.html?iref=rss","64599/1797902257-product-trimmed.jpg?h=250&w=210","2026-12-22T01:17Z","2027-03-22T01:17Z"],
 ["Sonoma Goods For Life Men's Essential Flannel Button-Down Shirt for $15 + free shipping w/ $49","Sonoma-Goods-For-Life-Mens-Essential-Flannel-Button-Down-Shirt-for-15-free-shipping-w-49/22526998.html?iref=rss","64599/1797901106-6824218_treco_buff_medbrown.webp?h=250&w=250","2026-12-22T00:58Z","2026-12-25T04:59Z"],
@@ -156,7 +154,9 @@ const STORES={"bigMade":"2026-12-24T04:46Z","onlineMade":"2026-12-24T04:46Z","on
 ["Clarks Shoe Deals at Kohl's: Extra 25% off + free shipping","Clarks-Shoe-Deals-at-Kohls-Extra-25-off-free-shipping/22505589.html?iref=rss","64599/1797365967-product-trimmed.jpg?h=117&w=250","2026-12-15T20:19Z","2026-12-25T04:59Z"],
 ["Peanuts Snoopy Sunrise Alarm Clock for $24 + free shipping w/ $49","Peanuts-Snoopy-Sunrise-Alarm-Clock-for-24-free-shipping-w-49/22501171.html?iref=rss","64599/1797279437-8345241.webp?h=250&w=250","2026-12-14T20:17Z","2027-03-14T20:17Z"],
 ["Peanuts Snoopy Doghouse LED Alarm Clock for $21 + free shipping w/ $49","Peanuts-Snoopy-Doghouse-LED-Alarm-Clock-for-21-free-shipping-w-49/22501100.html?iref=rss","64599/1797275792-product-trimmed.png?h=250&w=189","2026-12-14T19:16Z","2027-03-14T19:16Z"],
-["LEGO KPop Demon Hunters Derpy Tiger & Sussie Bird for $49 + free shipping w/ $49","products/LEGO/LEGO-KPop-Demon-Hunters-Derpy-Tiger-Sussie-Bird/571805.html?iref=rss","64599/1797205153-8386166.webp?h=250&w=250","2026-12-13T23:39Z","2027-03-13T23:39Z"]
+["LEGO KPop Demon Hunters Derpy Tiger & Sussie Bird for $49 + free shipping w/ $49","products/LEGO/LEGO-KPop-Demon-Hunters-Derpy-Tiger-Sussie-Bird/571805.html?iref=rss","64599/1797205153-8386166.webp?h=250&w=250","2026-12-13T23:39Z","2027-03-13T23:39Z"],
+["Original Fun Factory Snowball Slingshot 2-Pack for $7 + free shipping w/ $49","Original-Fun-Factory-Snowball-Slingshot-2-Pack-for-7-free-shipping-w-49/22473553.html?iref=rss","64599/1796688411-4452589.webp?h=250&w=250","2026-12-08T00:06Z","2027-03-08T00:06Z"],
+["Kikkerland 4-in-1 Pen Tool for $4 + free shipping w/ $49","Kikkerland-4-in-1-Pen-Tool-for-4-free-shipping-w-49/22473516.html?iref=rss","64599/1796687132-product-trimmed.png?h=250&w=98","2026-12-07T23:45Z","2027-03-07T23:45Z"]
 ]],
 ["Macy's",[
 ["Macy's Cardinal Patch 8-Piece Comforter Set for $20 + free shipping w/ $39","Macys-Cardinal-Patch-8-Piece-Comforter-Set-for-20-free-shipping-w-39/22533178.html?iref=rss","64599/1798052121-39107159_fpx.jpeg?h=250&w=205","2026-12-23T18:55Z","2026-12-25T08:00Z"],

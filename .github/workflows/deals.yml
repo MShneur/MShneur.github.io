@@ -1,7 +1,8 @@
 # Refreshes the deals on SavingsFor.me four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
 # The owner asked for automatic updates on 2026-12-23. It costs nothing, because this repository is public,
 # and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
-# tools/deals.py makes the clearance picks, tools/drops.py the price drops, tools/stores.py the online deals, tools/recalls.py the recall notices
+# tools/deals.py makes the clearance picks, tools/drops.py the price drops, tools/stores.py the online deals, tools/recalls.py the recall notices,
+# tools/discounts.py re-reads the page behind every discount and drops a figure that is no longer there,
 # and, once a day, tools/everyday.py the everyday prices. Each keeps its old list if the new one looks wrong,
 # and one failing does not stop the others: what worked is saved, and the run still shows as failed.
 name: Refresh deals
@@ -46,6 +47,9 @@ jobs:
       - id: stores
         continue-on-error: true
         run: python3 tools/stores.py
+      - id: discounts
+        continue-on-error: true
+        run: python3 tools/discounts.py
       - id: everyday
         continue-on-error: true
         run: python3 tools/everyday.py --if-older 20
@@ -53,7 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          LISTS='d-deals.js d-drops.json d-recalls.json d-stores.js d-shelf.json d-staples.json'
+          LISTS='d-deals.js d-drops.json d-recalls.json d-stores.js d-shelf.json d-staples.json d-discounts.json'
           [ -z "$(git status --porcelain -- $LISTS)" ] && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -62,5 +66,5 @@ jobs:
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Say so if a list could not be refreshed
-        if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.everyday.outcome == 'failure'
-        run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1
+        if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.discounts.outcome == 'failure' || steps.everyday.outcome == 'failure'
+        run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, discounts ${{ steps.discounts.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1

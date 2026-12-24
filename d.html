@@ -393,12 +393,13 @@ footer .wrap{align-items:flex-start}.lo{display:none}
 .ln{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 6px;align-items:start;padding:10px 0;border-bottom:1px solid #E4E3DC}
 .tick{display:grid;place-items:center;width:44px;height:44px;margin:-8px 0 0 -10px}.tick::before{content:"";width:24px;height:24px;border:2px solid #4C555D;border-radius:4px;background:#fff}
 .tick[aria-pressed=true]::before{border-color:#1C2126;background:#1C2126 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD60A' stroke-width='4'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") 50%/18px no-repeat}
-.ln h3{font-size:17px;font-weight:700;line-height:1.3}.ln h3 button{font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:#A9AFB3;text-underline-offset:3px;overflow-wrap:anywhere}.ln h3 button::first-letter{text-transform:uppercase}.ln h3 button:hover{text-decoration-color:currentColor}
+.ln h3{font-size:17px;font-weight:700;line-height:1.3}.ln h3 button{font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:#A9AFB3;text-underline-offset:3px;overflow-wrap:anywhere}.ln h3 button{position:relative}.ln h3 button::after{content:"";position:absolute;inset:-11px -8px}.ln h3 button::first-letter{text-transform:uppercase}.ln h3 button:hover{text-decoration-color:currentColor}
 .ln p{margin-top:2px;font-size:14px;line-height:1.42;color:#4C555D}.ln .no{font-weight:600}
 .ln .c{text-align:right;white-space:nowrap}.ln .c strong{display:block;font:800 23px/1.1 Archivo,sans-serif;font-stretch:85%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ln .c small{font-size:13px;color:#4C555D}
 .ln.got h3 button{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#1C2126}.ln.got p,.ln.got .c{opacity:.72}
 .warn{position:relative;z-index:1;display:inline-block;margin-top:4px;min-height:32px;text-align:left;color:#B3202A;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-:root[data-dark=on] .ev .warn{color:var(--red)}
+:root[data-dark=on] .ev .warn{color:var(--red)}.drop p span{white-space:nowrap}
+@media(max-width:365px){.duel{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.duel .side{padding-left:6px;padding-right:6px}.duel .side.y{padding-left:18px}.vs.top .side.y span{white-space:normal}.duel .side strong{font-size:26px}.duel .side label{flex-wrap:wrap;justify-content:center}}
 .sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;font-weight:700}.sum strong{font:850 40px/1 Archivo,sans-serif;font-stretch:85%;letter-spacing:-.03em}
 .rcpt .two{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.rcpt .link{color:#0A5C63;font-size:15px}
 .pick{margin-top:34px}.pick button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;width:100%;min-height:66px;padding:8px 2px;border-bottom:1px solid var(--line);font-weight:700}.pick button small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.pick button strong{font:800 25px/1 Archivo,sans-serif;font-stretch:85%;letter-spacing:-.02em}
@@ -496,7 +497,7 @@ body[data-on=cheaper] .top .find{display:none}
 </main>
 <main id="list" class="wrap pg flush" data-page hidden>
 <div class="lane slot"><div class="signrow"><div class="sign"><h1>Shopping list</h1><p>We add it up at every store we can.</p></div></div><nav class="ways" aria-label="One item or a whole list"><a href="#/cheaper">One item</a><a href="#/list" aria-current="page">Shopping list</a></nav>
-<form class="find" id="lform"><input id="lq" aria-label="Add to your shopping list" placeholder="Milk, eggs, coffee" autocomplete="off" enterkeyhint="done" maxlength="200"><button>Add</button></form><div class="tries" id="ltries"></div></div>
+<form class="find" id="lform"><input id="lq" aria-label="Add to your shopping list" placeholder="Milk, eggs, coffee" autocomplete="off" enterkeyhint="done" maxlength="1000"><button>Add</button></form><div class="tries" id="ltries"></div></div>
 <div class="paper"><div id="sheet2"></div></div><p class="vh" id="lsaid" aria-live="polite"></p>
 </main>
 <main id="me-page" class="wrap pg flush" data-page hidden></main>
@@ -548,7 +549,9 @@ const norm=t=>' '+t.toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()+' ',byId=ne
 D.forEach(x=>{x.hay=norm(x.name+' '+x.dept);x.head=norm(x.name.split(',')[0])});
 const KIND=Object.entries(LIST.kinds||{}).flatMap(([d,l])=>l.split('|').map(n=>[n,d])).sort((a,b)=>b[0].length-a[0].length).map(([n,d])=>[new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'s?$'),d]);
 const deptOf=h=>{h=h.trim();return KIND.find(k=>k[0].test(h))?.[1]||'Other'};
-const full=()=>asked||(asked=fetch(FULL).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+// Every list loads the same way: two more tries if the signal drops, then nothing for half a minute.
+const grab=(u,n=2)=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status)).catch(e=>n?new Promise(s=>setTimeout(s,n>1?500:2000)).then(()=>grab(u,n-1)):Promise.reject(e)),later=f=>setTimeout(f,3e4);
+const full=()=>asked||(asked=grab(FULL).then(j=>{
  const at=Object.fromEntries(j.fields.map((f,i)=>[f,i])),mine=new Set(D.map(x=>x.pic)),rest=[];
  for(const v of j.items){
   const low=+v[at.lowest_c],now=+v[at.common_c],was=+v[at.usual_c],p=v[at.photo]||'';if(!(low>1&&low<=now&&now<was)||p.length!==32)continue; // penny items are for members only
@@ -557,7 +560,7 @@ const full=()=>asked||(asked=fetch(FULL).then(r=>{if(!r.ok)throw r.status;return
   const head=norm(name.split(/,| - | with | w\/| for | \(/i)[0]),x={id,name,dept:deptOf(head),low,now,was,stores:+v[at.stores],iso:v[at.since],since:day(v[at.since]),pic,box:[0,0,600,600],W:600,H:600,mode:'m',hay:norm(name.replace(/,? not for .*/i,'')),head};
   byId.set(id,x);rest.push(x)}
  readOn=j.made.slice(0,10);lost=false;ALL=[...D,...rest.sort(by.stores)];
-}).catch(()=>{lost=true;asked=null}));
+}).catch(()=>{lost=true;later(()=>{asked=null;lost=false})}).then(()=>again()));
 const find1=id=>byId.get(id)||S.kept[id];
 // whole words first, and beginnings of words only while nothing matches yet; naming the thing itself ("drill", not "drill bit") counts most
 function seek(l,t,key='hay'){const w=norm(t).trim().split(' ').filter(Boolean).map(k=>k.length>3?k.replace(/(?<=ch|sh|x|ss)es$|(?<!s)s$/,''):k);if(!w.length)return [];const last=w.at(-1),p=' '+w.join(' ');
@@ -623,11 +626,11 @@ const asDeal=(shop,[title,link,pic,at,ends])=>({shop,title,url:'https://www.deal
 function gather(more=[]){const m=new Map();for(const d of [...BIG.flatMap(b=>b[1]),...more])if(!d.ends||new Date(d.ends)>new Date())m.set(d.url,d);dealList=[...m.values()]}
 const again=()=>{told.clear();if(page==='cheaper')drawVs();else if(page==='list')drawList()};
 // Two lists only this page needs. Either can fail and the rest still works.
-const staples=()=>askedStaples||(askedStaples=fetch('./d-staples.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(Date.now()-new Date(j.made)<4*864e5)gather(j.items.map(([shop,...d])=>asDeal(shop,d)));again()}).catch(()=>{askedStaples=0}));
-const shelfPrices=()=>askedShelf||(askedShelf=fetch('./d-shelf.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+const staples=()=>askedStaples||(askedStaples=grab('./d-staples.json').then(j=>{if(Date.now()-new Date(j.made)<4*864e5)gather(j.items.map(([shop,...d])=>asDeal(shop,d)));again()}).catch(()=>{later(()=>askedStaples=0)}));
+const shelfPrices=()=>askedShelf||(askedShelf=grab('./d-shelf.json').then(j=>{
  const old=new Date(Date.now()-200*864e5).toISOString().slice(0,10);
  shelfList=j.items.map(([code,name,brand,oz,img,tags,at])=>({code,name,brand:brand.replace(/,? (?:inc|llc|co|corp)\.?$/i,''),oz,img,tags:tags.map(t=>j.tags[t]),at:at.filter(a=>a[2]>old).map(([p,c,d,sale])=>({shop:j.places[p][0],city:j.places[p][1],st:j.places[p][2],c,d,sale})),hay:norm(brand+' '+name),head:norm(brand+' '+name.split(',')[0])})).filter(x=>x.at.length);
- $('from').innerHTML='<option value="">every state</option>'+[...new Set(j.places.map(p=>p[2]))].sort().map(s=>`<option>${s}</option>`).join('');$('from').value=S.st||'';STS=[...new Set(j.places.map(p=>p[2]))].sort();again()}).catch(()=>{shelfOff=true;askedShelf=0;again()}));
+ $('from').innerHTML='<option value="">every state</option>'+[...new Set(j.places.map(p=>p[2]))].sort().map(s=>`<option>${s}</option>`).join('');$('from').value=S.st||'';STS=[...new Set(j.places.map(p=>p[2]))].sort();again()}).catch(()=>{shelfOff=true;later(()=>askedShelf=0);again()}));
 let askedAlways;const always=()=>askedAlways||(askedAlways=fetch('https://penny.mstep.org/evergreen-savings.json').then(r=>r.json()).then(j=>{
  ALWAYS=j.offers.filter(x=>/^(eligibility_discount|education_pricing)$/.test(x.evergreen_class)&&/^https:/.test(x.source_url));
  $('always').querySelector('.alw').innerHTML=ALWAYS.map(x=>`<a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.retailer)}</b><small>${esc(x.title)}. Checked ${ago(x.last_checked+'T12:00')} at ${esc(x.source_name)}.</small></a>`).join('');again()}).catch(()=>{askedAlways=0}));
@@ -698,7 +701,7 @@ function judge({unit,l,few,best}){
 function drawGrid(add){
  const q=$('q').value.toLowerCase().trim(),[lo,hi]=$('price').value.split(',').map(Number),k=[dept,q,$('price').value,$('sort').value,every,!!ALL].join('|');
  const sort=$('sort').value,wide=every||!!q||sort!=='picks'||!!$('price').selectedIndex; // anything beyond browsing the picks looks through the whole list
- if(wide&&!ALL)full().then(()=>{drawn='';if(page==='clearance')drawGrid()});
+ if(wide&&!ALL&&!lost)full().then(()=>{drawn='';if(page==='clearance')drawGrid()});
  const pool=wide&&ALL?ALL:D,fit=x=>(dept==='All'||x.dept===dept)&&x.low>=lo&&x.low<hi,l=q?seek(pool.filter(fit),q):pool.filter(fit);if(sort!=='picks')l.sort(by[sort]);const n=listed=l.length;
  if(!add&&k!==drawn&&drawn)shown=11;if(n-shown<4)shown=Math.max(shown,n); // never leave one or two behind a button
  if(add){const from=$('grid').children.length;$('grid').insertAdjacentHTML('beforeend',l.slice(from,shown).map((x,i)=>card(x,from+i)).join(''));$('grid').children[from]?.querySelector('h3 button').focus({preventScroll:true})}
@@ -745,7 +748,7 @@ function drawVs(){
  $('tries').hidden=!!(t||only);
  if(!t&&!only){$('hits').innerHTML='';$('said').textContent='';$('cbig').hidden=!BIG.length;always();$('always').hidden=!ALWAYS.length;$('fromp').hidden=true;return}
  $('always').hidden=true;$('cbig').hidden=true;
- if(t!==lastT){lastT=t;everyN=false}if(t){staples();shelfPrices();recalls();if(!ALL)full().then(again)}
+ if(t!==lastT){lastT=t;everyN=false}if(t){staples();shelfPrices();recalls();if(!ALL)full()}
  if(digits){if(scanned?.code!==digits.padStart(13,'0')){find(digits);$('hits').innerHTML='<p class="wait">Looking up that barcode.</p>';return}if(!scanned.done){return}t=scanned.ask}else scanned=null;
  const hot=digits&&RC?.by.get(scanned.code),note=only||!t?'':(hot?'':warn(notices(t))),ev=only||!t?null:everyday(t),inn=new Set(ev?[...ev.l,...ev.few].map(e=>e.hd?.id||e.deal?.url).filter(Boolean):[]);
  const l=only?[only]:t?seek(ALL||D,t).filter(x=>!inn.has(x.id)&&(!ev||kin(t).some(k=>isIt(x.name,k)))):[],b=only||!t?[]:deals(t).filter(d=>!inn.has(d.url)),o=only||!t?[]:seek(O.map(x=>({...x,hay:norm(x.name)})),t),n=l.length,q=only?only.name.split(',')[0]:t||digits,wait=!only&&!!t&&!ALL,N=ev?.l.length||0;
@@ -784,7 +787,7 @@ async function scanPrice(file){
  catch{say('The barcode reader did not load. Type the numbers under the bars instead.');return ''}
 }
 // Recall notices. A word match only says "check"; a barcode match says the package itself is named.
-let RC=null,askedRC;const recalls=()=>askedRC||(askedRC=fetch('./d-recalls.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{RC={made:j.made,l:j.items.map(([src,at,name,why,url,codes,shops,fix,kind])=>({src,at,name,why,url,codes,shops,fix,parts:[...name.split(/; | and /),...kind?kind.split('; '):[]]}))};RC.by=new Map(RC.l.flatMap(n=>n.codes.map(c=>[c,n])));again()}).catch(()=>{askedRC=0}));
+let RC=null,askedRC;const recalls=()=>askedRC||(askedRC=grab('./d-recalls.json').then(j=>{RC={made:j.made,l:j.items.map(([src,at,name,why,url,codes,shops,fix,kind])=>({src,at,name,why,url,codes,shops,fix,parts:[...name.split(/; | and /),...kind?kind.split('; '):[]]}))};RC.by=new Map(RC.l.flatMap(n=>n.codes.map(c=>[c,n])));again()}).catch(()=>{later(()=>askedRC=0)}));
 const notices=t=>!RC||norm(t).length<5?[]:RC.l.filter(n=>n.parts.some(p=>kin(t).some(k=>isIt(p,k))||norm(p).startsWith(norm(t))));
 const SIGN='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v5M12 18v.01"/></svg>',FROM=()=>`From CPSC and FDA, read ${ago(RC.made)}. A notice covers only the exact item it names. Meat and poultry recalls are <a href="https://www.fsis.usda.gov/recalls" target="_blank" rel="noopener noreferrer">listed at USDA</a>.`;
 const shortly=n=>n.name.split('; ')[0]+(n.name.includes('; ')?' and more':''),about=n=>`${esc(n.src==='c'?'Risk of '+n.why.toLowerCase():n.why)}${/[.…]$/.test(n.why)?'':'.'} ${day(n.at)}${n.shops.length?', sold at '+esc(n.shops.join(', ')):''}.`;
@@ -816,17 +819,20 @@ function tally(P){
  for(const p of have)for(const o of p.by.values()){const s=m.get(o.shop)||{shop:o.shop,found:0,total:0,over:0};s.found++;s.total+=o.cost;s.over+=o.cost-p.low.cost;m.set(o.shop,s)}
  return [...m.values()].sort((a,b)=>b.found-a.found||a.over-b.over||a.shop.localeCompare(b.shop))}
 const things=n=>n+(n===1?' thing':' things');
+// A long list is priced one thing at a time, so the page never freezes on a slow phone.
+let warming=0;const warm=()=>{const x=page==='list'&&L.find(x=>!told.has(x.t));if(x){priced(x.t);warming=setTimeout(warm)}else{warming=0;if(page==='list')drawList()}};
 function drawList(){
  const spare=['milk','eggs','bread','coffee','paper towels','cereal','laundry detergent','peanut butter','trash bags'].filter(t=>!onList(t)).slice(0,L.length>3?0:5);
  $('ltries').hidden=!spare.length;$('ltries').innerHTML=spare.map(t=>`<button data-do="add" data-id="${t}" aria-label="Add ${t}">+ ${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
  if(!L.length){$('sheet2').innerHTML='<section class="rcpt"><div class="roll"><h2>Nothing on it yet</h2><p class="sub" style="margin-bottom:6px">Add what you need. The store with the best price for most of it comes out on top.</p></div></section>';return}
- staples();shelfPrices();recalls();if(!ALL)full().then(again);
- const wait=!shelfList&&!shelfOff,P=L.map(x=>priced(x.t)),rank=tally(P),have=P.filter(p=>p.low),lowT=have.reduce((a,p)=>a+p.low.cost,0),lowS=new Set(have.map(p=>p.low.shop)),min=Math.min(2,have.length),list=rank.filter(s=>s.found>=min).slice(0,6);
- const pick=at1==='low'||!list.length?null:rank.find(s=>s.shop===at1)||list[0],off=x=>L.length>1&&have.length<L.length;
+ staples();shelfPrices();recalls();if(!ALL)full();
+ const cold=L.filter(x=>!told.has(x.t)).length>2;if(cold&&!warming)warming=setTimeout(warm);
+ const off=shelfOff&&!shelfList,wait=cold||!shelfList&&!off,P=L.map(x=>cold?{by:new Map()}:priced(x.t)),rank=tally(P),have=P.filter(p=>p.low),lowT=have.reduce((a,p)=>a+p.low.cost,0),lowS=new Set(have.map(p=>p.low.shop)),min=Math.min(2,have.length),list=rank.filter(s=>s.found>=min).slice(0,6);
+ const pick=at1==='low'||!list.length?null:rank.find(s=>s.shop===at1)||list[0];
  const rows=L.map((x,i)=>{const p=P[i],o=pick?p.by.get(pick.shop):p.low,t=esc(x.t),bad=!!o?.code&&!!RC?.by.has(o.code);
-  const say=o?`<p>${esc(o.name)}, ${money(o.c)} for ${amount(o.n,p.unit)}. ${pick?'':esc(o.shop)+'. '}${o.seen}.</p>`:p.low?`<p class="no">No price seen here. Lowest is ${money(p.low.cost)} at ${esc(p.low.shop)}.</p>`:p.hd?`<p>On clearance at Home Depot from ${money(p.hd.now)}. Not in the total.</p>`:`<p class="no">${wait?'Looking up prices.':'No price yet. Tap the name to try the stores.'}</p>`;
+  const say=o?`<p>${esc(o.name)}, ${money(o.c)} for ${amount(o.n,p.unit)}. ${pick?'':esc(o.shop)+'. '}${o.seen}.</p>`:p.low?`<p class="no">No price seen here. Lowest is ${money(p.low.cost)} at ${esc(p.low.shop)}.</p>`:p.hd?`<p>On clearance at Home Depot from ${money(p.hd.now)}. Not in the total.</p>`:`<p class="no">${wait?'Looking up prices.':off?'The price did not load.':'No price yet. Tap the name to try the stores.'}</p>`;
   return `<li class="ln${x.got?' got':''}${fresh1===x.t?' new':''}"><button class="tick" data-do="tick" data-id="${i}" aria-pressed="${x.got}" aria-label="Cross off ${t}"></button><div><h3><button data-do="look" data-id="${t}">${t}</button></h3>${say}${bad?flag(o.code):''}</div><div class="c">${o?`<strong>${money(o.cost)}</strong><small>${sized(x.t,p.n,p.unit)}</small>`:''}</div></li>`}).join('');
- $('sheet2').innerHTML=`<section class="rcpt" aria-labelledby="rcpth"><div class="roll"><h2 id="rcpth" tabindex="-1">${pick?esc(pick.shop):have.length?'Lowest price for each':'Your list'}</h2><p class="sub">${!have.length?(wait?'Looking up prices.':'We have no prices for these yet.'):`${pick&&pick===list[0]&&list.length>1?(pick.found===L.length?'Best for your whole list. ':'Has the most of your list. '):''}Each line is for the same amount at every store.`}</p>${STS.length?`<label class="where">Shelf prices from <select id="lst"><option value="">every state</option>${STS.map(s=>`<option${s===S.st?' selected':''}>${s}</option>`).join('')}</select></label>`:''}<ul>${rows}</ul>
+ $('sheet2').innerHTML=`<section class="rcpt" aria-labelledby="rcpth"><div class="roll"><h2 id="rcpth" tabindex="-1">${pick?esc(pick.shop):have.length?'Lowest price for each':'Your list'}</h2><p class="sub">${!have.length?(wait?'Looking up prices.':off?'Shelf prices did not load. Your list is safe, so try again when you have signal.':'We have no prices for these yet.'):`${pick&&pick===list[0]&&list.length>1?(pick.found===L.length?'Best for your whole list. ':'Has the most of your list. '):''}Each line is for the same amount at every store.`}</p>${STS.length?`<label class="where">Shelf prices from <select id="lst"><option value="">every state</option>${STS.map(s=>`<option${s===S.st?' selected':''}>${s}</option>`).join('')}</select></label>`:''}<ul>${rows}</ul>
  ${have.length?`<div class="sum"><span>About, for ${pick?`${pick.found} of ${things(L.length)}`:have.length<L.length?`${have.length} of ${things(L.length)}`:things(L.length)}</span><strong>${money(pick?pick.total:lowT)}</strong></div>`:''}<div class="two">${L.some(x=>x.got)?'<button class="link" data-do="swept">Remove crossed-off</button>':''}<button class="link" data-do="tear">Clear the list</button></div></div></section>
  ${list.length?`<section class="pick"><div class="hd"><h2>Compare stores</h2></div>${list.map(s=>`<button data-do="shopat" data-id="${esc(s.shop)}" aria-pressed="${s===pick}"><span><b>${esc(s.shop)}</b><small>${s.found} of ${things(L.length)}${s.over>0&&have.length>1?`, ${money(s.over)} over the lowest`:', all at the lowest price'}</small></span><strong>${money(s.total)}</strong></button>`).join('')}<button data-do="shopat" data-id="low" aria-pressed="${!pick}"><span><b>Lowest price for each</b><small>${have.length} of ${things(L.length)}, from ${lowS.size===1?'1 store':lowS.size+' stores'}</small></span><strong>${money(lowT)}</strong></button>
  <p class="credit">Totals are estimates from the last price seen, and tax is not in them. Compare stores with the same number of things first.</p>${OPEN}</section>`:''}`;
@@ -836,14 +842,14 @@ const addTo=t=>!t||t.length>40?'':`<p class="addl" id="addl">${onList(t)?'<a cla
 
 // Price drops: the same stores, before and after. Loaded after the page; anything older than nine days stays off.
 let DROPS=[],dropN=6;
-const drops=()=>fetch('./d-drops.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+const drops=()=>grab('./d-drops.json').then(j=>{
  if(!young(j.made,4))return;
  for(const [id,name,was,from,to,n,,at,pic,box,mode,low,now,stores,iso] of j.items){
   if(!young(at,9)||!(from>to&&to>1))continue;
   let x=D.find(d=>d.pic===pic)||byId.get(id);if(!x){const head=norm(name.split(',')[0]);x={id,name,dept:deptOf(head),low,now,was,stores,iso,since:day(iso),pic,box,mode,W:600,H:600,hay:norm(name),head};byId.set(id,x)}
   x.drop={from,to,n,at};DROPS.push(x)}
  drawDrops();if(page==='item')drawItem()}).catch(()=>{});
-function drawDrops(){const b=$('drops');b.hidden=DROPS.length<4;b.querySelector('.more').hidden=DROPS.length<=dropN;b.querySelector('.drops').innerHTML=DROPS.slice(0,dropN).map(x=>`<article class="drop"><span class="shot${up(x)}">${cut(x,112)}</span><div><h3><button data-do="open" data-id="${x.id}">${esc(x.name)}</button></h3><p class="step"><s><span class="vh">was </span>${money(x.drop.from)}</s><b><span class="vh">now </span>${pr(x.drop.to)}</b></p><p>At ${x.drop.n} stores, ${day(x.drop.at)}. Regular ${money(x.was)}</p></div></article>`).join('')}
+function drawDrops(){const b=$('drops');b.hidden=DROPS.length<4;b.querySelector('.more').hidden=DROPS.length<=dropN;b.querySelector('.drops').innerHTML=DROPS.slice(0,dropN).map(x=>`<article class="drop"><span class="shot${up(x)}">${cut(x,112)}</span><div><h3><button data-do="open" data-id="${x.id}">${esc(x.name)}</button></h3><p class="step"><s><span class="vh">was </span>${money(x.drop.from)}</s><b><span class="vh">now </span>${pr(x.drop.to)}</b></p><p>At ${x.drop.n} stores, ${day(x.drop.at)}. <span>Regular ${money(x.was)}</span></p></div></article>`).join('')}
 const NAMES={home:'Home',clearance:'Clearance',item:'Item page',cheaper:'Is it cheaper?',list:'Shopping list',me:'Profile'};
 const IC={list:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',rec:'M4 4h16v16H4zM8 9h8M8 13h5',msg:'M4 5h16v11H9l-5 4z',book:'M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM21 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'};
 // Same four ranks, XP steps and symbols as Penny Clearance.
@@ -918,7 +924,7 @@ vs(id){vsId=id;mine='';$('cq').value='';nav('cheaper')},pick(id){vsId=vsId===id?
  gozip(){nav('home');setTimeout(()=>{$('zip').scrollIntoView({block:'center'});$('zip').focus({preventScroll:true})},60)},reset(){S=fresh();L=[];at1='';keepL();if(dlg.open)dlg.close();DO.home()},close(){dlg.close()}
 };
 function put(text){
- const all=text.split(/[,\n;]+/).map(t=>t.trim().replace(/\s+/g,' ').replace(/^[-*•\d.)]+\s+(?=\D)/,'').slice(0,40).toLowerCase()).filter(t=>/[a-z]/.test(t)),l=[...new Set(all)].filter(t=>!onList(t)).slice(0,40-L.length);
+ const all=text.split(/[,\n;]+/).map(t=>t.trim().replace(/\s+/g,' ').replace(/^[-*•\d.)]+\s+(?=\D)/,'').slice(0,40).toLowerCase()).filter(t=>/[a-z]/.test(t)),l=all.filter((t,i)=>!onList(t)&&all.findIndex(o=>root(o)===root(t))===i).slice(0,40-L.length);
  for(const t of l)L.push({t,got:false});fresh1=l.at(-1)||'';keepL();
  const say=l.length?`${l.join(', ')} added. ${things(L.length)} on your list.`:all.length?(L.length>39?'The list is full at 40 things.':'That is already on your list.'):'';
  if(page==='list'){drawList();$('lsaid').textContent=say}else{$('said').textContent=say;const b=$('addl');if(b){b.outerHTML=addTo(text);$('addl').firstElementChild.focus({preventScroll:true})}}}

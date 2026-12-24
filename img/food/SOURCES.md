@@ -1,6 +1,6 @@
 # Food photos
 
-All of these are in the public domain or marked CC0. They were cropped, their white background was made see-through, and some had their brightness changed. `big/` holds larger copies for the banner on the front page.
+All of these are in the public domain or marked CC0. They were cropped, their white background was made see-through, and some had their brightness changed. Each one sits on the same 330 by 250 canvas at about the same visual size, so a shelf of them looks even.
 
 | Photo | Source |
 |---|---|

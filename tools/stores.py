@@ -111,6 +111,7 @@ def words(title, shop):
     """A partner store's long title, cut down to what the thing is."""
     n = re.sub(r'[™®©]|\s*\([^)]*\)?', '', title).replace('’', "'")
     n = re.sub(r'^%s\s+' % re.escape(shop), '', n, flags=re.I)
+    n = re.sub(r'(?<!\S)[A-Z]{2,3}-[A-Z]{1,3}\d{2,}\w*(?!\S)', '', n).strip()  # a maker's product code, such as RP-PC1043
     n = re.split(r'\s+[-–]\s+|\s+with\s+|\s+w/\s*|\s+for\s+|,\s+', n, flags=re.I)[0].strip(' ,.-')
     w = [x.lower() if re.fullmatch(r"(?:\d+-)?[A-Z][a-z']+(?:-[A-Z]?[a-z]+)*", x) and x.lower() not in CAPS else x for x in n.split()] or ['']
     w = w[:-1] if w[-1] == 'toy' and len(w) > 3 else w

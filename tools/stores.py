@@ -17,7 +17,7 @@ import argparse, collections, concurrent.futures as cf, datetime as dt, email.ut
 import xml.etree.ElementTree as ET
 from PIL import Image
 from deals import CAPS, look
-from partners import approved, for_page, paid
+from partners import approved, for_page, known, paid
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-stores.js')
 NEWS, PICS, SHOPIFY = 'https://www.dealnews.com/', 'https://d.dlnws.com/', 'https://cdn.shopify.com/s/files/1/'
@@ -257,7 +257,8 @@ def main():
             failed.append(part)
             print(f'kept the old {part} deals: {type(e).__name__} {e}', file=sys.stderr)
     if a.only in (None, 'online'):
-        data['partners'] = for_page() or data['partners']  # an empty answer means it could not be read
+        if known():  # an empty list means nobody is approved; only a failed read keeps the last one
+            data['partners'] = for_page()
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     rows = lambda l: '[\n' + ',\n'.join(map(J, l)) + '\n]'
     text = ('// Made by tools/stores.py. Do not edit by hand. "big", "again" and "kids" come from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'

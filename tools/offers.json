@@ -37,5 +37,7 @@
 {"id": "sale-loft", "company": "LOFT", "kind": "Sales", "figure": "{}% off", "what": "Women’s clothes.", "how": "", "who": "", "worth": null, "page": "https://www.loft.com/", "words": []},
 {"id": "sale-disney", "company": "Disney Store", "kind": "Sales", "figure": "{}% off", "what": "Toys, pajamas and ornaments.", "how": "", "who": "", "worth": null, "page": "https://www.disneystore.com/", "words": []},
 {"id": "sale-ulta", "company": "Ulta Beauty", "kind": "Sales", "figure": "{}% off", "what": "Makeup, hair and fragrance.", "how": "", "who": "", "worth": null, "page": "https://www.ulta.com/", "words": []},
-{"id": "sale-lulu", "company": "lululemon", "kind": "Sales", "figure": "{}% off", "what": "Workout clothes and bags.", "how": "", "who": "", "worth": null, "page": "https://shop.lululemon.com/c/we-made-too-much/n18mhd", "words": []}
+{"id": "sale-lulu", "company": "lululemon", "kind": "Sales", "figure": "{}% off", "what": "Workout clothes and bags.", "how": "", "who": "", "worth": null, "page": "https://shop.lululemon.com/c/we-made-too-much/n18mhd", "words": []},
+{"id": "sale-dsw", "company": "DSW", "kind": "Sales", "figure": "{}% off", "what": "Shoes and boots for the family.", "how": "", "who": "", "worth": null, "page": "https://www.dsw.com/", "words": []},
+{"id": "sale-bbw", "company": "Bath & Body Works", "kind": "Sales", "figure": "{}% off", "what": "Soap, lotion and candles.", "how": "", "who": "", "worth": null, "page": "https://www.bathandbodyworks.com/", "words": []}
 ]

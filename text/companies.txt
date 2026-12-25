@@ -1,20 +1,24 @@
 # What each company in our lists is, in our own words: name | what it is | good for. A new company needs a line here.
 7-Eleven | A corner store and gas station chain. Its app gives points and fuel savings. | Coffee, snacks, a fill-up on the way
-ARCO | A chain of gas stations in the West, known for low prices. | Drivers in western states
-AT&T | A phone company with plans for cell phones and home internet. | Families, homes that want phone and internet together
 Amazon Music Unlimited | Music and podcasts from Amazon. You pick any song, and music plays without ads. | Alexa homes, long drives
 Amazon Prime | Amazon’s membership: free fast shipping, movies, music and photo storage. | Anyone who orders from Amazon a few times a month
 American Red Cross | The group that collects blood for hospitals. Giving takes about an hour. | Healthy adults who want to help
 Amex Blue Cash Everyday | A credit card that pays you back on everyday shopping. | Families who drive and buy groceries
 AnnualCreditReport.com | The official site for your credit reports. It is the one the government points to. | Spotting mistakes or fraud before a loan
-Apple | The maker of the iPhone, iPad and Mac. | School, work, homes already on Apple
 Apple Music | Apple’s music app, with every song and no ads. | iPhone owners, families who share a plan
 Apple TV | Apple’s streaming app, with its own shows and movies. | A new show to binge, family nights
+Apple | The maker of the iPhone, iPad and Mac. | School, work, homes already on Apple
+Arccaptain | A maker of welding machines and welding gear. | Home shops and repairs
+ARCO | A chain of gas stations in the West, known for low prices. | Drivers in western states
+AT&T | A phone company with plans for cell phones and home internet. | Families, homes that want phone and internet together
 Audible Standard | Audiobooks and podcasts from Amazon. | Commutes, chores, people with no time to read
 Audiobooks.com | An app that reads books to you. | Commutes, long trips, tired eyes
+Bath & Body Works | A store for scented soap, lotion and candles. | Gifts, a nice-smelling bathroom
 Beef ‘O’ Brady’s | A family sports pub with burgers and wings. | Game day, dinner with kids
+Best Choice Products | An online store for furniture, toys, yard and holiday things. | Homes and back yards on a budget
 BritBox | Streaming for British shows, made by the BBC and ITV. | Mysteries, dramas and comedies
 Calm Premium | An app with sleep stories, music and guided breathing. | Trouble sleeping, stress
+Calvin Klein | Underwear, jeans and clothes. | Basics
 Capital One Quicksilver | A credit card with the same cash back on everything. | People who want one simple card
 Capital One Savor | A credit card that pays more on food and fun. | People who eat out and stream
 Chase Freedom Flex | A credit card with extra cash back in places that change four times a year. | People who don’t mind switching it on
@@ -27,32 +31,44 @@ Cinemark | A chain of movie theaters. | A cheaper night out
 Circle K | A corner store and gas station chain. | Drivers, coffee on the go
 Citgo | A gas station brand with its own rewards app. | Drivers who pass one often
 Citi Double Cash | A credit card that pays cash back when you buy, and again when you pay the bill. | People who pay in full each month
+Coach Outlet | Coach bags and wallets at lower prices. | Gifts
 Columbia | Coats, boots and clothes for being outside. | Winter, hiking, kids
+Crate & Barrel | Furniture, dishes and kitchen tools. | Wedding gifts, first homes
 Cricket | A prepaid phone company that runs on AT&T’s network. | Lower phone bills with no contract
+Crocs | Light foam clogs that rinse clean. | Kids, nurses, gardens
 Culver’s | Burgers and frozen custard, mostly in the Midwest. | Dinner with the family
 Dave & Buster’s | A big arcade with a restaurant and bar. | A night out, groups
 Dell | A maker of laptops, desktops and screens. | School and home offices
 Discover it Cash Back | A credit card that matches the cash back you earned, at the end of the first year. | A first rewards card
 Disney Store | Disney’s own shop for toys, clothes and gifts. | Kids and Disney fans
 Dolly Parton’s Imagination Library | A charity that mails free books to small children. | Families with a child under five
+DSW | A big shoe store with many brands for adults and kids. | Boots, sneakers, back to school
 Eddie Bauer | Coats, boots and outdoor clothes. | Cold weather, camping
 Every Kid Outdoors | A government program that lets fourth graders into national parks. | Family trips in the fourth grade year
 FIGS | A maker of scrubs for medical work. | Nurses, medical and dental students
 Foot Locker | A sneaker and sportswear store. | School shoes, sports
 Headspace | An app that teaches meditation and helps with sleep. | Stress, bedtime
+HEYDUDE | Very light slip-on shoes. | Travel, casual days
 Home Depot | The big store for tools, lumber and home repair. | Projects and repairs
+hoopla | Movies, music and comics from your library. | Families with a library card
 Hot Topic | Shirts and gifts from bands, movies and anime. | Teens and fans
 IKEA | Furniture you put together yourself, at low prices. | First homes, dorms, kids’ rooms
-IRS Free File | Free tax software from companies that work with the IRS. | Simple returns without paying a preparer
 Instacart+ | A membership for grocery delivery. There is no delivery fee on bigger orders, but other fees can apply. | Busy weeks, people without a car
+IRS Free File | Free tax software from companies that work with the IRS. | Simple returns without paying a preparer
+JCPenney | A department store for clothes and the home. | Family clothes, towels, bedding
+Kate Spade Outlet | Kate Spade bags and jewelry at lower prices. | Gifts
+KFC | Fried chicken by the bucket. | Dinner for a crowd
 Krispy Kreme | The doughnut shop known for its warm glazed ones. | A treat, the office
-LG | A maker of TVs, fridges and washers. | A big purchase for the home
-LOFT | Women’s clothes for work and weekends. | Office outfits
+L.L.Bean | Boots, coats and bags from Maine. | Cold weather, school bags
 Laura Geller | Makeup made with mature skin in mind. | Easy everyday looks
+LG | A maker of TVs, fridges and washers. | A big purchase for the home
 Libby | An app that lends ebooks and audiobooks from your library. | Readers who want to stop buying books
 Lifeline | A federal program that lowers a phone or internet bill. | Homes on a tight budget
+LOFT | Women’s clothes for work and weekends. | Office outfits
 Lowe's | A big store for tools, appliances and home repair. | Projects and repairs
 Lowe’s Kids Club | A free class where kids build a small project at the store. | A Saturday morning with kids
+lululemon | Workout and lounge clothes. | Yoga, running, travel
+Madewell | Jeans, bags and everyday clothes. | Good jeans
 Main Event | Bowling, laser tag and arcade games under one roof. | Birthdays, teens, groups
 Marathon | A gas station brand with its own rewards. | Drivers who pass one often
 Metro by T-Mobile | A prepaid phone company on T-Mobile’s network. | One low phone bill, no contract
@@ -60,7 +76,10 @@ Microsoft 365 | Word, Excel, PowerPoint and online storage. | School papers and 
 Microsoft Store | Microsoft’s own shop for Surface computers. | Students and parents
 Museums for All | A program that lets families with SNAP into museums for little or nothing. | Weekends, school breaks
 National parks | Passes to the parks run by the government. | Road trips, camping
+New Balance | Running and walking shoes, with many widths. | Wide feet, all day standing
 Nike | Sneakers and sports clothes. | Sports, school, work on your feet
+Nordstrom Rack | The discount store from Nordstrom. | Name brand shoes and clothes
+Nordstrom | A department store for shoes, clothes and beauty. | Shoes, gifts
 Old Navy | Low priced clothes for all ages. | Back to school, matching pajamas
 Peacock | NBC’s streaming app, with shows, movies and live sports. | Sports fans, sitcoms
 Petco | A pet store with food, supplies and grooming. | Dog, cat and fish owners
@@ -69,6 +88,7 @@ Philo | Live TV over the internet, without sports or local news. | Dropping cabl
 Pluto TV | Free TV channels and movies, paid for by ads. | Watching with no bill
 Prime Access | Amazon Prime at a lower price for people on government aid. | Free shipping and movies on a budget
 Prime for Young Adults | Amazon Prime at half price for students and ages 18 to 24. | College, first apartments
+ProtoArc | A maker of office chairs, keyboards and mice. | Working from home
 Purple | A maker of mattresses and pillows with a stretchy grid inside. | Hot sleepers, sore backs
 RaceTrac | A gas station and snack chain in the South. | Drivers who fill up weekly
 Samsung | A maker of phones, TVs and appliances. | A new phone or watch
@@ -77,17 +97,19 @@ SoFi checking | An online bank account with savings in the same app. | People wh
 Soma | Bras, pajamas and underwear for women. | Comfortable basics
 Sonic | A drive-in for burgers, tots and slushes. | A cheap stop with kids
 Spectrum Internet Assist | Lower priced home internet for homes that qualify. | School work and job searches
-Spotify | Music and podcasts in one app. | Commutes, parties, studying
 Spotify Premium | Spotify with no ads, and songs you can save offline. | Commutes, travel
+Spotify | Music and podcasts in one app. | Commutes, parties, studying
 Strava | An app that tracks runs, rides and walks. | Runners and bike riders
 Sunoco | A gas station brand, mostly in the East. | Drivers who pass one often
-T-Mobile | A phone company with plans for cell phones and home internet. | Families, people over 55
 T-Mobile Tuesdays | Weekly free things for T-Mobile customers. | Customers who forget to claim them
-TD Beyond Checking | A checking account from TD Bank for people who keep more in it. | Bigger balances in the East
+T-Mobile | A phone company with plans for cell phones and home internet. | Families, people over 55
 Target Circle Card | Target’s own card. It takes 5% off most things you buy at Target. | Anyone who shops at Target often
 Tarte | A makeup brand, best known for its concealer. | Everyday makeup, gifts
+TD Beyond Checking | A checking account from TD Bank for people who keep more in it. | Bigger balances in the East
 The Farmer’s Dog | Fresh cooked dog food that comes to your door. | Picky dogs, sensitive stomachs
 Thrive Market | An online grocery store for healthy brands, with a yearly membership. | Special diets, stocking a pantry
+Tiny Land | A maker of toys and play furniture for small children. | Playrooms, birthdays
+TOMS | Soft slip-on shoes. | Casual days
 Truist checking | A checking account from Truist, a bank mostly in the South and East. | People moving their paycheck
 U.S. Bank Cash+ | A credit card where you pick what earns the most. | People who like to plan
 Uber One | A membership that lowers Uber rides and Uber Eats orders. | People who order in or ride every week
@@ -95,8 +117,8 @@ Ulta Beauty | A store for makeup, hair and skin care. | Refills and gifts
 Under Armour | Sports clothes and shoes. | Gym, teams, outdoor work
 Uno Pizzeria | A pizza chain known for deep dish. | Family dinner
 Upside | A free app that pays you back for gas, food and groceries. | Anyone who drives
-Verizon | A phone company with plans for cell phones and home internet. | Rural areas, big families
 Verizon Forward | Lower priced Verizon home internet for homes that qualify. | School work and job searches
+Verizon | A phone company with plans for cell phones and home internet. | Rural areas, big families
 Walgreens | A drugstore. | Medicine, basics, photo prints
 Walmart+ | Walmart’s membership: free delivery, fuel savings and streaming. | Weekly Walmart shoppers
 Wendy’s | Burgers, nuggets and Frostys. | A cheap lunch
@@ -104,23 +126,3 @@ Whole Foods | A grocery store for fresh and organic food, owned by Amazon. | Eas
 World Market | Furniture, food and decor from around the world. | Gifts, small apartments
 Yankee Candle | Scented candles in big jars. | Gifts, holidays
 YouTube Premium | YouTube with no ads, plus its music app. | Kids’ videos, music, long flights
-hoopla | Movies, music and comics from your library. | Families with a library card
-lululemon | Workout and lounge clothes. | Yoga, running, travel
-Nordstrom Rack | The discount store from Nordstrom. | Name brand shoes and clothes
-Nordstrom | A department store for shoes, clothes and beauty. | Shoes, gifts
-JCPenney | A department store for clothes and the home. | Family clothes, towels, bedding
-Madewell | Jeans, bags and everyday clothes. | Good jeans
-New Balance | Running and walking shoes, with many widths. | Wide feet, all day standing
-Coach Outlet | Coach bags and wallets at lower prices. | Gifts
-Kate Spade Outlet | Kate Spade bags and jewelry at lower prices. | Gifts
-TOMS | Soft slip-on shoes. | Casual days
-HEYDUDE | Very light slip-on shoes. | Travel, casual days
-Crate & Barrel | Furniture, dishes and kitchen tools. | Wedding gifts, first homes
-Calvin Klein | Underwear, jeans and clothes. | Basics
-L.L.Bean | Boots, coats and bags from Maine. | Cold weather, school bags
-Crocs | Light foam clogs that rinse clean. | Kids, nurses, gardens
-KFC | Fried chicken by the bucket. | Dinner for a crowd
-Tiny Land | A maker of toys and play furniture for small children. | Playrooms, birthdays
-Best Choice Products | An online store for furniture, toys, yard and holiday things. | Homes and back yards on a budget
-ProtoArc | A maker of office chairs, keyboards and mice. | Working from home
-Arccaptain | A maker of welding machines and welding gear. | Home shops and repairs

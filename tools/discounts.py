@@ -12,6 +12,7 @@ once. So nothing here needs looking after, it only gets shorter.
   python3 tools/discounts.py --look     only print what each page says
 """
 import concurrent.futures as cf, datetime as dt, gzip, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+from partners import paid
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-discounts.json')
 READ = '2026-12-24'  # the day every page below was last read through
@@ -192,6 +193,7 @@ TAG = '?tag=savingsforme-20'
 GO = {'prime-t': 'https://www.amazon.com/prime' + TAG, 'prime-y': 'https://www.amazon.com/joinyoungadult' + TAG, 'prime-s': 'https://www.amazon.com/joinyoungadult' + TAG,
       'prime-a': 'https://amazon.com/qualify' + TAG, 'prime-l': 'https://amazon.com/qualify' + TAG, 'music-t': 'https://www.amazon.com/music/unlimited' + TAG,
       'audible-d': 'https://www.amazon.com/hz/audible/arya/mlp' + TAG}
+# Any other company goes through our partner link once it has approved us.
 PARTS = [('who', WHO), ('again', AGAIN), ('free', FREE), ('gas', GAS), ('cards', CARDS), ('banks', BANKS), ('days', DAYS), ('join', JOIN)]
 
 
@@ -271,7 +273,7 @@ def main():
                     wait.append(x[0])
                     continue
                 keep[3:7] = [found[0], keep[4], 'Some items only. The store picks which, and when it ends.', round(found[1] * .3)]
-                rows[part].append([*keep, url, TODAY, ''])
+                rows[part].append([*keep, paid(url), TODAY, ''])
                 continue
             seen = max(seen, READ) if seen else ''
             t = text[url]
@@ -285,7 +287,7 @@ def main():
             if not seen:  # a new line stays out until its own page has said the same thing once
                 wait.append(x[0])
                 continue
-            rows[part].append([*keep, GO.get(x[0], url), seen, lost_on])
+            rows[part].append([*keep, GO.get(x[0]) or paid(url), seen, lost_on])
     print(f'{opened} of {len(urls)} pages opened, {len(again)} of them tried in the browser. Claims not found:', *gone, sep='\n  ')
     print('waiting for their page to say it once:', ' '.join(wait) or 'none')
     if look:

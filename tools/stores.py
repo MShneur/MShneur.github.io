@@ -14,6 +14,7 @@ import argparse, collections, concurrent.futures as cf, datetime as dt, email.ut
 import xml.etree.ElementTree as ET
 from PIL import Image
 from deals import CAPS, look
+from partners import approved
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-stores.js')
 NEWS, PICS, SHOPIFY = 'https://www.dealnews.com/', 'https://d.dlnws.com/', 'https://cdn.shopify.com/s/files/1/'
@@ -117,33 +118,35 @@ def words(title, shop):
 
 
 def online():
-    """Up to 12 partner deals at 30% off or more: one of each kind of thing, at most five from one store."""
+    """Up to 24 partner deals at 20% off or more: one of each kind of thing, at most five from one store, and every store gets a place first."""
     rows, shops = {}, []
     ask = lambda q: json.load(get(f'{PENNY}deal-feed?{q}'))['items']
     for q in ('sort=discount', 'sort=fresh', 'min_discount=50'):
         for x in ask(q):
             rows[x['id']] = x
-    shops = sorted({x['retailer_slug'] for x in rows.values()})[:8]
+    # every brand that approved us is asked by name, so a new one shows up without anyone adding it
+    shops = sorted({x['retailer_slug'] for x in rows.values()} | set(approved()))[:60]
     for s in shops:
         for x in ask('sort=discount&retailer=' + urllib.parse.quote(s)):
             rows[x['id']] = x
     picked, kind, per = [], set(), collections.Counter()
-    for x in sorted(rows.values(), key=lambda x: (x['price_cents'] or 0) / (x['regular_price_cents'] or 1)):
+    best = sorted(rows.values(), key=lambda x: (x['price_cents'] or 0) / (x['regular_price_cents'] or 1))
+    for most, x in [(1, x) for x in best] + [(5, x) for x in best]:
         now, was = x['price_cents'] or 0, x['regular_price_cents'] or 0
         aff = urllib.parse.urlparse(x['url'])
         page = urllib.parse.urlparse(urllib.parse.parse_qs(aff.query).get('u', [''])[0])
         name, short = words(x['title'], x['retailer_name'])
-        if x['historical'] or x['availability'] != 'in_stock' or not 500 <= now <= was * .7 or page.scheme != 'https' or re.match(r'/[a-z]{2}-(?!us)[a-z]{2}/', page.path) or not 2 <= len(name.split()) <= 9 or len(name) > 62 or re.search(r'&|decor', name):
+        if x['historical'] or x['availability'] != 'in_stock' or not 500 <= now <= was * .8 or page.scheme != 'https' or re.match(r'/[a-z]{2}-(?!us)[a-z]{2}/', page.path) or not 2 <= len(name.split()) <= 9 or len(name) > 62 or re.search(r'&|decor', name):
             continue
         thing = short.lower().split()[-1].rstrip('s')
-        if thing in kind or per[x['retailer_slug']] >= 5:
+        if thing in kind or per[x['retailer_slug']] >= most:
             continue
         try:
             get(f'{PENNY}public-offer-image?offer_id={x["id"]}&size=thumb', urllib.request.build_opener(Stay))
             continue
         except urllib.error.HTTPError as e:
             pic = e.headers.get('location') or ''
-        if not pic.startswith(SHOPIFY) or '?' not in pic:
+        if not pic.startswith(SHOPIFY) or '?' not in pic or re.search('amazon', pic, re.I):  # a picture made for Amazon stays off the site
             continue
         pic = re.sub(r'&(width|height)=\d+', '', pic)
         try:
@@ -161,11 +164,11 @@ def online():
         logo = re.fullmatch(r'/c/\d+/\d+/(\d+)', aff.path)
         picked.append([x['retailer_name'], name, now, was, x['url'] if PAID and logo else f'https://{page.netloc}{page.path}' + (f'?{keep}' if keep else ''), pic[len(SHOPIFY):],
                        int(logo[1]) if logo else 0, box, mode, *im.size, short if len(short) <= 22 else short.split()[-1].capitalize()])
-        if len(picked) == 12:
+        if len(picked) == 24:
             break
     if len(picked) < 5:
         raise ValueError(f'only {len(picked)} partner deals')
-    return picked
+    return sorted(picked, key=lambda x: x[2] / x[3])
 
 
 # Turn on only after savingsfor.me is listed as a website in the owner's Impact account. Online deals then use that account's

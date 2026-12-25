@@ -187,7 +187,7 @@ JOIN = [(x['id'], x['company'], x['kind'], x['figure'], x['what'], x['how'], x['
 # the last day of an offer that says when it ends
 ENDS = {'music-t': '2027-01-10', 'audible-d': '2027-01-03', 'chase-q': '2027-03-31', 'truist': '2027-02-02', 'sofi': '2027-12-31'} | {x['id']: x['ends'] for x in OFFERS if 'ends' in x}
 # Amazon links carry our tag and go to the page Amazon names for each plan. The site marks them as paid links.
-TAG = '?tag=mstep0a-20'
+TAG = '?tag=savingsfor.me-20'
 GO = {'prime-t': 'https://www.amazon.com/prime' + TAG, 'prime-y': 'https://www.amazon.com/joinyoungadult' + TAG, 'prime-s': 'https://www.amazon.com/joinyoungadult' + TAG,
       'prime-a': 'https://amazon.com/qualify' + TAG, 'prime-l': 'https://amazon.com/qualify' + TAG, 'music-t': 'https://www.amazon.com/music/unlimited' + TAG,
       'audible-d': 'https://www.amazon.com/hz/audible/arya/mlp' + TAG}

@@ -693,7 +693,7 @@ body[data-on=cheaper] .top .find{display:none}
 <div class="toast" id="toast" role="status" inert></div>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="sheet" id="sheet"></div></dialog>
 
-<script src="./auth.js?v=5"></script><script>const early=fetch('./d-groceries.json').then(r=>r.ok?r.json():Promise.reject(r.status));early.catch(()=>{})</script><script src="./d-deals.js"></script><script src="./d-stores.js" defer></script>
+<script src="./auth.js?v=5"></script><script>const early=fetch('./d-groceries.json').then(r=>r.ok?r.json():Promise.reject(r.status));early.catch(()=>{})</script><script src="./d-deals.js?v=2"></script><script src="./d-stores.js" defer></script>
 <script>
 // The deals come from d-deals.js, which tools/deals.py rebuilds from the public clearance list.
 // id, name, department, lowest, most stores, regular, stores, first seen, first seen (sortable), picture id, photo crop, how it is shown (s stands, c clipped, p framed), one clean object, shelf label

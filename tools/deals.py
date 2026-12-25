@@ -8,28 +8,57 @@ Item numbers and store lists stay out of the result. If anything looks wrong, th
   python3 tools/deals.py [--feed file.json] [--photos folder]
 """
 import argparse, collections, concurrent.futures as cf, datetime as dt, io, json, math, os, re, sys, urllib.request
+import words
 from PIL import Image, ImageChops, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'd-deals.js')
 FEED = 'https://penny.mstep.org/data/hd-clearance.json'
 PHOTO = 'https://images.thdstatic.com/productImages/%s/svn/item-64_600.jpg'
-PER_DEPT, MIN_STORES, FEW_STORES, MIN_REGULAR = 12, 60, 15, 799  # few-store items only fill gaps
+PER_DEPT, MIN_STORES, FEW_STORES, MIN_REGULAR = 9, 60, 15, 799  # few-store items only fill gaps
 KNOWN = json.load(open(os.path.join(HERE, 'names.json')))  # photo id: [name, department, short label], written by a person
+ABOUT = words.load(os.path.join(HERE, '..', 'text', 'about.txt'))
+FEW_ITEMS = 12  # a department with fewer products than this is a type under More
 
-# What an item is called decides its department: the name has to end in one of these. Anything else is left out,
-# because there are thousands to choose from. Longer names come first so "grill cover" wins over "cover".
-NOUNS = {
-    'Holiday': 'christmas doormat, christmas tree, christmas lights, wreath, garland, ornaments, ornament set, nutcracker, tree skirt, tree topper, stocking, inflatable, holiday doormat',
-    'Grilling': 'grill cover, griddle cover, smoker cover, pellet grill, charcoal grill, gas grill, grill, smoker, griddle, pizza oven, bbq pellets, wood pellets, charcoal, burger kit, griddle kit, grill brush, grill tool set, grill grates, grill mat, chicken roaster, meat thermometer, pizza stone, pizza peel',
-    'Yard power': 'lawn mower, mower, leaf blower, blower, blower attachment, trimmer attachment, string trimmer, hedge trimmer, trimmer, chainsaw, pole saw, pressure washer, edger, snow blower, snow thrower, tiller, cultivator, power cleaner, mower blades, mower blade, chainsaw chain, surface cleaner, generator',
-    'Lighting': 'light bulbs, light bulb, led bulb, led bulbs, bulb, string lights, chandelier, pendant light, pendant, wall sconce, sconce, table lamp, floor lamp, desk lamp, lamp, night light, flush mount light, flush mount, ceiling light, vanity light, light strip, strip light, strip light kit, light strip kit, path lights, landscape lights, lantern, spotlight, flood light, work light, recessed lights, recessed light, surge protector, smart plug',
-    'Kitchen and bath': 'kitchen faucet, bathroom faucet, bar faucet, tub faucet, faucet, shower head, showerhead, hand shower, handheld shower, shower system, bidet, bidet seat, bidet attachment, towel bar, towel ring, towel rack, soap dispenser, shower caddy, toilet paper holder, robe hook, bath mat, shower curtain, grab bar, medicine cabinet, toilet seat',
-    'Garden': 'planter, planter box, planters, flower pot, garden bed, raised bed, garden hose, hose, hose reel, hose nozzle, sprinkler, watering wand, watering can, pruner, pruners, loppers, lopper, lawn food, grass seed, plant food, potting mix, fire pit, bird feeder, hummingbird feeder, bird bath, patio umbrella, umbrella base, adirondack chair, shovel, rake, trellis, wheelbarrow, garden stool, plant stand, spreader, sprayer',
-    'Tools': 'drill kit, drill, drill bit set, bit set, drill/driver, impact driver, impact wrench, circular saw, miter saw, table saw, jig saw, jigsaw, reciprocating saw, band saw, bandsaw, hacksaw, hand saw, sander, angle grinder, die grinder, grinder, wrench, wrench set, socket set, ratchet, screwdriver, screwdriver set, pliers, pliers set, hammer, air hammer, brad nailer, nailer, stapler, air compressor, clamp, clamps, utility knife, knife set, work gloves, gloves, tool box, toolbox, tool bag, tool set, tool kit, tool belt, tool chest, tool backpack, battery, batteries, battery charger, charger, flashlight, headlamp, tape measure, laser level, level, multi-tool, floor jack, jump starter, router, planer, heat gun, combo kit, wet/dry vac, workbench, ladder, step stool, stud finder, cut-off tool, safety glasses',
-    'Home': 'vacuum, stick vacuum, robot vacuum, microwave, air fryer, toaster oven, coffee maker, blender, kettle, mini fridge, fan, tower fan, box fan, ceiling fan, floor fan, fan kit, heater, space heater, humidifier, dehumidifier, air purifier, pet bed, dog bed, tote, storage tote, storage bin, storage bins, shelving unit, storage rack, power scrubber, scrubber, spin mop, mop, throw blanket, pillow, accent chair, office chair, folding chair, chair, desk, bench, bookcase, nightstand, video doorbell, security camera, thermostat, trash can, cooler, wall mirror, mirror, wall clock, clock, smart lock, door mat, doormat'}
-DEPTS = list(NOUNS)
-END = sorted(((n.strip(), d) for d, l in NOUNS.items() for n in l.split(',')), key=lambda x: -len(x[0]))
+# Only products whose name ends in one of these are picked for the front page, because there are thousands to choose from
+# and these read well on a shelf. Longer names count first, so "grill cover" wins over "cover".
+NOUNS = """
+    christmas doormat, christmas tree, christmas lights, wreath, garland, ornaments, ornament set, nutcracker, tree skirt, tree topper, stocking,
+    inflatable, holiday doormat, grill cover, griddle cover, smoker cover, pellet grill, charcoal grill, gas grill, grill, smoker, griddle, pizza oven,
+    bbq pellets, wood pellets, charcoal, burger kit, griddle kit, grill brush, grill tool set, grill grates, grill mat, chicken roaster, meat thermometer,
+    pizza stone, pizza peel, lawn mower, mower, leaf blower, blower, blower attachment, trimmer attachment, string trimmer, hedge trimmer, trimmer,
+    chainsaw, pole saw, pressure washer, edger, snow blower, snow thrower, tiller, cultivator, power cleaner, mower blades, mower blade, chainsaw chain,
+    surface cleaner, generator, light bulbs, light bulb, led bulb, led bulbs, bulb, string lights, chandelier, pendant light, pendant, wall sconce,
+    sconce, table lamp, floor lamp, desk lamp, lamp, night light, flush mount light, flush mount, ceiling light, vanity light, light strip, strip light,
+    strip light kit, light strip kit, path lights, landscape lights, lantern, spotlight, flood light, work light, recessed lights, recessed light, surge
+    protector, smart plug, kitchen faucet, bathroom faucet, bar faucet, tub faucet, faucet, shower head, showerhead, hand shower, handheld shower, shower
+    system, bidet, bidet seat, bidet attachment, towel bar, towel ring, towel rack, soap dispenser, shower caddy, toilet paper holder, robe hook, bath
+    mat, shower curtain, grab bar, medicine cabinet, toilet seat, planter, planter box, planters, flower pot, garden bed, raised bed, garden hose, hose,
+    hose reel, hose nozzle, sprinkler, watering wand, watering can, pruner, pruners, loppers, lopper, lawn food, grass seed, plant food, potting mix, fire
+    pit, bird feeder, hummingbird feeder, bird bath, patio umbrella, umbrella base, adirondack chair, shovel, rake, trellis, wheelbarrow, garden stool,
+    plant stand, spreader, sprayer, drill kit, drill, drill bit set, bit set, drill/driver, impact driver, impact wrench, circular saw, miter saw, table
+    saw, jig saw, jigsaw, reciprocating saw, band saw, bandsaw, hacksaw, hand saw, sander, angle grinder, die grinder, grinder, wrench, wrench set, socket
+    set, ratchet, screwdriver, screwdriver set, pliers, pliers set, hammer, air hammer, brad nailer, nailer, stapler, air compressor, clamp, clamps,
+    utility knife, knife set, work gloves, gloves, tool box, toolbox, tool bag, tool set, tool kit, tool belt, tool chest, tool backpack, battery,
+    batteries, battery charger, charger, flashlight, headlamp, tape measure, laser level, level, multi-tool, floor jack, jump starter, router, planer,
+    heat gun, combo kit, wet/dry vac, workbench, ladder, step stool, stud finder, cut-off tool, safety glasses, vacuum, stick vacuum, robot vacuum,
+    microwave, air fryer, toaster oven, coffee maker, blender, kettle, mini fridge, fan, tower fan, box fan, ceiling fan, floor fan, fan kit, heater,
+    space heater, humidifier, dehumidifier, air purifier, pet bed, dog bed, tote, storage tote, storage bin, storage bins, shelving unit, storage rack,
+    power scrubber, scrubber, spin mop, mop, throw blanket, pillow, accent chair, office chair, folding chair, chair, desk, bench, bookcase, nightstand,
+    video doorbell, security camera, thermostat, trash can, cooler, wall mirror, mirror, wall clock, clock, smart lock, door mat, doormat, storage
+    cabinet, garage cabinet, wall cabinet, wall shelf, floating shelf, bookshelf, shoe rack, closet system, spray paint, wood stain, paint roller, paint
+    sprayer, paint brush, brush set, range hood, ice maker, dishwasher, refrigerator, freezer, washer, dryer, laundry detergent, fabric softener, dish
+    soap, air freshener, all-purpose cleaner, cleaner, sponge, sponges, paper towels, trash bags, push broom, broom, area rug, rug, rug runner, stair treads, speaker,
+    bluetooth speaker, phone mount, charging cable, wall charger, roller shade, cellular shade, blinds, curtain rod, candle, artificial tree, artificial
+    plant, kitchen sink, bathroom sink, bar sink, dish rack, bath vanity, vanity, toilet, bathtub, shower door, electric fireplace, fireplace, portable
+    air conditioner, air conditioner, evaporative cooler, dining set, patio set, sectional, sofa, loveseat, lounge chair, rocking chair, dining chair,
+    patio chair, bar stool, table, side table, coffee table, dining table, patio table, hammock, gazebo, canopy, storage shed, shed, deck box, padlock,
+    deadbolt, safe, door lock, motor oil, car vacuum, dolly, hand truck, moving boxes, solar lights, solar light, post light, porch light, bath fan, dog
+    house, cat tree, baby gate, reading glasses, sunglasses"""
+END = sorted((n.strip() for n in NOUNS.replace('\n', ' ').split(',')), key=lambda n: -len(n))
+# The departments with picks on the front page. All the others are in the clearance list.
+FRONT = ['Holiday', 'Tools', 'Outdoor power', 'Patio and grills', 'Garden', 'Appliances', 'Kitchen', 'Bath', 'Lighting and fans',
+         'Decor and furniture', 'Storage', 'Cleaning', 'Electronics']
 CAPS = {'pro', 'christmas', 'santa', 'halloween', 'american', 'edison', 'bluetooth', 'adirondack', 'alexa', 'google', 'phillips', 'torx', 'wi-fi', 'bbq', 'ii', 'iii', 'usb-c'}
 UNIT = r'(?:in|ft|oz|lbs?|gal|qt|cu\. ft|sq\. ft)\b\.?'
 
@@ -62,7 +91,7 @@ def spell(name):
 
 
 def tidy(name, bound, limit=54):
-    """(name, what it is, department), or None when the store's own name is too messy to show."""
+    """(name, what it is), or None when the store's own name is too messy to show."""
     n = spell(name)
     only = re.search(r'tool[- ]only', n, re.I)
     n = re.sub(r'\s*\([^)]*\)?', '', n)
@@ -75,16 +104,14 @@ def tidy(name, bound, limit=54):
     if tail and tail[-1] != '.':
         tail += '.'
     low = n.lower()
-    end = next(((k, d) for k, d in END if low.endswith(' ' + k)), None)
+    end = next((k for k in END if low.endswith(' ' + k)), None)
     if not end or re.search(r'[/"#&]|\bx\b|\d\S*\s+\d', n.replace('/dry', '')) or len(re.findall(r'\d', n)) > 5 or re.match(r'\d', n):
         return None
     w = n.split()
     n = ' '.join(x if i == 0 or not re.fullmatch(r"[A-Z][a-z'-]+(?:-[A-Z][a-z]+)*", x) or x.lower() in CAPS or (i == 1 and (w[0].lower(), x.lower()) in bound) else x.lower() for i, x in enumerate(w))
     if len(n) > limit or len(w) < 2:
         return None
-    if end == ('battery', 'Tools') and re.search(r'\b(40|56|60|80)V', n):
-        end = ('battery', 'Yard power')
-    return n[:1].upper() + n[1:] + tail + (', tool only' if only else ''), *end
+    return n[:1].upper() + n[1:] + tail + (', tool only' if only else ''), end
 
 
 def label(name, thing=''):
@@ -92,7 +119,7 @@ def label(name, thing=''):
     n = re.sub(r', .*', '', name)
     if len(n) <= 22:
         return n
-    thing = thing or next((k for k, _ in END if n.lower().endswith(k)), ' '.join(n.split()[-2:]))
+    thing = thing or next((k for k in END if n.lower().endswith(k)), ' '.join(n.split()[-2:]))
     short = n.split()[0] + ' ' + thing
     short = short if len(short) <= 24 else thing[:1].upper() + thing[1:]
     return re.sub(r'\b(bbq|led)\b', lambda m: m[0].upper(), short)
@@ -173,6 +200,32 @@ def uuid(p):
     return f'{p[:8]}-{p[8:12]}-{p[12:16]}-{p[16:20]}-{p[20:]}'
 
 
+def place(name):
+    return words.place(re.sub('[™®©]', '', name).strip(), *ABOUT[1:4])
+
+
+def shelves(feed, today):
+    """Every department on the whole list, in shop order: [name, items, a picture, [[type, items], ...]].
+    Holiday leads from November to January, and stands before the leftovers in the rest of the year."""
+    n, kinds, pic = collections.Counter(), collections.defaultdict(collections.Counter), {}
+    for r in (dict(zip(feed['fields'], x)) for x in feed['items']):
+        if int(r['lowest_c']) <= 1 or not int(r['lowest_c']) <= int(r['common_c']) < int(r['usual_c']) or len(r['photo'] or '') != 32:
+            continue
+        d, t = place(r['name'])
+        d = KNOWN.get(uuid(r['photo']), (0, d))[1]
+        n[d] += 1
+        kinds[d][t] += 1
+        if int(r['stores']) > pic.get(d, (0,))[0]:
+            pic[d] = int(r['stores']), uuid(r['photo'])
+    for d in [d for d in n if n[d] < FEW_ITEMS and d not in ('Holiday', 'More')]:
+        kinds['More'][d] += n[d]
+        n['More'] += n.pop(d)
+    order = list(dict.fromkeys(b for b in ABOUT[4].values()))
+    if today.month not in (11, 12, 1):
+        order.sort(key=lambda d: (d == 'More', d == 'Holiday'))
+    return [[d, n[d], pic[d][1], [[t, k] for t, k in kinds[d].most_common() if t and k > 2]] for d in order if n[d] and d in pic]
+
+
 def choose(feed):
     """The widest and deepest markdowns in each department, without one brand or one kind of thing taking over."""
     rows = [dict(zip(feed['fields'], x)) for x in feed['items']]
@@ -186,14 +239,15 @@ def choose(feed):
         k = KNOWN.get(pic)
         if low <= 1 or was < MIN_REGULAR or not low <= now < was or stores < FEW_STORES or low * 2 > was:
             continue
-        t = (k[0], '', k[1]) if k else tidy(r['name'], bound)
+        t = (k[0], '') if k else tidy(r['name'], bound)
         if not t:
             continue
-        name, thing, dept = t
+        name, thing = t
+        dept = k[1] if k else place(r['name'])[0]
         score = (1 - low / was) * math.log10(stores) * (1 + .22 * math.log10(max(was, 1000) / 1000)) * (1.12 if k else 1) - (stores < MIN_STORES)
         lists[dept].append((score, name, (k and k[2]) or label(name, thing), thing or name, dept, low, now, was, stores, r['since'], pic))
     out = []
-    for dept in DEPTS:
+    for dept in FRONT:
         brand, kind, n = collections.Counter(), collections.Counter(), 0
         for x in sorted(lists[dept], reverse=True):
             first, mats = x[1].split()[0].lower(), 'doormat' in x[1]
@@ -258,7 +312,7 @@ def main():
         sys.exit(f'kept the old list: only {len(rows)} usable items ({dict(per)})')
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     text = ('// Made by tools/deals.py. Do not edit by hand.\n'
-            f'const DEALS={{made:{J(feed["made"][:10])},total:{int(feed["counts"]["items"])},kinds:{J({d: "|".join(n.strip() for n in l.split(",")) for d, l in NOUNS.items()})},items:[\n' + ',\n'.join(map(J, rows)) + '\n]};\n')
+            f'const DEALS={{made:{J(feed["made"][:10])},total:{int(feed["counts"]["items"])},depts:{J(shelves(feed, dt.date.fromisoformat(a.today)))},items:[\n' + ',\n'.join(map(J, rows)) + '\n]};\n')
     if re.search(r'"\d{9,}"|@[a-z]+\.', text):
         sys.exit('kept the old list: it held something that looks like an item number or an address')
     open(OUT, 'w').write(text)

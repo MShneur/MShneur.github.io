@@ -1,0 +1,1781 @@
+# What every kind of product is, in our own words, so each deal page explains itself the same way, and where it goes in the shop.
+# A block is three lines: the names it goes by, then what it is | good for | check first, then
+# google + the number of this kind in Google's public product categories | our department | our type.
+# A product gets the block whose name its title ends with. Add a name to a block to cover more products.
+# "tools/words.py" lists the products that have no block yet. Words after "skip" are ignored at the end of a title.
+# "dept" blocks set the order of the departments. Their text is for products that have no block of their own, and their
+# "google" line lists the branches of Google's categories that belong there.
+
+skip sq. bags bag lb.-box lbs.-box lb-box lbs-box cu qt schedule sch degree btuh look mosaic glazed honed polished ready-to-use concentrate refill pro duty heavy outer powered solid solid-brass white black gray grey nickel chrome bronze gold brown beige blue red green silver oak walnut clear natural brushed satin matte stainless steel brass aluminum pewter ivory almond espresso cherry maple cream tan charcoal multicolor color colored wood finish finished gloss semi flat smooth textured each per pack count ct set kit indoor outdoor new only bulk combo in ft oz lbs lb gal sq mm cm ga gauge volt watt amp amps piece pieces pc case carton pallet box small medium large replacement universal standard heavy-duty yellow orange purple pink teal navy aqua dark light bright antique venetian oil-rubbed oil rubbed unfinished primed galvanized plastic vinyl metal glass ceramic porcelain round square rectangular rectangle oval left right hand handed led included hardware assorted style design series collection model type size sizes high low profile medium-duty residential commercial resin pvc abs copper bronze/antique textile fabric linen pine cedar mahogany hickory teak ash slate bone sand stone marble carrara and of the with by tool
+
+dept Holiday
+Something for a holiday, for inside or outside the house. | Decorating, parties, next year at a lower price | Check the size, and whether it is made for outdoors.
+google 596
+
+dept Tools
+A tool, or a part for one. | Repairs and projects at home | See what is in the box. Tool only means no battery or charger.
+google 1167 3650 2047
+
+dept Outdoor power
+A machine for the yard, or a part for one. | Mowing, trimming, cleaning up | Match the model number before you buy a part.
+google 499982 543575 502975 3798
+
+dept Garden
+Something for a yard or garden. | Lawns, beds and pots | Check the size, and the season it is meant for.
+google 2962 689 985
+
+dept Patio and grills
+Something for sitting, cooking or swimming outside. | Back yards, porches, parties | Check the size, and if it can stay out in the rain.
+google 4299 6963 729 2918
+
+dept Appliances
+A machine that cooks, cools or cleans at home. | Kitchens and laundry rooms | Measure the space and the doorway, and check the plug or gas line.
+google 604 3348
+
+dept Kitchen
+Something for a kitchen. | Cooking, washing up, remodels | Measure first, and check what comes with it.
+google 638
+
+dept Bath
+Something for a bathroom. | Repairs and remodels | Measure first, and check what comes with it.
+google 574
+
+dept Lighting and fans
+A light or a fan, or a part for one. | Brighter rooms, porches and yards | Check the bulb or base type, and if it can go outdoors.
+google 594 2956
+
+dept Decor and furniture
+Something to furnish or decorate a room. | Finishing a room | Check the size and color, and measure your space.
+google 696 4171 436
+
+dept Flooring and rugs
+Something for a floor. | New floors, entryways, stairs | Measure the room, and buy a little extra for cuts.
+google 2826 7136 598
+
+dept Paint
+Paint, stain, or something to put it on with. | Walls, furniture, decks | Check if it is for indoors or outdoors, and what surface it sticks to.
+google 1361 503740
+
+dept Storage
+Something to keep things in, on or off the floor. | Closets, garages, pantries | Measure the space, and check how much weight it holds.
+google 5830 8025 6356 464
+
+dept Cleaning
+Something for cleaning the house. | Kitchens, baths, floors | Check which surfaces it is safe on.
+google 630
+
+dept Doors and windows
+A door, a window, or a part for one. | Replacements and drafts | Measure the opening, and check which side the hinges are on.
+google 119 124
+
+dept Building materials
+Something for building or fixing a house. | Repairs and projects | Check the size and how much one pack covers.
+google 115 503739 128
+
+dept Hardware
+Small parts that hold things together or open and close them. | Repairs and projects | Bring the old one, or a photo of it with a tape measure.
+google 2878 1974
+
+dept Electrical
+A part for house wiring or power. | Repairs, new outlets and switches | Match the amps and the size. Turn off the breaker first, or hire an electrician.
+google 127
+
+dept Plumbing
+A part for water, drain or gas pipes. | Leaks, repairs, new fixtures | Match the size and the material. Bring the old part if you can.
+google 133 500096 1910
+
+dept Heating and cooling
+Something that heats, cools or moves air, or a part for it. | Rooms, ducts, vents | Measure the opening, or match the model number.
+google 499873 6792 2639 2862
+
+dept Electronics
+A device, or something that goes with one. | Phones, TVs, smart homes | Check that it works with what you already have.
+google 222 141 2082 278
+
+dept Auto
+Something for a car, truck or trailer. | Care, repairs, hauling | Check that it fits your vehicle.
+google 888
+
+dept Pets
+Something for a pet. | Cats, dogs and other pets | Check the size and age it is meant for.
+google 1
+
+dept Baby
+Something for a baby or a small child. | Nurseries, safer homes | Check the age and weight on the box.
+google 537
+
+dept Toys and games
+Something to play with. | Gifts, rainy days | Check the age on the box.
+google 1239
+
+dept Health and beauty
+Something for looking after yourself. | Every day | Read the label, and check the date on the box.
+google 469
+
+dept Food and drinks
+Something to eat, drink or cook with. | Pantry, parties | Check the date, and what is in it.
+google 412
+
+dept Clothes and shoes
+Something to wear or carry. | Every day, gifts | Check the size chart and the return rules.
+google 166 5181
+
+dept Office
+Something for a desk or a school bag. | Work, school | Check the size and how many come in the pack.
+google 922
+
+dept Sports and outdoors
+Something for sports, exercise or camping. | Workouts, trips, games | Check the size, and the weight it is made for.
+google 988
+
+dept More
+Something for a house or a project. | Repairs and projects | Check the size and what it connects to. If you are replacing a part, bring the old one.
+google 111 783 8 632 536 5605 2092
+
+christmas tree, artificial christmas tree, christmas ornament, ornaments, ornament set, tree skirt, tree topper, christmas tree stand, pre-lit artificial christmas tree
+An artificial tree, or what goes on and under it. | Holidays, year after year | Measure your ceiling, and leave room for the topper.
+google 596 | Holiday | Trees and ornaments
+
+wreath, garland, artificial wreath, christmas wreath, christmas garland
+A ring or string of greenery. | Front doors, stairs, mantels | Check the width, and if lights need batteries.
+google 6267 | Holiday | Wreaths and garland
+
+holiday yard decoration, christmas inflatable, inflatable, christmas yard decoration, holiday inflatable, nutcracker, halloween decoration, skeleton, animatronic, yard decor, halloween animatronic, holiday decor, christmas decoration, stocking, christmas stocking, yard sculpture, lighted yard decor
+Big decorations for the yard or house. | Christmas, Halloween, parties | Check the height, and if it is made for rain.
+google 596 | Holiday | Yard decorations
+
+halloween costume, costume, pumpkin, artificial pumpkin, carving kit
+Costumes and pumpkins for Halloween. | Kids, parties, porches | Costume sizes run small. Check the chart.
+google 5193 | Holiday | Costumes and pumpkins
+
+drill, drill driver, cordless drill, hammer drill, drill/driver kit, drill kit, rotary hammer, impact driver, impact driver kit, drill/driver, mud mixer/drill, concrete mud mixer/drill, plate compactor kit, plate compactor, decking system
+A tool that makes holes or drives screws. | Furniture, shelves, repairs | Tool only has no battery. An impact driver is best for long screws.
+google 1217 | Tools | Drills and drivers
+
+power tool combo kit, combo kit, tool combo kit
+Several cordless tools that share the same battery. | New homes, starting out | Count the batteries. Tools of one brand and voltage can share them.
+google 4716 | Tools | Drills and drivers
+
+impact wrench, ratchet, cordless ratchet
+A powerful tool for tight nuts and bolts. | Car wheels, decks | It needs impact sockets. Tool only means no battery.
+google 1221 | Tools | Drills and drivers
+
+drill bit, drill bit set, bit set, screwdriver bit set, bit, hole saw, masonry bit, spade bit, router bit, screwdriver bit, impact bit set, drill and drive set, nut driver, step bit, hole saw kit, router bit set, drive bit, sds bit, sds-plus bit, sds-max bit, masonry drill bit, auger bit, bit holder set, drill set, drive bit set, impact bit, twist drill, twist drill bit, countersink, hole cutter, hole dozer, bit extension, drill bit extension, core bit, auger, tile bit, drywall bit, driver bit, insert bit, power bit, nutsetter, socket bit, tap and die set, tap, die, forstner bit, step drill bit, ceiling driller
+The tips that go in a drill to make holes or turn screws. | Wood, metal, brick | Match the bit to the material. Masonry bits are for brick and concrete.
+google 1540 | Tools | Bits
+
+circular saw, track saw, cut-off saw, chop saw, abrasive cut-off saw, concrete saw, metal cutting saw, rail saw
+A saw for straight cuts in wood and panels. | Decks, plywood, framing | 7-1/4 inch blades cut most lumber.
+google 3224 | Tools | Saws and blades
+
+circular saw blade, saw blade, blade, diamond blade, jig saw blade, reciprocating saw blade, reciprocating saw blade set, utility blade, blades, oscillating blade, oscillating tool blade, utility knife blade, table saw blade, cut-off wheel, cutting disc, grinding wheel, cut-off disc, cutting wheel, cut off wheel, grinding disc, cup wheel, grinding cup wheel, blade set, multi-tool blade, multi-tool blade set, hacksaw blade, band saw blade, bandsaw blade, tile blade, planer blade, demo blade
+A new blade or disc for a power tool. | Cleaner, safer cuts | Match the size and center hole. More teeth cut smoother.
+google 2202 | Tools | Saws and blades
+
+reciprocating saw
+A saw that moves back and forth to cut fast and rough. | Demolition, pipes, branches | Blades matter most. Use wood or metal ones to match the job.
+google 3494 | Tools | Saws and blades
+
+jig saw, jigsaw
+A saw for curves and shapes. | Crafts, sink cutouts | Check if it takes T-shank blades, the common kind.
+google 3725 | Tools | Saws and blades
+
+miter saw, sliding miter saw, miter saw stand
+A saw that drops down to make exact angle cuts. | Trim, floors, frames | 10 inch does most jobs. Sliding ones cut wider boards.
+google 3517 | Tools | Saws and blades
+
+table saw, tile saw, wet tile saw
+A saw set in a table, for long straight cuts. | Woodworking, tile floors | Tile saws use water and only cut tile and stone.
+google 3706 | Tools | Saws and blades
+
+band saw, bandsaw, scroll saw
+A saw with a thin looping blade. | Curves, metal pipe | Match the blade length to your saw.
+google 3582 | Tools | Saws and blades
+
+angle grinder, grinder, die grinder, bench grinder, rotary tool, rotary tool kit, cut-off tool, cut off saw kit, cut off saw, bandfile, cordless bandfile
+A tool that spins a disc to cut, grind or polish. | Metal, tile, rust | Always use the guard and eye protection.
+google 1219 | Tools | Sanders and grinders
+
+sander, orbital sander, belt sander, random orbital sander, hand sander, sheet sander, polisher/sander, sander/polisher kit, orbital buffer, polisher, da polisher, drill press
+A power tool that smooths wood. | Furniture, floors, old paint | Orbital leaves fewer marks. Match the paper to its shape.
+google 1188 | Tools | Sanders and grinders
+
+sandpaper, sanding disc, sanding sheet, sanding belt, sanding sponge, sanding sheets, sanding screen, flap disc, sanding block, sand screen, drywall sand screen, sander pad, finishing pad, sanding pad, sanding sleeve, sanding sheets assorted, sanding roll, abrasive roll, sanding drum, conditioning pad, stripping disc, buffing pad, edger disc, sand demon disc, polishing pad, diamond polishing pad, abrasive cloth, grinding stone set, grinding stone, metal polishing attachment
+Rough sheets and discs that smooth a surface. | Wood, walls, rust | A low number is rough, a high number is fine.
+google 3240 | Tools | Sanders and grinders
+
+oscillating tool, multi-tool, oscillating multi-tool, drywall cut-out tool, cut-out tool
+A small tool with a blade that shakes to cut, scrape or sand. | Tight spots, trim, grout | Check which blade style it takes.
+google 5587 | Tools | Sanders and grinders
+
+router, trim router, wood router, planer, jointer
+A tool that shapes wood edges and cuts grooves. | Furniture, cabinets, trim | Bits are extra, in 1/4 or 1/2 inch.
+google 1841 | Tools | Sanders and grinders
+
+heat gun, glue gun, soldering iron, blow torch, torch kit, hot glue gun, soldering gun, soldering tip, soldering tip set, soldering kit, soldering station, solder tip
+A tool that blows hot air or melts glue or solder. | Paint, crafts, small repairs | It gets very hot. Tool only means no battery.
+google 1220 | Tools | Sanders and grinders
+
+nailer, brad nailer, framing nailer, finish nailer, roofing nailer, pin nailer, nail gun, staple gun, stapler, narrow crown stapler, crown stapler
+A tool that drives nails or staples in one push. | Trim, roofs, floors, framing | Brad for trim, framing for walls. Check if it needs an air compressor.
+google 1206 | Tools | Nailers and air tools
+
+air compressor, pancake air compressor, inflator, tire inflator, vibration pad, tank pad, gas engine air compressor, electric air compressor
+A pump that fills tires or powers air tools. | Tires, nail guns | CFM decides which tools it can run.
+google 2015 | Tools | Nailers and air tools
+
+air tool, air hammer, air hose, air ratchet, air fitting, blow gun, air tool kit, air coupler, air plug, air regulator, air filter regulator, blowgun, blowgun extension, quick connect kit, industrial quick connect, industrial plug, i/m plug, plug kit, air line kit, inflator gauge, desiccant dryer, air dryer, npt regulator, tire gauge, air chuck, spray gun
+A tool, hose or fitting that runs on air. | Garages, shops | It needs a compressor with enough CFM.
+google 1167 | Tools | Nailers and air tools
+
+tool battery, battery, battery pack, battery charger, charger and battery, starter kit, lithium-ion battery, battery starter kit, battery and charger, rapid charger, battery and charger kit, battery inverter power station, portable battery inverter, battery power supply, hyper charger, super charger, power supply, battery module, power pod
+A battery or charger for cordless tools. | Longer jobs, a worn battery | It only fits its own brand and voltage. More Ah runs longer.
+google 6295 | Tools | Batteries and chargers
+
+screwdriver, screwdriver set, nut driver set, hex key set, hex key, multi-bit screwdriver, screw driver, safety screw driver, precision screwdriver set, screw extractor
+A hand tool for screws. | Small repairs, every drawer | A multi-bit one covers most jobs.
+google 1203 | Tools | Hand tools
+
+wrench, wrench set, adjustable wrench, pipe wrench, combination wrench, torque wrench, basin wrench, strap wrench
+A tool that grips and turns nuts, bolts or pipes. | Plumbing, bikes, furniture | Check if it is inch or metric.
+google 1632 | Tools | Hand tools
+
+socket set, mechanics tool set, socket, ratchet set, mechanics tool kit, socket adapter
+Sockets and a ratchet that turn bolts fast. | Cars, bikes, furniture | Look for both inch and metric. More pieces often means more tiny bits.
+google 6965 | Tools | Hand tools
+
+pliers, plier set, wire stripper, wire cutter, bolt cutter, tubing cutter, pipe cutter, tin snips, crimper, crimping tool, cable cutter, fish tape, crimp tool, expansion tool, pex expansion tool, pex crimp tool, pex tool, cinch tool, wire puller, cable stripper, riveter, rivet tool, rivet, rivets, rebar cutter, swaging tool, punchdown tool, desoldering wick, multi pick
+A hand tool that grips, bends or cuts. | Wire, pipe, stuck parts | Check the biggest size it cuts.
+google 1958 | Tools | Hand tools
+
+hammer, claw hammer, sledge hammer, mallet, pry bar, axe, hatchet, maul, splitting maul, nail puller, chisel, chisel set, framing hammer, demolition bar, chisel retainer spring
+A tool for hitting, prying or splitting. | Pictures, framing, firewood | 16 ounces is good at home, heavier for framing.
+google 1186 | Tools | Hand tools
+
+hand saw, handsaw, hack saw, hacksaw, bow saw, folding saw, jab saw, circle cutter
+A saw you push by hand. | Small cuts, branches | Match the teeth to wood, metal or branches.
+google 3594 | Tools | Hand tools
+
+clamp, bar clamp, c-clamp, spring clamp, clamp set, trigger clamp, vise, pinch clamp
+A tool that holds things tight while you work or glue dries. | Woodworking, repairs | Check how wide it opens. You often need two or more.
+google 2835 | Tools | Hand tools
+
+utility knife, knife, pocket knife, folding knife, scissors, box cutter, multitool, razor blades, scraper blades
+A knife or blade for cutting boxes, carpet and drywall. | Moving, crafts, repairs | Look for one that locks and stores spare blades.
+google 2411 | Tools | Hand tools
+
+tool set, tool kit, home tool kit, hand tool set, household tool kit, multi-purpose tool, multi purpose tool
+The basic hand tools in one case. | First homes, gifts | Look at what is inside, not the piece count.
+google 4919 | Tools | Hand tools
+
+grease gun, grease cartridge, grease coupler, grease gun coupler, grease fitting
+A hand pump that pushes grease into moving parts, or the grease for it. | Mowers, trailers, tractors, cars | Check that the cartridge and the tip fit your gun.
+google 7556 | Tools | Hand tools
+
+tape measure, measuring tape, laser measure, level, torpedo level, laser level, speed square, stud finder, chalk line, chalk reel, measuring wheel, combination square, framing square
+A tool for measuring, marking or checking that work is straight. | Any project | 25 feet covers most homes.
+google 2481 | Tools | Measuring and marking
+
+voltage tester, multimeter, circuit tester, clamp meter, outlet tester
+A tool that tells you if a wire has power. | Outlets, switches | Test it on a live outlet first so you know it works.
+google 503737 | Tools | Measuring and marking
+
+permanent marker, marker, pencil, chalk, label maker, wax crayon, notebook, clipboard
+Something to write or mark with. | Boxes, wood, labels | Check it works on your surface.
+google 543608 | Tools | Measuring and marking
+
+workbench, workbench cabinet, sawhorse, work table, garage cabinet, saw horse, saw horses, saw horse and jobsite table, jobsite table, folding workbench, work top, worktop, router table
+A strong table or stand for working with tools. | Garages, hobbies | Check the weight it holds and the height.
+google 3919 | Tools | Tool storage
+
+tool box, toolbox, tool chest, tool bag, tool cabinet, tool storage, truck box, tool organizer, tool belt, tool pouch, pouch, tool rig, belt pouch, utility pouch, storage chest, jobsite box, job site box, tool holder, rack tool holder, tool rack, battery rack, slatwall accessories, tool crate, tool backpack, packout crate, packout, tool tray, tool tote, bit holder, tool lanyard, tool apron, belt clip, drawer box, deep drawer box, tool cart, modular tool cart, tool station, low-profile crate, tool work apron, work apron, holster, universal rugged holster, work belt, screwdriver holder, roll holder, mobile workstation, dolly base, rolling base, tool clip
+A box, bag or chest that carries or stores tools. | Garages, trucks, keeping tools together | Empty unless the name says tools are included.
+google 3980 | Tools | Tool storage
+
+ladder, step ladder, extension ladder, multi-position ladder, stepladder, attic ladder, ladder accessory, scaffold, scaffolding, step stool, work platform, work plank, scaffold platform, extension plank, telescoping plank, pump jack system, pump jack, leveling jack, scaffolding frame, scaffold guardrail
+A ladder, step stool or part for one. | Bulbs, gutters, painting | Check height and weight rating. Fiberglass is safer near power.
+google 6928 | Tools | Ladders
+
+work gloves, gloves, disposable gloves, garden gloves, welding gloves, nitrile gloves, gardening gloves, leather gloves, winter gloves, glove, push gloves, hearing protector, safety helmet, vented safety helmet, bump cap, organic vapor cartridge, performance cartridge organic vapor, padded suspender, glove clip holder
+Gloves that protect your hands. | Yards, moving, cleaning | Check the size, and what they protect from: cuts, cold or chemicals.
+google 2047 | Tools | Gloves and work gear
+
+safety glasses, safety goggles, hard hat, ear plugs, respirator, dust mask, hearing protection, safety vest, knee pads, ear muffs, face shield, welding helmet, respirator cartridge, foam earplugs, earplugs, disposable earplugs, helmet lens, brazing glass, flip lens brazing glass
+Gear that protects eyes, ears, lungs or head. | Cutting, sanding, mowing | Dust needs an N95 mask. Fumes need a cartridge respirator.
+google 2227 | Tools | Gloves and work gear
+
+work wear, hoodie, work pants, work boots, rain suit, shirt, t-shirt, heated jacket, socks, hat, coveralls, heated vest, vest, work jacket, rain jacket, softshell jacket, rubber boots, rain boots
+Clothes and boots made for hard work. | Job sites, cold days | Check the size chart, since work sizes run differently.
+google 2306 | Tools | Gloves and work gear
+
+cutting torch, plasma cutter, plasma cutting torch, welding torch, welder, mig welder, stick welder, welding wire, welding rod, welding cart, welding rods, welding electrodes, electrodes, contact tips, welding tips, brazing rod, torch tip, torch handle, propane torch, mapp torch, mapp kit, spark torch, torch cylinder, hand torch, hand torch kit, flux-cored wire, mig wire, wire nozzle, nozzle for magnum, welding helmet lens, cylinder cap, welding blanket, welding magnet, chipping hammer, regulator acetylene, spark lighter, striker, gas nozzle, tig torch, multi-process welder, welding nozzle, flux-cored welding nozzle, mig replacement nozzle, stick electrode, electrode, burner tip, power burner tip, soot stopper grenade
+Gear that cuts or joins metal with heat. | Metal work, repairs | Match the wire, rod or tip to your machine. Cover your eyes, face and hands.
+google 1238 | Tools | Welding and torches
+
+shop vacuum, wet/dry vacuum, wet dry vac, shop vac, vacuum attachment, vacuum filter, vacuum hose, wet/dry vac, vacuum bags, dust extractor, wet/dry shop vacuum, utility nozzle, claw utility nozzle, crevice tool, reach crevice tool, zip vac, dust bag, paper dust bag
+A tough vacuum for wet or dry messes, or a part for one. | Garages, floods, sawdust | Take the paper filter out for water. Match hose size.
+google 619 | Tools | Shop vacuums
+
+work light, shop light, jobsite light, utility light, task light, stick light, site light, compact site light, search light, tripod light, tripod stand light, project light, tower light, compact tower light kit, led light with built-in charger, packout led light
+A bright light you can carry to the job. | Garages, repairs, power outages | See if the battery is included. More lumens is brighter.
+google 5592 | Tools | Flashlights
+
+flashlight, headlamp, spotlight
+A light for your hand or your head. | Power outages, camping, the car | Check battery type, and brightness in lumens.
+google 543689 | Tools | Flashlights
+
+lawn mower, self-propelled lawn mower, push mower, riding mower, mower, walk behind mower, lawn tractor, robotic mower
+A machine that cuts grass. | Small or large yards | Battery is quiet and easy. Check if the battery and charger come with it.
+google 694 | Outdoor power | Mowers
+
+lawn mower part, mower blade, mower blades, mower belt, mower bag, deck belt, mower wheel, lawn mower wheel, drive belt, bagger, spindle assembly, lawn tractor accessory, lawn roller, tow-behind, gas cap, inner tube tire, mower blade kit, high lift blade, mulching blade, plastic wheel, replacement wheel, lawn mower tire, tractor tire, lawn sweeper, snow thrower attachment, mower cover, tractor cover, mower blade set, deck wheel, lawn tractor cover, tractor protection cover, protection cover, tractor key, recoil replacement cord kit, starter handle, snow cab attachment, air filter/pre-filter, volt solenoid, chute extension, dethatching blade
+Blades, belts, wheels and add-ons for a mower. | Dull or uneven cuts | Match your mower’s model number, found on the deck or under the seat.
+google 4566 | Outdoor power | Mowers
+
+string trimmer, trimmer, brush cutter, weed trimmer, edger attachment, extension attachment, cultivator attachment, bladed head, line and bladed head
+A tool with a spinning line that cuts grass a mower can’t reach. | Fences, trees, edges | Tool only means no battery.
+google 1223 | Outdoor power | Trimmers and edgers
+
+trimmer line, trimmer head, trimmer spool, replacement spool, trimmer attachment, trimmer replacement line, string head, bump feed string head, bump knob, spool, line and spool, fixed line head, trimmer line spool, trimmer cap, pivoting head, twisted line, nylon line, replacement nylon line
+New line, spool or head for a string trimmer. | Refilling a trimmer | Match the line thickness your trimmer takes.
+google 7169 | Outdoor power | Trimmers and edgers
+
+lawn edger, stick edger, edger, edger blade
+A tool that cuts a clean line along a sidewalk. | Driveways, walkways | Check if it needs a battery or a power head.
+google 2218 | Outdoor power | Trimmers and edgers
+
+hedge trimmer, pole hedge trimmer, shrub trimmer, hedge trimmer attachment, shear shrubber, brushless shear shrubber
+Long blades that shape bushes. | Hedges, shrubs | Check blade length and if the battery is included.
+google 3120 | Outdoor power | Trimmers and edgers
+
+chainsaw, chain saw, cordless chainsaw, gas chainsaw, electric chainsaw
+A powered saw for logs and branches. | Fallen trees, firewood | A longer bar cuts bigger wood. Wear eye, ear and leg protection.
+google 3610 | Outdoor power | Chainsaws
+
+chainsaw chain, saw chain, chainsaw bar, bar and chain oil
+The chain, bar or oil for a chainsaw. | Dull or stretched chains | Match length, pitch, gauge and number of links, printed on the bar.
+google 4646 | Outdoor power | Chainsaws
+
+pole saw, pole saw attachment
+A small saw on a long pole. | High branches without a ladder | Stay well away from power lines.
+google 3610 | Outdoor power | Chainsaws
+
+log splitter, wood chipper, chipper shredder
+A machine that splits logs or grinds branches. | Firewood, storm cleanup | Tons of force tells you how thick a log it can split.
+google 7030 | Outdoor power | Chainsaws
+
+leaf blower, blower, backpack blower, blower attachment, leaf vacuum, handheld blower, leaf vacuum/mulcher, vacuum/mulcher
+A tool that blows leaves and grass. | Fall leaves, driveways, gutters | CFM is how much air it moves. Tool only means no battery.
+google 3340 | Outdoor power | Blowers
+
+snow blower, snow thrower, snow broom, ice melt, ice scraper, roof rake
+A machine or tool that clears snow and ice. | Driveways, sidewalks | Single stage for light snow, two stage for deep snow.
+google 1541 | Outdoor power | Snow and ice
+
+pressure washer, electric pressure washer, gas pressure washer, power washer
+A machine that cleans with a strong jet of water. | Siding, decks, driveways | PSI is force, GPM is speed. Too strong can damage wood.
+google 1226 | Outdoor power | Pressure washers
+
+pressure washer accessory, surface cleaner, pressure washer hose, pressure washer nozzle, pressure washer gun, foam cannon
+Hoses, nozzles and cleaners for a pressure washer. | Big flat areas, washing cars | Match your washer’s PSI and hose connection.
+google 6328 | Outdoor power | Pressure washers
+
+tiller, cultivator, garden tiller, aerator machine, lawn aerator, dethatcher, scarifier, spike aerator, earth auger, auger powerhead
+A machine that loosens soil or pokes holes in a lawn. | New beds, packed soil | Check the width, and call 811 before you dig deep.
+google 2204 | Outdoor power | Tillers
+
+generator, inverter generator, portable generator, generator cord, power station, portable power station, generator adapter, generator cover, solar panel, solar generator, power inverter generator, generator wheel kit
+A machine that makes or stores power. | Power outages, camping, job sites | Run gas ones outside, far from windows. Add up the watts you need.
+google 1218 | Outdoor power | Generators
+
+gas can, fuel can, kerosene can
+A can made for storing fuel. | Mowers, generators | Red is for gas, yellow for diesel, blue for kerosene.
+google 502975 | Outdoor power | Gas cans
+
+planter, plant pot, flower pot, resin planter, ceramic planter, window box, pot, deck planter, plastic planter, self-watering planter, urn, decorative pot
+A pot or box to grow plants in. | Porches, windows, herbs | Look for drain holes, and measure the plant’s pot.
+google 721 | Garden | Pots and planters
+
+planter saucer, plant saucer, saucer, plant caddy, plant stand, plant hanger, plant caddies, planter feet, pot feet, planter caddy
+A tray, stand or holder for a pot. | Saving floors from water | Get it a bit wider than the bottom of the pot.
+google 721 | Garden | Pots and planters
+
+hanging basket, coco liner, basket liner, hanging planter, fiber liner, coconut fiber liner, coconut liner, shepherd hook, plant hook, plant bracket
+A basket for plants that hang, or its liner. | Porches, balconies | Wet soil is heavy. Use a hook that can take it.
+google 721 | Garden | Pots and planters
+
+raised garden bed, raised bed, planter box, garden bed, elevated planter, raised garden box
+A frame that holds soil above the ground. | Vegetables, bad soil, sore backs | Work out the soil you need. It often costs more than the bed.
+google 721 | Garden | Raised beds and edging
+
+trellis, garden trellis, plant support, tomato cage, garden stake, arbor, obelisk, plant stake, plant tie, plant cage, tower plant cage
+A frame or stake that holds plants up. | Tomatoes, roses, climbing plants | Push the legs in deep before the plant gets heavy.
+google 499894 | Garden | Raised beds and edging
+
+landscape edging, lawn edging, edging, garden edging, tree ring, edging stake, splicing stake, corner stake, edging spike, ground stake, edgestone, concrete edgestone, steel edging, edging dig free, tree guard
+A border that keeps grass and mulch apart. | Beds, paths, around trees | Measure the full run, and check that stakes are included.
+google 2962 | Garden | Raised beds and edging
+
+landscape fabric, weed barrier, garden netting, erosion control, landscape staples, burlap, netting
+Cloth or netting that blocks weeds or protects plants. | Under rock or mulch, vegetables | Overlap the edges, and use enough pins.
+google 6381 | Garden | Raised beds and edging
+
+lawn fertilizer, fertilizer, lawn food, turf builder, winterizer, dry lawn fertilizer, gypsum, pelletized gypsum, gypsum soil repair, soil amendment, lime, pelletized lime, garden lime, soil acidifier, soil conditioner, iron supplement, lawn granules, moss killer, sulphate soil amendment, soil repair, extended release 16-16-16
+Food for grass. Some kinds also stop weeds. | Thin or yellow lawns | Check the season and grass type, and the square feet it covers.
+google 113 | Garden | Lawn care
+
+grass seed, lawn seed, seed mix, sun and shade mix, bermudagrass seed, grass seed mix, lawn repair, bermudagrass, tall fescue, seed blend, southern mix, patch and repair mix, shade mix, seed patch, spot repair, seed food, planting mix, northeast mix, heat-tolerant mix, southern blend, fescue mix, ryegrass mix, seed patch and repair, zoysia seed, zoysia grass seed, wild flower mix, wildflower mix, bermuda seed, clover seed, grass patch, lawn patch, centipede seed, food plot seed, sun/shade mix, midwest mix, green mixture, hummingbird mix, butterfly/hummingbird mix
+Seed to start or thicken a lawn. | Bare spots, new lawns | Match your region, and sun or shade. Keep it damp until it sprouts.
+google 2802 | Garden | Lawn care
+
+weed killer, grass killer, weed and grass killer, crabgrass killer, weed preventer, weed stop, herbicide, weed and feed, vegetation killer, weed killer concentrate, killer concentrate, weed preventer granules, weed & grass, vegetation killer granule, brush killer, crabgrass control, crabgrass preventer
+A spray or granule that kills weeds or stops them sprouting. | Driveways, lawns, garden beds | Some kill everything green. For a lawn, make sure it says safe for grass.
+google 3103 | Garden | Lawn care
+
+lawn fungus control, fungicide, disease control, plant spray, tree and shrub care, garden spray, neem oil, horticultural oil, copper fungicide, dormant spray, tree wound dressing, pruning sealer, fungus control, orchard spray, pest control, fungus and pest control
+A treatment for spots, mildew and disease on plants or grass. | Brown patches, roses, trees | Name the problem first, then match the label.
+google 691 | Garden | Lawn care
+
+plant food, liquid plant food, garden fertilizer, plant fertilizer, tomato food, rose food, planting tablets, hydroponic, organic liquid hydroponic, bloom booster, root stimulator, fish emulsion, bone meal, blood meal, plant spikes, fertilizer spikes, citrus food, shrub care, flower food, cut flower solution, flowers solution
+Food for flowers, vegetables and houseplants. | Pots, gardens, tomatoes | Follow the dose. Too much burns roots.
+google 113 | Garden | Plants and seeds
+
+vegetable or flower seeds, garden seeds, seed starter, seed starting kit, seed starting tray, seed packet
+Seeds, or a kit to start them. | Kitchen gardens, kids | Check the planting month for your area and the date on the pack.
+google 2802 | Garden | Plants and seeds
+
+live plant, shrub, flowering shrub, perennial, houseplant, succulent, tree, annual plant
+A living plant, shrub or tree. | Yards, porches, gifts | Look up your growing zone, and how much sun it wants.
+google 985 | Garden | Plants and seeds
+
+potting mix, potting soil, garden soil, soil, raised bed soil, topsoil, seed starting mix, soil mix, compost, peat moss, growing mix, garden soil mix, citrus soil, succulent soil, cactus soil, earthworm casting, worm casting, manure, manure blend
+Soil for pots or garden beds. | Containers, raised beds, seedlings | Potting mix for pots, garden soil for the ground. They are not the same.
+google 543678 | Garden | Soil, rock and mulch
+
+mulch, rubber mulch, bagged mulch, wood mulch, wood chips, pine bark, mulch cover, soil cover
+A top layer that keeps soil damp and blocks weeds. | Flower beds, trees, playgrounds | A 2 cubic foot bag covers about 8 square feet, 3 inches deep.
+google 2988 | Garden | Soil, rock and mulch
+
+landscape rock, river rock, pebbles, gravel, decorative rock, rock, lava rock, decorative stone, marble chip, basalt chip, cobble stone, cobblestone, beach pebble, granular limestone
+Decorative stone that covers bare ground. | Beds, borders, dry spots | A bag covers little. Work out how deep you want it first.
+google 2962 | Garden | Soil, rock and mulch
+
+shovel, spade, garden shovel, digging shovel, scoop shovel, trowel, post hole digger, snow shovel, garden fork, weed puller, weed puller tool, weeder cutter, mattock, steel scoop, machete, tine garden fork
+A tool for digging or moving soil and snow. | Gardens, planting, snow | A pointed blade digs. A flat one scoops.
+google 2147 | Garden | Garden tools
+
+rake, leaf rake, bow rake, garden rake, hoe, garden hoe, cultivator hand tool, garden tool set
+A hand tool for leaves or soil. | Fall cleanup, garden beds | Flexible for leaves, stiff metal for soil.
+google 3388 | Garden | Garden tools
+
+pruner, hand pruner, pruning shears, lopper, hedge shears, tree pruner, garden shears, pruning saw, bypass pruner, cordless pruner, bypass lopper, pruner shear, floral pruner
+A cutter for stems and branches. | Roses, shrubs, trees | Check the thickest branch it can cut.
+google 3841 | Garden | Garden tools
+
+wheelbarrow, garden cart, yard cart, dump cart, wheelbarrow tire, wheelbarrow wheel, wheelbarrow handle, universal wheelbarrow wheel, poly cart, hauling cart, lawn cart, inner tube
+A cart for moving heavy loads. | Soil, stone, firewood, moving | Check the weight limit, and look for tires that can’t go flat.
+google 3616 | Garden | Garden tools
+
+garden sprayer, tank sprayer, sprayer, backpack sprayer, pump sprayer, fogger/mister, battery fogger/mister
+A tank you pump to spray plants, weeds or cleaner. | Weeds, bugs, deck cleaning | Keep one for weed killer only.
+google 1967 | Garden | Garden tools
+
+spreader, broadcast spreader, seed spreader, lawn spreader
+A cart or hand tool that spreads seed, fertilizer or salt evenly. | Lawns, icy driveways | Broadcast covers fast. Drop types are neater near flower beds.
+google 3828 | Garden | Garden tools
+
+garden hose, hose, water hose, soaker hose, expandable hose, hose repair, hose end, laundry faucet adapter, hose adapter, hose connector, hose coupling, hose splitter, garden hose adapter, hose swivel, pvc swivel, fht swivel, hose shut-off, hose washer, hose quick connect, hose bibb extender, hose y, garden watering set
+A hose, or the small parts that connect one. | Watering, washing the car | Longer hoses lose pressure. 5/8 inch wide suits most yards.
+google 2313 | Garden | Watering
+
+hose reel, hose hanger, hose holder, hose cart, hose pot, hose guide, hose bracket, hose storage
+A holder that keeps a hose neat. | Side yards, garages | Check the longest hose it holds.
+google 3568 | Garden | Watering
+
+hose nozzle, spray nozzle, watering wand, water wand, garden hose nozzle
+The end you squeeze to control the spray. | Watering, washing | Metal lasts longer than plastic.
+google 4201 | Garden | Watering
+
+sprinkler, lawn sprinkler, oscillating sprinkler, sprinkler head, rotary sprinkler, spray head, rotor sprinkler, sprinkler nozzle, tripod sprinkler, gear drive sprinkler, professional sprinkler, sprinkler riser, head sprinkler, pop-up sprinkler, pattern pop-up, pop-up spray head, plastic pop-up, pattern plastic pop-up, plastic flush, pattern plastic flush, sprinkler repair, sprinkler controller, impact sprinkler, micro spray, sprinkler stream nozzle, stream nozzle, sprinkler helmet, sprinkler grass cutter
+A head or stand that waters a lawn for you. | Lawns, new grass | Match how far it throws to your yard, and use the same type in one zone.
+google 7561 | Garden | Watering
+
+drip irrigation, drip line, irrigation timer, hose timer, irrigation controller, irrigation valve, sprinkler valve, drip kit, dripper, sprinkler timer, irrigation tubing
+Tubes, valves and timers that water plants slowly at the root. | Gardens, pots, vacations | Check your hose or valve size, and if batteries are needed.
+google 3568 | Garden | Watering
+
+watering can
+A can for watering by hand. | Houseplants, porches | A full 2 gallon can weighs about 17 pounds.
+google 6318 | Garden | Watering
+
+insect killer, bug spray, ant killer, roach killer, wasp killer, insect spray, spider killer, bug killer, insect fogger, fogger, home defense, insecticide, bed bug killer, ant bait, mosquito fogger, granules, killer granules, snail killer, slug bait, roach tablets, roach bait, small roach bait, large roach bait, kills ant, roach gel, termite killer, grub killer, flea killer, bug bomb, wasp and hornet killer, ant gel, snail and slug killer, slug killer, grub stop, lanternfly killer, fire ant killer, insecticide concentrate, insecticide concentrate igrc combo pack, home barrier, insect control, mite control, disease and mite control, bug control, bag trap, fly bag trap, hornet trap, wasp trap, mosquito dunk, moth ball, moth ball packet, fruit fly trap, insect barrier
+A spray, bait or granule that kills bugs. | Ants, roaches, wasps, garden pests | Check it lists your bug, and whether it is for inside or outside. Keep kids and pets away until dry.
+google 2869 | Garden | Pest control
+
+insect repellent, mosquito repellent, insect repellent spray, repellent, animal repellent, mosquito repeller, repellent granules, animal repellent granules, deer repellent, skunk repellent, rodent repellent spray, wasp repellent, tick repellent, bird repellent, bird spikes, mosquito beater, hog repellent, mouse repellent, mouse repellent stick, repellent granular
+Something that keeps bugs or animals away. | Yards, camping, patios | Check which pest it lists and how many hours it lasts.
+google 512 | Garden | Pest control
+
+bug zapper, insect trap, fly trap, fly swatter, mosquito trap, insect killer lamp, board traps, glue board traps, bait station, beetle trap, japanese beetle trap, mosquito lure, octenol lure, moth trap, pantry moth trap, mosquito zapper
+A trap or light that catches flying or crawling bugs. | Patios, kitchens, garages | Check the area it covers and if refills are needed.
+google 2631 | Garden | Pest control
+
+rodent trap, mouse trap, rat trap, mouse bait, rodent bait, mole trap, rat killer, mole killer, glue trap, glue traps, animal cage trap, cage trap, animal trap
+A trap or bait for mice, rats or moles. | Garages, attics, yards | Keep bait away from kids and pets. Place traps along walls.
+google 2631 | Garden | Pest control
+
+bird feeder, hummingbird feeder, bird seed, bird house, birdhouse, bird bath, birdbath, nectar, hummingbird nectar, suet, hummingbird nectar concentrate, birdbath bowl, suet nuggets, suet cake, bird food, sunflower seed, suet dough, dough value, wild bird food, seed cake, seed bell, seed block, squirrel feeder, squirrel baffle, bird seed mix, mealworms, shelled peanuts, in-shell peanuts, critter feeder, clean feeder, depot feeder, energy suet, sunflower chip, treat bell, fruit treat bell, instant nectar, ear corn, corn cob, ant guard
+Feeders, food and baths that bring birds in. | Bird watching, gifts | Match the food to the feeder. Change nectar every few days when hot.
+google 698 | Garden | Birds
+
+garden statue, garden decor, wind chime, garden flag, flag, wind spinner, outdoor fountain, fountain, wall art, wall decor, metal wall art, flag pole, decorative chips, gazing ball, garden sculpture, garden gnome, yard stake, solar stake, garden stake light, metal art, canvas wall art, canvas print, framed print, art print, picture frame, wall sculpture, vase, figurine, decorative bowl, decorative tray, wall tapestry, table runner, wall clock art, decorative object, planter statue, flagpole kit, flag kit, american flag, flag set, rain gauge, thermometer garden, decorative stone statue
+Decoration for a yard or wall. | Gardens, porches, gifts | Check the size in inches. Photos can make things look bigger.
+google 11 | Garden | Yard decor and mailboxes
+
+mailbox, mailbox post, house number, address plaque, house numbers, address sign, sign, no trespassing sign, letter, post mount mailbox, wall mount mailbox, mailbox flag, mailbox letters, mailbox number, vinyl letter, vinyl numbers, sticker, decal, yard sign, sign kit, parcel box, package box, reflective letter, reflective number
+A mailbox, or house numbers and signs. | New homes, faded numbers | The post office has height rules for curb boxes.
+google 706 | Garden | Yard decor and mailboxes
+
+pond supplies, pond liner, pond water clarifier, pond algaecide, pond filter, hdpe liner, pond skins, pond net, pond fountain, aquatic plant basket, pond plant basket, pond light, fountain nozzle kit, fountain nozzle, spillway, water course cascade, pond blue, pond cleaner tab, pond cleaner, landscape led light, floating lily
+Liner, filters and treatments for a pond. | Garden ponds, fish | Check it is safe for fish and plants.
+google 702 | Garden | Ponds
+
+patio chair, outdoor chair, adirondack chair, lounge chair, rocking chair, outdoor dining chair, beach chair, folding chair, camp chair, outdoor lounge chair, patio dining chair, chaise lounge, outdoor rocking chair, stool, bar stool, garden stool, hammock, porch swing, lawn chair, camping chair, backpack chair, zero gravity chair, stack chair, swivel chair, egg chair, glider, rocker
+A seat for outside. | Patios, pools, porches | Check if it is one chair or a set, and how the cushions are cleaned.
+google 6828 | Patio and grills | Patio furniture
+
+patio table, outdoor table, bistro table, side table, outdoor side table, patio dining table, outdoor coffee table, folding table, picnic table, umbrella side table, fold-in-half table, half table, resin folding table, outdoor bar, patio bar
+A table for outside. | Meals outside, drinks by a chair | Look for an umbrella hole if you need one, and measure your space.
+google 2684 | Patio and grills | Patio furniture
+
+patio furniture set, patio set, conversation set, patio conversation set, patio dining set, bistro set, outdoor sectional, outdoor sofa, patio bistro set, outdoor loveseat, outdoor couch, loveseat patio, outdoor chaise, patio loveseat, patio sofa, patio ottoman, patio sectional, outdoor loveseat with cushion, chat set, dining set outdoor, outdoor seating set, seating set, wicker seating set, counter set
+Outdoor chairs or sofas with a matching table. | Patios, decks | Measure first and leave 3 feet to walk around it. Expect to put it together.
+google 6367 | Patio and grills | Patio furniture
+
+outdoor bench, garden bench, bench, storage bench
+A long seat for two or more. | Porches, gardens, entryways | Check the weight limit and material.
+google 5044 | Patio and grills | Patio furniture
+
+outdoor cushion, chair cushion, seat cushion, cushion, bench cushion, chaise cushion, outdoor pillow, seat pad, replacement cushion, outdoor seat cushion
+A pad that makes a hard seat soft. | Tired patio chairs | Measure the seat width and depth. Bring them in when it rains.
+google 4453 | Patio and grills | Patio furniture
+
+gas grill, grill, propane grill, natural gas grill, flat top grill, griddle, outdoor griddle, electric grill, crawfish boiler, outdoor cooker, turkey fryer, burner stand, propane burner, outdoor stove, camp stove, tabletop grill, portable grill, charcoal grill combo, gas and charcoal grill
+A grill or griddle that lights fast and heats evenly. | Weeknight cooking, parties | Propane tanks are extra. Natural gas needs a line at your house.
+google 2985 | Patio and grills | Grills
+
+charcoal grill, kettle grill, kamado grill
+A grill that burns charcoal for a smoky taste. | Weekends, camping | It takes about 20 minutes to get hot. Fuel is extra.
+google 2985 | Patio and grills | Grills
+
+smoker, pellet grill, electric smoker, vertical smoker, wood pellet grill
+A cooker that uses low heat and smoke. | Ribs, brisket, parties | Pellet ones hold heat for you but need an outlet.
+google 687 | Patio and grills | Grills
+
+pizza oven, outdoor pizza oven
+A small oven that gets hot enough for real pizza. | Back yards, parties | Check the fuel, and the biggest pizza it fits.
+google 2985 | Patio and grills | Grills
+
+grill cover, griddle cover, smoker cover, bbq cover, griddle hood, grill hood, fire pit grill cover
+A cover that keeps rain and sun off a grill. | Any grill left outside | Measure width, depth and height with the shelves up.
+google 3855 | Patio and grills | Grill tools and fuel
+
+grill part, grill grates, grill burner, grill grate, propane regulator, grill replacement part, grill mat, grease tray, grease cup, smoker box, grill rotisserie, rotisserie kit, grill shelf, natural gas conversion kit, gas conversion kit, heat plate, grill hose, regulator hose, propane hose, grill griddle, griddle plate, cooking grate, warming rack, drip tray, drip tray liners, grease bucket liner, grill igniter, h-burner, burner tube
+Grates, burners and trays that wear out. | Bringing an old grill back | Look for your grill’s model number, usually inside the door.
+google 3684 | Patio and grills | Grill tools and fuel
+
+grill tool set, grill tools, grill accessory, meat thermometer, grilling tool, chicken roaster, grill basket, pizza stone, pizza peel, griddle kit, burger press, grill rack, turning peel, peel, fryer thermometer, bbq thermometer, grill light, rib rack, skewers, grill cleaner, grill brick, burger kit, cooking kit
+Tools and extras for cooking on a grill. | Gifts, pizza, kabobs | Check it fits your grill’s size.
+google 3684 | Patio and grills | Grill tools and fuel
+
+charcoal, wood pellets, bbq pellets, smoking chips, wood chunks, lighter fluid, fire starter, grilling pellets, smoking wood chips, charcoal briquettes, firewood, fire log, grilling briquettes, briquettes, lump charcoal, smoking pellets, fire logs, firestarter, hardwood pellets, fire starters, wood chips smoking, charcoal briquet, briquet, firestarter cube, firelighter, utility lighter
+Charcoal, pellets or wood that burns for heat and flavor. | Grills, smokers, fires | Pellets are only for pellet grills. Keep the bag dry.
+google 5694 | Patio and grills | Grill tools and fuel
+
+propane tank, propane cylinder, torch fuel, propane, gas cylinder, propane gas cylinder, camping gas, butane, butane fuel, tank adapter
+Fuel for grills, torches or heaters. | Grilling, camping, repairs | Check if the tank comes full or empty. Never keep it indoors.
+google 543577 | Patio and grills | Grill tools and fuel
+
+fire pit, gas fire pit, fire pit table, fire bowl, wood burning fire pit, fire pit cover, fire glass, smokeless fire pit, fire column, fire ring, wood fire ring, firelog, outdoor firelog, chiminea
+A bowl or table that holds a fire outside. | Cool nights, marshmallows | Check your town’s rules, and keep it 10 feet or more from the house.
+google 2918 | Patio and grills | Fire pits and torches
+
+torch, garden torch, tiki torch, tabletop torch, outdoor torch, torch wick, replacement torch wick, coated torch, metal torch, large flame torch, table torch
+A tall light with a flame for outside. | Patios, parties | Fuel is usually extra. Keep it clear of branches.
+google 7399 | Patio and grills | Fire pits and torches
+
+patio umbrella, umbrella, market umbrella, cantilever umbrella, umbrella base, umbrella stand, umbrella cover, beach umbrella, market crank umbrella
+A big umbrella for shade. | Tables, pools | The base is often extra. Close it on windy days.
+google 719 | Patio and grills | Umbrellas and shade
+
+gazebo, pergola, canopy, shade sail, sun shade, awning, pop-up canopy, retractable awning, outdoor shade, canopy connector, tent canopy connector, canopy tent, instant canopy, pop up canopy, canopy top, tent, canopy pop, fixed-leg canopy
+A roof or shade for the yard. | Patios, parties, hot decks | It must be anchored. Check wind limits and town rules.
+google 716 | Patio and grills | Umbrellas and shade
+
+storage shed, shed, metal shed, resin shed, greenhouse, shed kit, carport, storage building, shed accessory
+A small building for tools and bikes. | Full garages, yards | It needs a level base. Many towns want a permit.
+google 720 | Patio and grills | Sheds and deck boxes
+
+deck box, outdoor storage box, outdoor storage cabinet, patio cover, furniture cover, outdoor furniture cover, patio furniture cover
+A box for outdoor storage, or a cover for furniture. | Cushions, toys, winter | Measure the furniture first. Not every box keeps out all water.
+google 7310 | Patio and grills | Sheds and deck boxes
+
+pool chemical, pool shock, chlorine tablets, pool algaecide, algaecide, clarifier, pool clarifier, chlorinating tablets, pool water balancer, spa chemical, pool stabilizer, chlorinating shock, test strips, pool test kit, mineral supplement, ph down, ph up, pool balancer, ph balancer, maxblue, chlorinating maxblue, shock, pool salt, alkalinity, alkalinity increaser, calcium hardness, calcium hardness increaser, water clarifier, chlorine, chlorinating granules, pool closing kit, metal remover, phosphate remover, algicide, chlorinating liquid, chlorinating tablet, chlorine stabilizer, alkalinity stabilizer, clarifier stabilizer, stabilizer balancer, brominating tab, flocculant, chlorine remover, filter powder
+Treatment that keeps pool or spa water clear and safe. | Green or cloudy water | Test first, then dose by gallons. Never mix chemicals.
+google 3017 | Patio and grills | Pool and spa
+
+pool supplies, pool float, pool cover, pool filter, pool ladder, pool skimmer, pool vacuum, above ground pool, pool, pool brush, pool hose, pool liner, pool filter cartridge, pool pump, hot tub, pool seat, pool lounge, floating pool lounge, pool mat, pool thermometer, pool skimmer net, pool pole, pool pump cover, pool light, shark thermometer, surfin' shark thermometer
+Gear and parts for a pool. | Opening, cleaning, closing | Match your pool’s shape, size or pump model.
+google 2832 | Patio and grills | Pool and spa
+
+sauna, cold plunge, massage chair
+Heat, cold or massage at home. | Sore muscles, relaxing | Check the power it needs, and measure your space.
+google 3992 | Patio and grills | Pool and spa
+
+cooler, ice chest, drink cooler, beverage tub, sport drink cooler
+A box that keeps food and drinks cold. | Beach, tailgates, camping | Check how many quarts it holds and how heavy it is empty.
+google 1017 | Patio and grills | Coolers
+
+refrigerator, top freezer refrigerator, french door refrigerator, mini fridge, beverage cooler, wine cooler, compact refrigerator, side by side refrigerator, refrigerator part, ice maker, freezer/refrigerator, upright freezer/refrigerator
+A fridge, cooler or ice maker. | Kitchens, garages, offices | Measure the space and every door on the way in.
+google 686 | Appliances | Kitchen appliances
+
+freezer, chest freezer, upright freezer
+Extra frozen storage. | Buying in bulk, hunters, big families | Check it is made for a garage if it goes in one.
+google 681 | Appliances | Kitchen appliances
+
+stove or oven, range, electric range, gas range, oven, wall oven, cooktop, gas cooktop, induction range, induction cooktop, range cord, electric cooktop
+A range, oven or cooktop. | Replacing an old stove | Know if you have gas or electric. 30 inches wide is standard. Cords are often extra.
+google 685 | Appliances | Kitchen appliances
+
+microwave, over-the-range microwave, countertop microwave, over the range microwave, microwave oven
+An oven for fast reheating. | Kitchens, dorms, offices | Over the range ones need mounting and a vent plan.
+google 753 | Appliances | Kitchen appliances
+
+dishwasher, built-in dishwasher, portable dishwasher, dishwasher connector
+A machine that washes dishes. | Busy kitchens | 24 inches is standard. Ask about install and haul away.
+google 680 | Appliances | Kitchen appliances
+
+range hood, vent hood, hood, wall mount range hood, range filter, range hood filter, grease filter, grease filters, hood insert, hood filter, hood liner, charcoal filter, powerpack insert, range hood insert
+A fan over the stove that catches smoke and grease. | Kitchens where you fry a lot | Match your stove width, and decide if it vents outside.
+google 684 | Appliances | Kitchen appliances
+
+oven cleaner, drip bowl, drip pan, oven liner, range accessory, burner cover
+Cleaner, pans or covers for a stove. | Greasy ovens, worn drip pans | Not for self-cleaning ovens unless it says so.
+google 4978 | Appliances | Kitchen appliances
+
+coffee maker, espresso machine, kettle, electric kettle, coffee grinder
+A machine for coffee, espresso or hot water. | Mornings, offices | Check if it takes pods or ground coffee.
+google 736 | Appliances | Small appliances
+
+small kitchen appliance, air fryer, toaster oven, toaster, blender, slow cooker, pressure cooker, food processor, hand mixer, stand mixer, waffle maker, rice cooker, hot plate, juicer, air fryer oven, smash burger press
+A plug-in helper for cooking. | Quick meals, small kitchens | Measure your counter, and check which parts go in the dishwasher.
+google 730 | Appliances | Small appliances
+
+washer or dryer, washing machine, dryer, electric dryer, gas dryer, front load washer, top load washer, washer dryer combo, dryer cord, washing machine hose, laundry pedestal, dryer belt, dryer installation kit, washing machine fill hose, machine fill hose
+Laundry machines and the parts they need. | New homes, worn machines | Dryers are gas or electric. Measure the space, doors and stairs.
+google 2706 | Appliances | Washers and dryers
+
+vacuum cleaner, vacuum, stick vacuum, robot vacuum, upright vacuum, handheld vacuum, cordless vacuum, carpet cleaner machine, steam mop, steam cleaner
+A machine that cleans floors and carpet. | Homes with pets, stairs | Check run time if it is cordless, and what new filters cost.
+google 619 | Appliances | Vacuums
+
+kitchen faucet, pull-down kitchen faucet, pull down kitchen faucet, bar faucet, side spray, kitchen side spray, faucet installation kit
+A tall faucet for the kitchen, often with a sprayer that pulls down. | Filling pots, rinsing dishes | Check the height under your cabinets and the number of holes.
+google 2032 | Kitchen | Kitchen faucets
+
+kitchen sink, undermount kitchen sink, drop-in kitchen sink, workstation sink, workstation kitchen sink, farmhouse sink, sink, suction sink center, sink center, sink mat, under sink mat
+A sink for the kitchen. | Remodels, replacing a worn sink | Measure the cabinet underneath, not only the hole. Count the faucet holes.
+google 2757 | Kitchen | Sinks and disposals
+
+garbage disposal, disposal flange, disposer
+A grinder under the sink that chews up food scraps. | Busy kitchens | Half horsepower for small homes, 3/4 or more for families. Check if a cord is included.
+google 610 | Kitchen | Sinks and disposals
+
+utility sink, laundry sink, laundry tub
+A deep sink for messy jobs. | Laundry rooms, garages, muddy boots | Check if the faucet and drain are included.
+google 2757 | Kitchen | Sinks and disposals
+
+kitchen cabinet, base cabinet, wall cabinet, wall kitchen cabinet, base kitchen cabinet, cabinet, sink base cabinet, pantry cabinet, shaker cabinet, cabinet end panel, cabinet accessory, shaker assembled kitchen cabinet, toe kick, end panel, cabinet filler, filler strip, dishwasher end panel, drawer kit, shaker drawer kit, drawer front, cabinet door, roll-out tray, pull-out shelf, pull out shelf, lazy susan, cabinet box, refrigerator panel, corner cabinet, vanity base cabinet, cabinet molding, cabinet shelf, spice rack
+A cabinet, or a finishing panel for one. | Kitchens, laundry rooms, garages | Ready to assemble costs less but you build it. Match the color line exactly.
+google 6934 | Kitchen | Cabinets and counters
+
+countertop, laminate countertop, butcher block countertop, butcher block, side splash, sidesplash, backsplash panel, endsplash kit, end splash kit, endsplash
+A work surface for the kitchen or laundry room. | Kitchens, islands, desks | Measure depth and length, and plan the sink cutout.
+google 2729 | Kitchen | Cabinets and counters
+
+cookware, cookware set, frying pan, skillet, dutch oven, saucepan, bakeware, baking sheet, stock pot, casserole dish, baking dish, dish set
+Pots and pans. | First kitchens, gifts | Check if it works on induction. Lids can count as pieces.
+google 654 | Kitchen | Cooking and dishes
+
+kitchen utensils, knife set, cutting board, dish rack, food storage container, food storage, dinnerware set, tumbler, water bottle, drinkware, can opener, dinnerware, spray bottle, food container, ice cube tray, scoop, aluminum scoop, storage jar, mason jar, straw, cup, plate, bowl, mixing bowl, measuring cup, serving tray, party platter, coaster, bottle opener, cap catcher, produce keeper refill, oven cover
+Tools, dishes and containers for the kitchen. | Cooking, leftovers, lunches | Check what is safe in a dishwasher or microwave.
+google 668 | Kitchen | Cooking and dishes
+
+bathroom vanity, vanity, bath vanity, single sink vanity, vanity cabinet, vanity combo, vanity set
+A bathroom cabinet that holds the sink and hides the pipes. | Remodels, extra storage | Check if the top, sink and faucet are included. Leave room for the door to open.
+google 2081 | Bath | Vanities and cabinets
+
+vanity top, bathroom vanity top, single sink vanity top, vanity countertop
+The counter that sits on a bathroom vanity, often with the sink built in. | Updating a vanity you like | Measure the cabinet and count the faucet holes.
+google 2729 | Bath | Vanities and cabinets
+
+medicine cabinet, bathroom medicine cabinet, mirror cabinet
+A bathroom mirror with shelves behind it. | Small bathrooms | Recessed needs a hole between studs. Surface mount just hangs.
+google 2418 | Bath | Vanities and cabinets
+
+bathroom faucet, single hole bathroom faucet, widespread bathroom faucet, centerset bathroom faucet, vessel faucet, faucet
+A faucet for a bathroom sink. | Drips, updating the look | Count the holes in your sink, one or three, and measure how far apart they are.
+google 2032 | Bath | Bath faucets
+
+bathroom sink, vessel sink, pedestal sink, undermount bathroom sink, bathroom vessel sink
+A sink for the bathroom. | Remodels, powder rooms | Vessel sits on top, undermount hangs below. Count the faucet holes.
+google 2886 | Bath | Bath sinks
+
+bathtub, tub, soaking tub, alcove bathtub, freestanding bathtub, tub surround, bathtub surround, tub/shower assembly, shower/tub assembly
+A tub for soaking or showering. | Remodels, families | Check which side the drain is on, and that it fits through your doors.
+google 1636 | Bath | Showers and tubs
+
+shower door, tub door, shower enclosure, frameless shower door, tub enclosure, shower/tub hardware assembly kit, tub hardware assembly kit
+A glass door that replaces a shower curtain. | Cleaner looking bathrooms | Measure the opening in three spots and check your walls are straight.
+google 1779 | Bath | Showers and tubs
+
+shower base, shower pan, shower wall, shower wall panel, shower kit, shower stall, corner shower kit
+The floor or walls of a shower, ready to install. | Replacing a tub, new showers | Match the drain location: left, right or center.
+google 4728 | Bath | Showers and tubs
+
+shower faucet, tub and shower faucet, shower trim kit, tub faucet, shower valve, tub spout, shower system, shower valve trim, valve trim, shower trim, diverter trim, transfer valve trim, shower arm, raincan shower arm
+The handle, spout and valve that run your shower or tub. | Leaks, updating the look | A trim kit only fits its own valve brand. Check what is behind the wall.
+google 2088 | Bath | Showers and tubs
+
+shower head, showerhead, handheld shower head, handheld shower, hand shower, step head, shower head shower arm, fixed shower head, dual shower head
+The part that sprays, fixed or on a hose. | Weak spray, washing kids or pets | Fits most standard pipes. Lower GPM uses less water.
+google 581 | Bath | Showers and tubs
+
+shower curtain, shower curtain rod, shower curtain liner, shower liner
+A curtain, liner or rod that keeps water in the tub. | Quick changes, rentals | Standard is 70 by 72 inches. Stall showers need a narrower one.
+google 580 | Bath | Showers and tubs
+
+shower caddy, shower basket, corner shelf caddy, bath caddy, towel tower, over-the-shower caddy
+Shelves that hold shampoo and soap within reach. | Crowded showers | See how it holds on: hanging, tension pole or suction.
+google 574 | Bath | Showers and tubs
+
+toilet, two-piece toilet, one-piece toilet, toilet bowl, toilet tank, elongated toilet, flush elongated toilet, round toilet
+A new toilet, sold whole or in parts. | Running, cracked or water-wasting toilets | Measure from the wall to the floor bolts. 12 inches is standard.
+google 1921 | Bath | Toilets and seats
+
+toilet seat, bidet seat, bidet
+A seat that bolts on to the toilet you have. | A quick bathroom refresh | Round and elongated don’t swap. Measure front to back.
+google 2691 | Bath | Toilets and seats
+
+towel bar, towel rack, towel ring, robe hook, bath hardware set, towel hook, double towel bar, towel holder, paper towel holder, towel roll holder, robe/towel hook, towel hook bath hardware accessory, bath hardware accessory
+Bars, rings and hooks that hold towels. | Bathrooms, kitchens | Screw into a stud or use anchors. Match the finish to your faucet.
+google 586 | Bath | Towel bars and holders
+
+toilet paper holder, toilet tissue holder, tp holder
+A holder for the roll, on the wall or standing. | Bathrooms | Wall ones need two small holes. Standing ones need none.
+google 584 | Bath | Towel bars and holders
+
+grab bar, bath safety bar, shower grab bar, transfer bench, shower seat, shower chair, bath seat, toilet safety rail, shower bench, shower stool, assist bar
+A strong bar to hold when getting in and out. | Older adults, kids, slippery tubs | It must screw into studs or special anchors to hold your weight.
+google 8114 | Bath | Towel bars and holders
+
+soap dispenser, soap pump, lotion dispenser, toothbrush holder, toothbrush stand, soap dish, bath accessory, bath accessory set, vanity center, bath bin, vanity tray, tumbler holder, cotton jar, bath accessories set, toothbrush cup, shower dispenser
+Bathroom counter pieces like a pump, soap dish or brush holder. | Tidy sinks | Check if it is one piece or a full set.
+google 4971 | Bath | Towel bars and holders
+
+chandelier, linear chandelier, candlestick chandelier, mini chandelier, round chandelier, wagon wheel chandelier, tiered chandelier, crystal chandelier, globe chandelier
+A hanging light with several bulbs. | Dining rooms, entryways | Hang it 30 to 36 inches over the table. Bulbs are often extra.
+google 2249 | Lighting and fans | Chandeliers and pendants
+
+pendant light, pendant, mini pendant, island pendant, foyer pendant, pendant light fixture, pendant hanging light, hanging light, warehouse pendant, cluster pendant, pendant kit, mini-pendant, mini-pendant kitchen light, pendant lighting, hanging pendant, swag light kit, swag light, convertible pendant/semi flush
+A single light on a cord or rod. | Kitchen islands, sinks, corners | Check the hanging height can be adjusted.
+google 2524 | Lighting and fans | Chandeliers and pendants
+
+flush mount light, flush mount, semi-flush mount light, semi flush mount, semi-flush mount, flush mount ceiling light, flushmount, mount ceiling light, ceiling flush mount, led flush mount, light semi-flush, light flush mount, semi flush, semi-flush
+A light that sits close to the ceiling. | Low ceilings, halls, bedrooms | Check if bulbs are included or built in.
+google 2524 | Lighting and fans | Ceiling lights
+
+ceiling light, light fixture, ceiling light fixture, island light, kitchen island light, billiard light, wraparound light, lighting fixture, ceiling medallion, luminaire, panel light, led panel light, flat panel light, high bay light, troffer, canopy kit, linear light, wrap light, vapor tight light, vapor tight, light panel, acrylic light panel, ceiling light panel, diffuser panel, high bay, linear high bay, strip fixture, led strip fixture, troffer light, flat panel, linear flat panel, striplight, led striplight, beam light kit, closet light
+A light that attaches to the ceiling. | Kitchens, halls, garages | It should fit your existing ceiling box. Turn off the breaker first.
+google 2524 | Lighting and fans | Ceiling lights
+
+recessed light, recessed lighting, can light, recessed lighting kit, canless recessed light, downlight, recessed trim, baffle retrofit, retrofit kit, retrofit light, retrofit downlight, trim kit, canless, slim light, wafer light, remodel light, gimbal, gimbal trim, recessed housing, remodel housing, new construction housing, recessed can, reflector trim, open trim, shower trim light
+A light set into the ceiling so it sits flat. | Kitchens, hallways, low ceilings | Look for canless if you have no housings. IC rated is safe near insulation.
+google 2524 | Lighting and fans | Ceiling lights
+
+track lighting, track light, track light head, track lighting kit, track lighting head, track head
+Several lights on one rail that you can aim. | Kitchens, art, long rooms | Heads and tracks must be the same type: H, J or L.
+google 6274 | Lighting and fans | Ceiling lights
+
+wall sconce, sconce, wall light, wall lamp, bath sconce, picture light, led picture light, adjustable picture light, swing arm lamp, swing arm light, sconce light stick, sconce light
+A light that mounts on the wall. | Halls, beside a bed or mirror | Some plug in. Others need wiring in the wall.
+google 6073 | Lighting and fans | Wall and vanity lights
+
+bathroom vanity light, vanity light, bath light, bath vanity light, vanity lighting
+A light bar that goes over the bathroom mirror. | Shaving, makeup, brighter bathrooms | Pick one no wider than your mirror.
+google 6073 | Lighting and fans | Wall and vanity lights
+
+outdoor wall light, outdoor wall lantern, wall lantern, porch light, outdoor sconce, lantern sconce, outdoor wall sconce, outdoor light, wall lantern sconce, barn light
+A light for the outside wall by a door or garage. | Front doors, garages, patios | Look for a wet rating. Dusk to dawn turns on by itself.
+google 6073 | Lighting and fans | Outdoor lights
+
+path light, landscape light, solar path light, pathway light, solar light, landscape spotlight, deck light, step light, landscape lighting, bollard light, landscape path light, landscape spot light, rock spot light, solar spot light, spot light, pathlight, integrated led pathlight, deck rail light, solar post top, post top
+Low lights for walkways and garden beds. | Paths, driveways, showing off plants | Solar needs sun. Low voltage needs a transformer.
+google 7400 | Lighting and fans | Outdoor lights
+
+flood light, floodlight, security light, motion sensor light, wall pack, area light, motion security light, led flood light, lamp holder, weatherproof lamp holder, security lamp holder, lampholder, wall pack light, barn light flood, outdoor spotlight, beam spotlight, led spotlight, emergency light
+A strong light that covers a wide area. | Driveways, back yards, security | Motion sensors save power. Aim it away from neighbors.
+google 1546 | Lighting and fans | Outdoor lights
+
+post light, lamp post, pier mount light, post lantern
+A light that sits on top of a post. | Driveways, front walks | Measure your post. 3 inches is common.
+google 3006 | Lighting and fans | Outdoor lights
+
+lighting transformer, transformer, landscape transformer, doorbell transformer
+A box that lowers house power to a safe level for yard lights or a doorbell. | Path lights, doorbells | Add up the watts of all your lights and leave some room.
+google 2956 | Lighting and fans | Outdoor lights
+
+table lamp, desk lamp, lamp, accent lamp, buffet lamp, lamp set, task lamp, table light, touch table light
+A lamp for a table, desk or nightstand. | Reading, bedrooms, desks | Check if the bulb and shade come with it.
+google 4636 | Lighting and fans | Lamps and shades
+
+floor lamp, torchiere, arc floor lamp
+A tall lamp that stands on its own. | Dark corners, reading chairs | Check the height, and whether the bulb is included.
+google 4636 | Lighting and fans | Lamps and shades
+
+lamp shade, lampshade, pendant shade, glass shade, light shade, drum shade, mount shade, flush mount shade, bulb shade, sconce shade, globe shade, glass globe, replacement globe, bottle adapter, lamp bottle adapter, harp, lamp harp, detachable harp, finial, lamp finial, lamp socket, replacement shade, lamp kit, light socket, socket reducer
+The cover that softens a lamp or hanging light. | Broken or yellowed shades | Measure the top, bottom and height, and how it attaches.
+google 3185 | Lighting and fans | Lamps and shades
+
+night light, plug-in night light
+A small light that stays on in the dark. | Kids’ rooms, hallways, bathrooms | A sensor turns it off by day by itself.
+google 505826 | Lighting and fans | Lamps and shades
+
+lantern, candle lantern, decorative lantern
+A holder with a candle or light inside. | Tables, porches, power outages | Check if the candle or battery is included.
+google 1019 | Lighting and fans | Lamps and shades
+
+light bulb, led light bulb, led bulb, light bulbs, bulb, edison bulb, floodlight bulb, smart bulb, fluorescent tube, tube light, t8 tube, fluorescent bulb, daylight bulb, vintage edison soft white, edison soft white, replacement ballast, electronic replacement ballast, ballast
+A bulb, most now LED, which uses far less power. | Lamps, ceiling lights, outside lights | Match the base. 2700K is warm, 5000K is bright white. Check if it dims.
+google 2425 | Lighting and fans | Bulbs
+
+strip light, led strip light, tape light, rope light, led tape light
+A flexible strip of small LEDs with sticky backing. | Behind a TV, shelves, stairs | Check the length, and that the power supply is included.
+google 2608 | Lighting and fans | Strip and string lights
+
+string lights, string light, patio string lights, christmas lights, light set, bistro lights
+Small lights on a long wire. | Patios, parties, holidays | Check how many strings you can connect, and outdoor rating.
+google 2608 | Lighting and fans | Strip and string lights
+
+under cabinet light, under cabinet lighting, puck light, cabinet light
+Slim lights that go under kitchen cabinets. | Lighting a counter | Choose plug-in, wired or battery.
+google 2809 | Lighting and fans | Strip and string lights
+
+ceiling fan, ceiling fan with light, indoor ceiling fan, outdoor ceiling fan
+A fan on the ceiling, often with a light. | Bedrooms, living rooms, lower cooling bills | 52 inches suits most rooms. Outdoor spots need a damp or wet rating.
+google 1700 | Lighting and fans | Ceiling fans
+
+bed frame, bed, headboard, platform bed, mattress, bunk bed, daybed, metal bed frame, box spring, bed slats, air mattress, mattress topper, mattress pad, crib, toddler bed, folding bed, cot, adjustable base, loft bed
+A frame or mattress for a bed. | Bedrooms, guests | Match your mattress size, and see if you need a box spring.
+google 505764 | Decor and furniture | Furniture
+
+sofa, couch, sectional, sectional sofa, loveseat, recliner, futon, ottoman, accent chair, armchair, sofa bed, slipcover, sofa cover, chair, wingback chair, chaise, sleeper sofa, bean bag, pouf, foot stool, massage recliner, sectional sofa set, club chair, chair and a half
+A couch or comfortable chair. | Living rooms | Measure every door, hall and turn on the way in.
+google 460 | Decor and furniture | Furniture
+
+coffee table, end table, console table, accent table, nightstand, coffee tables, sofa table, coffee table set, nesting tables, sofa side table, bedside table, tray table, folding side table, plant table
+A low or small table. | Living rooms, beside a bed | Pick a coffee table close to your sofa seat height.
+google 1395 | Decor and furniture | Furniture
+
+dining table, dining chair, dining set, bar table, dining room set, dining chairs, kitchen island, kitchen cart, counter stool, bar stools set, counter height stool, barstool, bar stool set, bar cart, kitchen island cart, folding dining table, breakfast nook, pub table, dining bench
+A table, chairs or island for eating. | Kitchens, dining rooms | Allow 2 feet of table for each person.
+google 4355 | Decor and furniture | Furniture
+
+desk, office chair, computer desk, writing desk, filing cabinet, file cabinet, gaming chair, standing desk, office chair mat, chair mat, desk organizer, l-shaped desk, laptop stand, monitor stand, monitor arm, whiteboard, bulletin board, dry erase board
+A desk, office chair or file cabinet. | Working from home, homework | Measure your space, and plan time to build it.
+google 4191 | Decor and furniture | Furniture
+
+dresser, chest of drawers, wardrobe, armoire, storage cabinet, buffet, sideboard, accent cabinet, shoe rack, coat rack, shoe cabinet, hall tree, kitchen storage cabinet, bathroom storage cabinet, linen cabinet, linen tower, pantry, storage tower, cube organizer, chest, credenza, hutch, wine rack, wine cabinet, bar cabinet, jewelry cabinet, shoe storage, entertainment center, room divider
+Furniture that stores clothes, shoes or dishes. | Bedrooms, entryways | Anchor it to the wall so it can’t tip on a child.
+google 4195 | Decor and furniture | Furniture
+
+mirror, vanity mirror, bathroom mirror, wall mirror, framed mirror, led mirror, mirror tile, mirror tiles, makeup mirror, floor mirror, round mirror, arched mirror, mirror frame kit, mirror mounting clip
+A mirror for a wall or over a sink. | Bathrooms, entryways, brighter rooms | Keep it no wider than the vanity. Check how it hangs.
+google 595 | Decor and furniture | Mirrors, clocks and candles
+
+clock, wall clock, alarm clock, weather station, indoor thermometer, outdoor thermometer, wall thermometer, window thermometer, thermometer clock
+A clock, thermometer or small weather station. | Kitchens, patios | Check which batteries it takes.
+google 3890 | Decor and furniture | Mirrors, clocks and candles
+
+candle, citronella candle, jar candle, scented candle, reed diffuser
+A candle or scent sticks. | Relaxing, dinner, a nice smell | Burn time in hours tells you the real value.
+google 588 | Decor and furniture | Mirrors, clocks and candles
+
+throw pillow, pillow, lumbar pillow, pillow cover, decorative pillow
+A pillow for looks and comfort. | Sofas, beds, porches | Check if it is for outside, and if the cover comes off to wash.
+google 4454 | Decor and furniture | Pillows, bedding and towels
+
+bedding, comforter, sheet set, blanket, throw blanket, duvet cover, bed sheets, quilt, throw, electric blanket, pillowcase, pillow protector, mattress protector, bed skirt, heated blanket, comforter set, bed pillow, coverlet, duvet
+Sheets, blankets and covers. | New beds, cold nights | Match the size and mattress depth, and see what is in the set.
+google 569 | Decor and furniture | Pillows, bedding and towels
+
+bath towel, towel, towel set, bath mat, bath rug, hand towel, beach towel, bath towel set, washcloth
+Towels or mats for the bathroom. | Families, guests, beach | Higher GSM is thicker. Wash before first use.
+google 4077 | Decor and furniture | Pillows, bedding and towels
+
+blinds, mini blinds, vertical blinds, faux wood blinds, cordless blinds, blind, fabric shutters, louver set, darkening louver set, vertical blind louvers, vertical louver set, vertical louver
+Slats that tilt to let in light or shut for privacy. | Bedrooms, bathrooms, offices | Measure the inside of the window at the top. Cordless is safer around kids.
+google 2885 | Decor and furniture | Blinds and curtains
+
+window shade, cellular shade, roller shade, roman shade, cordless shade, solar shade, pleated shade, light filtering shade, blackout shade, exterior shade, darkening shade, roller shades, zebra shade, exterior roller shade, vertical headrail, headrail
+One piece of fabric that rolls or folds up over a window. | Sleeping in, cutting glare and heat | Light filtering still glows. Blackout is the dark one.
+google 2885 | Decor and furniture | Blinds and curtains
+
+curtain, drape, curtain panel, sheer curtain, grommet curtain
+Fabric panels that soften a window and block light. | Bedrooms, living rooms | Most are sold per panel. Go about twice as wide as the window.
+google 2882 | Decor and furniture | Blinds and curtains
+
+curtain rod, drapery rod, tension rod, curtain rod set, rod set, single rod set, double rod set, curtain bracket, curtain rings, curtain tieback, holdback, curtain rod bracket, wand, traverse rod, drapery rod set
+The pole curtains hang on. | Windows, closets, room dividers | Measure past the window on both sides. Heavy curtains need a center bracket.
+google 6257 | Decor and furniture | Blinds and curtains
+
+wallpaper, wallpaper roll, peel and stick wallpaper, wall decal, wall mural
+A printed covering for walls, pasted or peel and stick. | Accent walls, rentals, small rooms | Order every roll from the same batch, plus one extra.
+google 2334 | Decor and furniture | Wallpaper
+
+artificial plant, artificial tree, faux plant, artificial flower, artificial hedge, faux greenery, greenery panel, ivy, artificial topiary, topiary, artificial succulent, moss, preserved moss, dried flowers, artificial leaves, hedge panel, boxwood panel, greenery wall, leaf panel, jasmine leaf panel
+A plant that never needs water. | Dark rooms, porches, offices | For outside, look for UV resistant so it won’t fade.
+google 6265 | Decor and furniture | Artificial plants
+
+wall tile, subway tile, backsplash tile, peel and stick tile, backsplash, floor and wall tile, wall look tile
+Tile for walls that get wet or dirty, like a shower or behind a stove. Some of it can go on floors too. | Showers, backsplashes, laundry rooms | Buy about 10% extra for cuts, all from the same batch. For a floor, make sure the box says floor.
+google 7136 | Flooring and rugs | Wall tile
+
+bullnose tile, tile trim, tile edging trim, edging trim, quarter round tile
+The finishing piece that covers a raw tile edge, in tile or metal. | Shower edges, backsplash ends, corners | Match the thickness of your tile.
+google 7136 | Flooring and rugs | Wall tile
+
+mosaic tile, mosaic floor and wall tile, mosaic
+Small tiles already spaced on a mesh sheet, so a pattern goes up in one piece. | Backsplashes, shower floors, borders | Count sheets, not single tiles. Glass and stone need the right adhesive.
+google 7136 | Flooring and rugs | Mosaic tile
+
+floor tile, porcelain tile, ceramic tile, tile, field tile, marble tile, slate tile
+Hard tile made to be walked on. Water, mud and pets don’t hurt it. | Kitchens, bathrooms, entryways | Measure the room and add 10%. Look for a slip rating in wet rooms.
+google 2826 | Flooring and rugs | Floor tile
+
+vinyl plank flooring, luxury vinyl plank, vinyl flooring, plank flooring, vinyl sheet flooring, flooring, vinyl tile flooring, vinyl sheet, waterproof vinyl sheet, vinyl remnant, vinyl unbound remnant, unbound remnant, garage flooring roll, garage flooring
+Floor boards made of vinyl that look like wood and shrug off water. | Kitchens, basements, rentals, homes with pets | Check how many square feet are in a box, and whether it clicks together or glues down.
+google 2826 | Flooring and rugs | Vinyl, laminate and wood
+
+laminate flooring, laminate wood flooring
+Click-together boards with a printed wood look on top of a pressed wood core. | Bedrooms and living rooms on a budget | Most need a thin pad underneath. Not every one is safe for wet rooms.
+google 2826 | Flooring and rugs | Vinyl, laminate and wood
+
+hardwood flooring, engineered hardwood, engineered hardwood flooring, solid hardwood flooring, bamboo flooring
+Real wood boards, solid or in layers, that can last for decades. | Living rooms, bedrooms, raising the look of a home | Solid wood usually needs nails and a wood subfloor. Let boards sit in the room a few days first.
+google 2826 | Flooring and rugs | Vinyl, laminate and wood
+
+area rug, rug, washable rug
+A rug that covers part of a room and anchors the furniture. | Living rooms, bedrooms, dining rooms | Measure first. Front legs of the sofa should sit on it. A pad is usually extra.
+google 598 | Flooring and rugs | Area rugs
+
+rug pad, gripper pad, rug gripper, underlayment, carpet pad
+A soft layer that goes under a rug to stop it slipping, or under new flooring to quiet steps. | Loose rugs, hard floors, noise | Buy it about an inch smaller than the rug on each side.
+google 3307 | Flooring and rugs | Area rugs
+
+door mat, doormat, coir mat, coir doormat, welcome mat, layering mat, boot tray
+A rough mat that scrapes shoes before they reach your floor. | Front doors, back doors, mudrooms | Make sure the door still clears it when it opens.
+google 2675 | Flooring and rugs | Mats
+
+floor mat, commercial mat, comfort mat, anti-fatigue mat, kitchen mat, garage mat, mat
+A mat for a spot that takes a beating, or where you stand a lot. | Kitchens, garages, shops | Check the size, and whether it is for indoors, outdoors or both.
+google 598 | Flooring and rugs | Mats
+
+carpet, carpet tile, needlepunch carpet, indoor/outdoor carpet, needlepunch, texture carpet, loop carpet, pattern carpet, carpet remnant, installed carpet, carpet square, carpet cushion
+Soft flooring sold by the roll or in peel-and-stick squares. | Bedrooms, basements, stairs | Padding and installing usually cost extra.
+google 2826 | Flooring and rugs | Carpet and turf
+
+artificial grass, turf, grass rug, artificial turf, artificial grass rug, artificial grass turf, grass turf
+Fake grass that stays green with no watering or mowing. | Patios, balconies, pet areas | It gets hot in full sun. Plan for drainage if pets use it.
+google 6265 | Flooring and rugs | Carpet and turf
+
+stair tread, stair nose, stair nosing, stair riser, riser, tread cover, stair tread cover
+The part of a stair you step on, or a cover that goes over it. | Worn stairs, slippery steps | Measure the width and depth of every step. They often differ.
+google 499885 | Flooring and rugs | Stair treads and runners
+
+stair runner, utility runner, runner rug, runner
+A long narrow rug for stairs or a hallway. | Quieter stairs, hallways, saving the floor | Add up every step and riser for length, and plan a non-slip pad.
+google 598 | Flooring and rugs | Stair treads and runners
+
+floor transition strip, transition strip, t-molding, reducer, threshold, tack strip, seam binder, stair nose molding
+A strip that covers the seam where two floors meet. | Doorways, tile to wood, carpet edges | Match the height difference between the two floors.
+google 2826 | Flooring and rugs | Floor trims
+
+heated floor mat, radiant floor heating mat, floor heating mat, floor heating cable, heating cable
+A thin heater that goes under tile. | Cold bathroom floors | It needs wiring and its own thermostat. Measure around the fixtures.
+google 8522 | Flooring and rugs | Heat and protection
+
+floor protection, surface protection film, surface protection, ram board, barrier zipper, zipper door, dust barrier, barrier pole
+Paper, film or walls that keep dust and paint where you want them. | Painting, remodeling | Some tape and film can mark new floors. Test a corner.
+google 499674 | Flooring and rugs | Heat and protection
+
+interior paint, paint, wall paint, ceiling paint, paint and primer, interior paint and primer, paint sample, chalk paint, stencil
+Paint for inside walls and ceilings. | Freshening a room for little money | One gallon covers about 400 square feet, one coat. Flat hides flaws, satin wipes clean.
+google 1361 | Paint | Paint and primer
+
+exterior paint, porch and floor paint, floor paint, deck coating, exterior paint and primer
+Paint made for sun, rain and cold. | Siding, trim, fences, porch floors | Check the lowest temperature you can use it at.
+google 1361 | Paint | Paint and primer
+
+primer, interior primer, exterior primer, primer and sealer, primer sealer, primer/sealer, bonding primer, drywall primer, stain blocking primer, stain-blocking primer, spray primer, primer spray, exterior primer spray
+A first coat that helps paint stick and hides stains. | New drywall, dark colors, water stains | Match it to your surface: wall, wood, metal or masonry.
+google 2058 | Paint | Paint and primer
+
+spray paint, spray enamel, general purpose spray paint, craft paint, water-based spray, low odor water-based spray, glossifier spray, truck bed coating spray, bed coating spray, coating spray, metallic general purpose
+Paint in a can. No brush, no roller. | Metal chairs, small furniture, crafts | Use it outside or with good air. Several thin coats beat one thick one.
+google 1361 | Paint | Spray paint
+
+wood stain, interior stain, gel stain, wood finish stain, butcher block oil, butcher block conditioner, teak oil, danish oil, tung oil, linseed oil, boiled linseed oil, stain marker, touch up marker, touch-up marker, touch up kit, wood conditioner, pre-stain wood conditioner, wood preservative, log stain, wood oil
+Color that soaks into wood and lets the grain show. | Furniture, floors, trim | Test it on a scrap. Most stain needs a clear coat on top.
+google 1648 | Paint | Stains and sealers
+
+exterior wood stain, deck stain, fence stain, exterior stain, exterior stain and sealer, wood stain and sealer, stain and sealer, exterior wood stain and sealer, deck stain and sealer, stain and sealer in one, turbo stain spray, log home
+Color and weather protection for outside wood. | Decks, fences, sheds | Clear shows the most wood. Solid hides the most wear. Wood must be clean and dry.
+google 1648 | Paint | Stains and sealers
+
+polyurethane, clear finish, varnish, polycrylic, lacquer, shellac, wood finish, finishing wax, clear coat, spar urethane, urethane, wood floor restorer, floor restorer
+A clear hard coat that protects wood. | Tables, floors, trim | Water based stays clear and dries fast. Oil based turns a little amber.
+google 503738 | Paint | Stains and sealers
+
+concrete sealer, masonry waterproofer, waterproofer, concrete stain, concrete coating, sealer, driveway sealer, garage floor coating, epoxy, color chips, decorative color chips, floor coating, concrete floor coating
+A coating that colors or protects concrete, brick and stone. | Driveways, basements, garage floors | Check which surface it is for and how many days it needs to dry.
+google 503744 | Paint | Stains and sealers
+
+paint brush, paintbrush, texture brush
+A brush for edges, trim and corners a roller can’t reach. | Cutting in, trim, doors | Synthetic bristles for water based paint. An angled tip makes straight lines easier.
+google 1300 | Paint | Brushes, tape and removers
+
+paint roller, roller cover, roller frame, paint tray, paint tray liner, tray liner, roller tray, roller stand, bucket grid, tray for roller, ben tray, tray/applicator kit, applicator kit, replacement roller cover
+A roller, cover or tray that puts paint on a wall fast. | Walls, ceilings, big jobs | Short nap for smooth walls, thick nap for rough ones.
+google 1774 | Paint | Brushes, tape and removers
+
+paint sprayer, handheld paint sprayer
+A tool that sprays paint in a smooth, even coat. | Fences, cabinets, whole rooms | Covering everything else takes time. Check which paints it can handle.
+google 2465 | Paint | Brushes, tape and removers
+
+painter's tape, masking tape, masking paper, protective film, carpet protective film, peel + stick zipper
+Tape that keeps a clean line and peels off without tearing paint. | Trim, windows, stripes | Take it off before the paint is fully hard.
+google 2212 | Paint | Brushes, tape and removers
+
+paint remover, stripper, paint thinner, paint stripper, mineral spirits, adhesive remover, lacquer thinner, acetone, denatured alcohol, methyl ethyl ketone substitute, ketone substitute, turpentine, mineral spirit
+Liquid that softens old paint, glue or finish so you can scrape it off. | Refinishing furniture, cleaning brushes | Use gloves and fresh air. Keep it away from flames.
+google 503741 | Paint | Brushes, tape and removers
+
+tarp, plastic sheeting, drop cloth, plastic drop cloth, dropcloth, staining cloth, tarp clip, cotton cheesecloth, cheesecloth
+A sheet that keeps off rain, paint or dust. | Covering wood, painting, moving | The finished size runs a little smaller than the label.
+google 4988 | Paint | Brushes, tape and removers
+
+closet system, wood closet system, wire closet system, closet collection, metal closet, garment closet, adjustable closet system, hang rod, adjustable hang rod, rod endcap
+Shelves, drawers and rods that fit together inside a closet. | Bedrooms, entryways, laundry rooms | Measure the wall first, and check if rods and brackets come in the box.
+google 5714 | Storage | Closet systems
+
+wire shelf, wire shelving, closet shelf, closet system, closet organizer, closet kit, wire closet shelf, closet rod bracket, closet drawer, wall clips, shelf clips, wire shelf clips, closet clips, hang track, hang kit, long hang kit, double hang kit, u clips, shelf end cap, closet rod, closet pole, shelf support clip, closet door kit, shelving upright, standard bracket, support bracket hang track
+Open metal shelving that mounts to a wall. | Closets, pantries, laundry | Buy enough wall clips and end brackets. They are often separate.
+google 464 | Storage | Shelves and brackets
+
+shelf, floating shelf, wall shelf, decorative shelf, shelf board, corner shelf, shelf kit, shelf liner, drawer liner, shelf/drawer liner, shelving starter kit, wall shelving starter kit, shelf-black, heavy duty shelf
+A shelf for the wall, or a liner to protect one. | Small rooms, books, display | Check the weight it holds, and screw into studs.
+google 6372 | Storage | Shelves and brackets
+
+shelf bracket, shelving bracket, bracket, shelf support, angle bracket, corner brace, mending plate, l bracket, shelving hardware, shelving hardware 20-pack, vertical rail, shelf bracket-white, shelving bracket-black
+The support that holds a shelf or joins two boards. | Homemade shelves, repairs | Use one about every 16 to 24 inches, and check the load.
+google 8023 | Storage | Shelves and brackets
+
+shelving unit, storage rack, garage shelving, storage shelves, bookcase, bookshelf, freestanding shelf, rack
+Standing shelves for a garage, closet or room. | Garages, pantries, toys | Check pounds per shelf, and anchor tall ones to the wall.
+google 464 | Storage | Shelves and brackets
+
+storage bin, storage bins, storage tote, storage container, basket, storage basket, bin, tote, storage box, deep bin, medicine box, vanity catch-all, dual canister, turntable, drawer clear, stacking shelf, storage bag, file box, safe file box
+A bin, box or basket that keeps things together. | Closets, toys, seasonal stuff | Check if the lid is included and if they stack.
+google 5631 | Storage | Bins and organizers
+
+drawer organizer, organizer, parts organizer, small parts organizer, drawer unit, under sink organizer, pull out organizer, drawer track, drawer track guide, drawer guide kit, drawer track roller, drawer track backplate, drawer track guide and glide
+Trays and drawers that sort small things. | Kitchens, screws, crafts | Measure the inside of the drawer.
+google 8058 | Storage | Bins and organizers
+
+wall hook, hook, utility hook, s-hook, s hook, garage hook, picture hanger, screw hook, coat hook, adhesive hook, picture hanging strips, cup hook, hook rail, ceiling hook, hook rack, push pin, pot hanger, picture hanging kit, mirror clip, mirror clips, mirror holder, picture hangers, picture rail hook, monkey hook, hanging kit, plant hanger hook, plate hanger, peg hooks, swag hook, storage hook, wall hanger, robe hook set, bike hanger, ladder hook, hook and loop, strips, key rail, metal key rail, wall mounted hook
+A hook to hang coats, tools, pictures or plants. | Entryways, garages, pictures | Check the weight limit and what wall it is for.
+google 5707 | Storage | Hooks
+
+moving box, moving supplies, packing tape, bubble wrap, packing paper, moving blanket, moving, packing box, wardrobe box, shipping box, storage organization box
+Boxes, tape and wrap. | Moving, shipping, storage | Small boxes for books, big ones for light things.
+google 973 | Storage | Moving boxes and dollies
+
+dolly, furniture dolly, hand truck, trash can dolly, appliance dolly, moving dolly, drum dolly, platform cart, platform truck, utility cart, service cart
+A low platform or cart on wheels for moving heavy things. | Moving day, garages, yard work | Check the weight it can carry, and if the wheels suit your floor.
+google 126 | Storage | Moving boxes and dollies
+
+garage storage system, overhead garage storage, slat wall, pegboard, peg hook, garage track, bike rack, bike hook, ceiling storage rack, wall rail, wall storage kit, wall storage, garage rail, tool loop, upright extension, gear track, slatwall panel, slatwall, rail hook
+Racks, rails and hooks that get things off the floor. | Bikes, bins, tools | Screw into studs or joists, and check the weight limit.
+google 636 | Storage | Garage storage
+
+all-purpose cleaner, cleaner, multi-surface cleaner, bathroom cleaner, kitchen cleaner, glass cleaner, degreaser, disinfectant, bleach, floor cleaner, toilet bowl cleaner, concrete cleaner, deck cleaner, mold remover, house wash, grout cleaner, stainless steel cleaner, countertop polish, granite polish, wall cleaner, vinegar cleaning spray, power scrubber refill, cleaning wand refill, dish wand, magic eraser, calcium remover, rust remover, lime remover, drain cleaner spray, wood cleaner, leather cleaner, brick cleaner, jewelry cleaner, dishwasher cleaner, washing machine cleaner, oxalic acid, muriatic acid, ammonia, borax, baking soda, vinegar, disinfectant spray, cleaner spray, outdoor cleaner, mildew remover, stain remover, soap scum remover, sludge remover, steel cleaning polish, cleaning polish, silver polish, silver polish cream, aluminum polish paste, polish paste, cleaner and polish spray, leather care, fabric stain remover, watermark remover, heavy-duty cleaner, all-purpose cleaner-remover, furniture restorer
+A cleaner for a surface in or around the house. | Kitchens, bathrooms, decks | Read which surfaces it is safe on. Never mix bleach with other cleaners.
+google 7330 | Cleaning | Cleaners
+
+floor polish, furniture polish, floor finish, wax, metal polish, floor topcoat, cleaner and polish, floor stripper, floor wax, hardwood floor polish, stainless steel polish, brass polish, countertop sealer polish, granite sealer
+Polish or wax that brings back shine. | Dull floors, metal, furniture | Try a hidden spot first. Some make floors slippery.
+google 5825 | Cleaning | Cleaners
+
+carpet cleaner, spot remover, carpet spot cleaner, stain and odor remover, carpet shampoo, upholstery cleaner
+A cleaner for carpet, rugs or couches. | Pets, kids, spills | Test a hidden spot, and blot instead of rubbing.
+google 4974 | Cleaning | Cleaners
+
+spill absorber, absorbent
+A material that soaks up spills. | Garages, oil, workshops | Check which liquids it is made for.
+google 7406 | Cleaning | Cleaners
+
+laundry detergent, detergent, laundry detergent pods, detergent pods, laundry pods, detergent pacs, spray starch, starch, detergent booster, pacs, lint roller, clothespins, ironing board, iron, laundry basket, laundry hamper, hamper, drying rack, clothes drying rack, laundry sanitizer, color remover, laundry bag, clothesline, stain stick, fabric freshener, fabric freshener spray, fabric freshener refill, color catcher
+Soap for the washing machine, or a helper for stains and ironing. | Every wash | Work out the price per load. Use one marked HE in newer washers.
+google 2754 | Cleaning | Laundry
+
+fabric softener, dryer sheets, scent booster, scent booster beads, liquid fabric softener, scent beads, in-wash scent beads, dryer balls, scent booster beads laundry
+Softener, scent beads or sheets that make laundry soft and fresh. | Static, stiff towels | Skip it on towels and sportswear, since it cuts how much they absorb.
+google 2794 | Cleaning | Laundry
+
+dish soap, dishwasher detergent, dish detergent, dishwasher pods, dishwashing liquid, dishwashing machine detergent, machine detergent
+Soap for dishes, by hand or in a machine. | Everyday dishes | Hand soap foams over in a dishwasher. Get the right kind.
+google 4975 | Cleaning | Dish and hand soap
+
+hand soap, soap, hand sanitizer, soap refill, hand cleaner, body wash, hand wash, foaming hand wash, liquid hand soap, bar soap
+Soap or sanitizer for hands and body. | Sinks, workshops | A refill usually costs less per ounce.
+google 3208 | Cleaning | Dish and hand soap
+
+air freshener, air freshener refill, air freshener spray, odor eliminator, odor absorber, plug-in air freshener, moisture absorber, scented oil, wax melts, scented oil warmer, essential oil, fragrance oil, diffuser oil, car vent clip, gel beads, odor eliminating spray, closet freshener, diffuser refill, hanging air freshner, air freshner
+Sprays, plug-ins and gels that cover or absorb smells. | Bathrooms, cars, pet areas | Refills only fit their own brand’s holder.
+google 3898 | Cleaning | Air fresheners
+
+broom, push broom, angle broom, dustpan, broom and dustpan, dust pan, lobby broom, corn broom, hand broom, broom head, broom handle, extension pole, threaded handle, wood handle, rubber broom, broom and mop holder
+A broom or dustpan for sweeping. | Kitchens, garages, sidewalks | Stiff bristles for outside, soft for inside.
+google 2857 | Cleaning | Mops, brooms and brushes
+
+mop, spin mop, string mop, mop head, mop refill, mop pad, squeegee, floor squeegee, sweeper, sweeper refills, sweeper cloths, dry sweeping cloth, mopping cloth, sweeper mop, sweeper kit, floor mop, dust mop, mop bucket, mop kit, wet mopping pad, mopping pads, floor duster, duster, duster refill, duster refills, mop cleaning pad, sweeping pad, mop handle, t-mop, wood t-mop, dusting kit
+A mop, squeegee or a new head for one. | Hard floors, wet garages | Match the head to the handle you have.
+google 2713 | Cleaning | Mops, brooms and brushes
+
+scrub brush, brush, wire brush, bristle brush, grill brush, toilet brush, deck brush, clean wand system, wand system, dish brush, bottle brush, tile and grout brush, power brush, drill brush
+A stiff brush for stuck-on dirt. | Grills, tile, decks | Wire bristles can scratch. Use nylon on soft surfaces.
+google 4670 | Cleaning | Mops, brooms and brushes
+
+cleaning sponge, sponge, scrubber, steel wool, scouring pad, scrub pad, scour pad, scour pads, scrubbing pads, melamine sponge, scrubber refill, scrubber sponge, sandng sponge
+Sponges and pads for scrubbing. | Dishes, walls, tubs | Rough pads can scratch nonstick pans and glass.
+google 2796 | Cleaning | Mops, brooms and brushes
+
+cleaning towels, cleaning cloth, microfiber cloth, shop towels, rags, wipes, disinfecting wipes, cleaning wipes, dishcloth, swedish dishcloth, wash mitt, cleaning mitt, painter's towel roll, towel roll, absorbent mat, spill pad
+Cloths or wipes for cleaning up. | Spills, car washing, workshops | Work out the price per towel. Check if they can be washed.
+google 8071 | Cleaning | Mops, brooms and brushes
+
+trash can, garbage can, recycling bin, waste basket, wastebasket, step trash can, trash bin, trash container, recycling trash container, waste can, waste bin, trash can lid, lid, compost bin, kitchen compost bin, trash cart, recycle can, rectangular office recycle can
+A can for trash or recycling. | Kitchens, garages, curbs | 13 gallons fits standard kitchen bags.
+google 637 | Cleaning | Trash cans and bags
+
+trash bags, trash bag, garbage bags, contractor bags, leaf bags, pail liner, plastic pail liner
+Bags for trash, leaves or heavy waste. | Kitchens, yards, clean-outs | Work out the price per bag. Thicker mil means fewer rips.
+google 2374 | Cleaning | Trash cans and bags
+
+bucket, paint bucket, bucket lid, pail, cleaning bucket, food jug
+A strong bucket for water, paint or carrying. | Cleaning, painting, gardens | Lids are usually sold apart.
+google 6437 | Cleaning | Trash cans and bags
+
+paper towels, paper towel roll, toilet paper, bath tissue, facial tissue, toilet tissue, napkins, paper plates, tissue
+Throwaway paper for drying, wiping and bathrooms. | Kitchens, baths, spills | Compare by the sheet, not by the roll. Roll sizes differ.
+google 2530 | Cleaning | Paper goods
+
+interior door, slab door, door slab, prehung door, interior slab door, bifold door, barn door, sliding door, prehung interior door, bi-fold door, single prehung interior door, accordion door, closet door
+A door for inside the house: bedrooms, closets, bathrooms. | Replacing a damaged door, remodels | A slab is only the door. Prehung comes with the frame and hinges. Measure width, height and swing.
+google 4634 | Doors and windows | Interior doors
+
+exterior door, front door, entry door, patio door, prehung front door, steel door, french door
+An outside door built for weather and security. | Front, back and side doors, patios | Measure the rough opening and check which way it swings.
+google 4634 | Doors and windows | Exterior doors
+
+storm door, screen door
+A second door outside your main one that lets in air or light and blocks weather. | Drafty entries, summer breeze, bugs | Measure the opening at the top, middle and bottom, and use the smallest number.
+google 4634 | Doors and windows | Storm and security doors
+
+security door
+A strong metal door in front of your main door. You get fresh air while it stays locked. | Front entries, back doors | Check the swing, and whether the lock is included.
+google 4634 | Doors and windows | Storm and security doors
+
+garage door part, garage door opener, garage door hardware, garage door seal, garage door roller, door roller, bottom seal, roller assembly, wheel assembly, garage door, steel garage door, garage door bracket, garage door spring, garage door cable
+Rollers, seals, openers and hardware that keep a garage door moving. | Noisy doors, drafts, worn rollers | Match your door brand and size. Leave springs to a pro, since they are under heavy tension.
+google 4468 | Doors and windows | Garage doors
+
+door frame, door jamb, jamb, frame legs, frame head, door jamb kit, jamb kit, door jamb set, jamb set
+The frame a door hangs in. | Rotted or damaged frames, new openings | Measure the thickness of your wall.
+google 503727 | Doors and windows | Door parts and seals
+
+door sweep, weatherstrip, weatherstripping, door seal, window seal, weather seal, door bottom, bug sweep, door shoe, garage door threshold, foam tape weatherseal, weatherseal, door threshold, sill plate, threshold plate, draft stopper, draft guard, garage door weather seal
+A seal that closes the gap around or under a door or window. | Drafts, bugs, lower heating bills | Measure the gap and the width of the door.
+google 6343 | Doors and windows | Door parts and seals
+
+door track, pocket door track, bi-fold track, barn door hardware, barn door hardware kit, barn door track, pocket door hardware, sliding door hardware, sliding door hardware set, sliding door roller, bottom guide, patio door roller, patio roller, patio roller kit, bypass door hardware, bypass track, bifold door hardware, bifold hardware, sliding closet door hardware, closet door roller, closet door track, pocket door frame, sliding door handle, sliding door lock, patio door lock, patio door handle set, pocket hardware package, pocket door hardware set, replacement hardware set, bi-fold door roller assembly, door floor guide, bi-pass door floor guide, door slide guide, bifold top guide set, tandem roller assembly, soft open hardware kit
+The rail and rollers a sliding or folding door runs on. | Barn doors, closets, patios | Match the door’s width and weight.
+google 6343 | Doors and windows | Door parts and seals
+
+window, vinyl window, replacement window, double hung window, single hung window, sliding window, casement window, hopper window, basement window, window operator, window insert, sash, tempered panel, single hung, awning window, picture window, argon glass, mull kit, window kit, glass block, egress window, grid retainer pin, mullion grid retainer pin, window well, casement window crank handle, crank handle, operator crank handle
+A new window, or a part for one you have. | Drafty or broken windows | Replacement fits in the old frame. New construction nails to the wall. Measure in three spots.
+google 124 | Doors and windows | Windows and screens
+
+window screen, screen kit, screen roll, screening, screen spline, spline, screen clips, patio screen, screen tool, screen patch, screen frame, screen frame kit, screen corners, spline roller, pet screen, screen door grille, pet grille, screen clip, aluminum screen, charcoal aluminum screen, suntex
+Mesh and frame parts that let air in and keep bugs out. | Torn screens, porches | Measure the frame, and match the width of the rubber cord if you reuse it.
+google 4375 | Doors and windows | Windows and screens
+
+shutters, exterior shutters, louvered shutters, shutters pair, open louver shutters
+Panels beside or over a window, for looks or to control light. | The front of the house, privacy | Check if they are sold as a pair, and measure window height.
+google 6943 | Doors and windows | Windows and screens
+
+window film, privacy film, window insulation kit, window tint, glass film, one way mirror film, static cling, frosted film
+A thin film that sticks to glass. | Privacy, heat, glare, drafts | Measure the glass and clean it very well first.
+google 5989 | Doors and windows | Windows and screens
+
+lumber, dimensional lumber, stud, framing stud, premium lumber, pressure treated lumber, timber, pressure-treated timber, pressure-treated lumber, stair stringer, stringer, furring strip, wood stakes, grade stakes-pine, grade stakes, framing track, wall framing track, shim, wood shim, shims, landscape timber, edge-glued hardwood, maple board, s4s board, wood board, wood post, round pole, poles-post, lvl, glulam
+Boards for building and framing. | Walls, shelves, decks, repairs | A 2x4 really measures 1.5 by 3.5 inches. Outside wood should be treated.
+google 125 | Building materials | Lumber and boards
+
+board, softwood board, hobby board, pine board, project panel, project board, plywood, hardwood board, craft panel, particle board, particleboard, particleboard panel, particle board panel, oriented strand board, strand board, osb, mdf, mdf panel, melamine board, hardboard, board panel, sheathing plywood, plywood panel, hardboard panel, osb subfloor, plywood circle, markerboard
+Smooth boards and panels ready to cut, paint or stain. | Shelves, crafts, furniture | Check that it lies flat, and check the real size.
+google 125 | Building materials | Lumber and boards
+
+acrylic sheet, polycarbonate sheet, plexiglass sheet, plexiglass, clear acrylic sheet, polycarbonate panel, glass sheet, clear polystyrene sheet, hdpe sheet, pvc sheet
+A clear or solid plastic sheet, often used in place of glass. | Windows, covers, crafts | Check the size and thickness. Most can be scored or sawed to fit.
+google 120 | Building materials | Lumber and boards
+
+deck board, decking, composite decking, composite deck board, decking board
+The boards you walk on outside. | New decks, replacing bad boards | Composite never needs stain. Match the thickness of your old boards.
+google 125 | Building materials | Decking and railing
+
+deck railing, railing, railing kit, rail kit, handrail, stair rail, rail section, rail end, cap rail, line rail, railing panel, mid post, composite rail, top rail, base rail, stair post, rail post, stair railing, stair bracket, handrail bracket, rail bracket, railing bracket, stair rail bracket, railing connector, cable rail kit, cable railing, railing gate, rail connector, glass panel railing, wall rail bracket, stair handrail
+The rail that keeps people from falling off a deck or stairs. | Decks, porches, steps | Kits for stairs and flat runs are different. Posts are often separate. Check your local height rule.
+google 499949 | Building materials | Decking and railing
+
+baluster, metal baluster, iron baluster, spindle, baluster shoe, balusters, stair part, metal shoe, flat shoe, stair shoe
+The upright bars between a railing and the floor. | Stairs, decks, porches | Gaps must stay small enough for child safety. Count how many you need per foot.
+google 499949 | Building materials | Decking and railing
+
+newel post, railing post, deck post, post cap, post sleeve, post base, post cover, basement column cover, column cover, column wrap, column wrap cover, porch column, cap and base set, post skirt, post wrap, square column, round column
+The strong post that holds up a railing, or the cap and sleeve that finish it. | Stairs, decks | Measure the post you have before buying a cap or sleeve.
+google 499949 | Building materials | Decking and railing
+
+siding, vinyl siding, lap siding, fiber cement siding, lap siding board, siding trim, fiber cement, mounting block, recessed mounting block, j-block, large j-block mounting block, universal mounting block, siding block, siding plank, j block mounting block, siding mounting kit, wood siding, texture panel, vinyl siding vent, hooded exhaust utility vent
+The outer layer that protects the walls of a house. | Repairs, additions, sheds | Match the profile and color of what is already there.
+google 503775 | Building materials | Siding
+
+soffit, soffit vent, roof vent, rafter vent, louver vent, gable vent, foundation vent, static vent, pelletvent, vent hole, fascia, fascia trim, aluminum fascia, attic vent, undereave vent, ridge vent, vent strip, attic fan, vinyl soffit, roof exhaust vent
+Vents and panels that let an attic breathe. | Damp or hot attics | Count vents by attic size, and keep insulation off them.
+google 503775 | Building materials | Siding
+
+roof shingles, shingles, architectural shingles, architectural roofing shingles, ridge shingles, starter shingles, roof underlayment, roofing felt, roofing underlayment, roof deck protection
+The overlapping pieces that keep rain off a roof. | Roof repairs, sheds | Three bundles usually cover 100 square feet. Hip and ridge caps are separate.
+google 8270 | Building materials | Roofing and gutters
+
+metal roofing, roof panel, roofing panel, corrugated panel
+Metal or plastic roof sheets that go up in big pieces. | Sheds, porches, barns | Buy the matching screws and closure strips.
+google 123 | Building materials | Roofing and gutters
+
+roof flashing, flashing, pipe flashing, step flashing, drip edge, trim coil, flashing tape, roof vent flashing, chimney flashing, roof leak barrier, leak barrier roll
+Thin metal or membrane that steers water away from joints. | Chimneys, vents, walls | Match your roof slope and pipe size.
+google 2008 | Building materials | Roofing and gutters
+
+roof coating, roof sealant, roof patch, roof cement, roof repair, roof accessory, roofing membrane, single-ply roofing, cotton membrane, plastic cement, wet patch, roof tape, flashing cement
+Sealer or cement that patches or protects a roof. | Small leaks, flat roofs, sheds | Check it suits your roof type. Wait for a dry day.
+google 503744 | Building materials | Roofing and gutters
+
+gutter, gutter guard, downspout, downspout extension, gutter end cap, gutter hanger, gutter elbow, downspout elbow, gutter miter, downspout band, gutter end, downspout clip, downspout adapter, gutter seamer, gutter filter, spout funnel, end caps, catch basin, gutter accessory, downspout a-elbow, downspout b-elbow, end cap, left end cap, right end cap, downspout strap, spout adapter, down spout adapter, downpipe, gusher guard, gutter screws and ferrule, spikes with ferrule
+Channels and pipes that carry rain away from the house. | Wet basements, washed out flower beds | Match the size and shape you have. 5 inch K-style is common.
+google 121 | Building materials | Roofing and gutters
+
+concrete mix, cement, concrete repair, cement mix, concrete patch, hydraulic cement, mortar mix, concrete crack repair, crack filler, contractor's mix, mason mix, vinyl patch, anchoring cement, stucco, stucco mix, fibered stucco, base coat stucco, one-coat stucco, self-leveling underlayment, self-leveler, concrete resurfacer, resurfacer, concrete, thin patch, floor patch, floor leveler, sand mix, topping mix, sand/topping mix, mix/resurfacer, pothole patch, driveway patch, concrete footing form, footing form, water repellent, masonry water repellent
+Dry mix that turns to concrete with water, plus patches for cracks. | Posts, steps, small slabs, cracks | An 80 pound bag makes only about 0.6 cubic feet.
+google 2282 | Building materials | Concrete and pavers
+
+concrete paver, paver, patio paver, holland paver, paver stone, porcelain paver
+Flat stones made of concrete or porcelain for walking or driving on. | Patios, paths, grill pads | They need a firm base of gravel and sand.
+google 3031 | Building materials | Concrete and pavers
+
+stepping stone, step stone, patio stone
+Single flat stones set in grass or gravel. | Garden paths | Space them for your stride, about 2 feet from center to center.
+google 704 | Building materials | Concrete and pavers
+
+retaining wall block, wall block, concrete block, cap block, wall cap, estate ashlar retaining wall, retaining wall, concrete half block, half block, half-high block, pier block, deck block
+Blocks that stack to hold back soil. | Garden beds, small slopes | Taller walls may need a permit and drainage. Caps are sold separately.
+google 3031 | Building materials | Concrete and pavers
+
+paver base, polymeric sand, sand, leveling sand
+Sand or gravel that goes under pavers or between them. | Patios, walkways | Pack it down firmly, or the stones will sink.
+google 543677 | Building materials | Concrete and pavers
+
+rebar, rebar chair, rebar high chair, wire mesh, remesh, stucco netting, rebar tie, lath, metal lath, rebar stake
+Steel that goes inside concrete or stucco so it holds together. | Slabs, footings, walls | Check the size your plans or your local code ask for.
+google 503777 | Building materials | Concrete and pavers
+
+baseboard, baseboard molding, base molding, wall base, cove base, baseboard moulding, base shoe, vinyl wall base, covebase, vinyl covebase, wallbase, vinyl wallbase
+Trim along the bottom of a wall that hides the gap at the floor. | Finishing a room, new floors | Add up all the walls and buy 10% more for corner cuts.
+google 7112 | Building materials | Trim and molding
+
+crown molding, crown moulding, cove molding, cove moulding
+Trim where the wall meets the ceiling. | Living rooms, dining rooms, cabinets | Corners are tricky cuts. Practice on a scrap first.
+google 7112 | Building materials | Trim and molding
+
+trim molding, quarter round, molding, moulding, chair rail, lattice moulding, stop molding, corner molding, round molding, shoe molding, casing molding, trim board, j-channel, spline trim, finish trim, vinyl finish trim, pvc trim, flat trim, j-trim, j trim, trimplank, f-channel, u-channel trim, galley rail, premium ledge trim, vinyl trim, panel trim
+Strips that finish edges, corners and seams. | Floor edges, panels, chair rails | Measure each run and round up to the next length sold.
+google 7112 | Building materials | Trim and molding
+
+door casing, casing, door trim, window casing
+The trim that frames a door or window and hides the gap in the wall. | New doors, finishing a room | Count both sides of the door, two legs and a top for each.
+google 503727 | Building materials | Trim and molding
+
+wall panel, wainscoting, wall paneling, beadboard, slat wall panel, ceiling plank, wainscoting panel, wall plank paneling, plank paneling, shiplap, shiplap plank, shiplap board, tongue and groove plank, wall planks, wainscot, fluted panel, pvc panel, accent wall panel, wainscot panel, beaded wainscot, wood panel, planking, shiplap planking, barn wood board, v-plank, asphalt panel
+Sheets or boards that cover a wall and add texture. | Accent walls, hiding rough walls | Check how many square feet a pack covers.
+google 7053 | Building materials | Trim and molding
+
+grout, sanded grout, unsanded grout, premixed grout, grout renew colorant, grout colorant, renew colorant
+The filler between tiles that locks them in and keeps water out. | New tile, tired grout lines | Sanded for wide gaps, unsanded for thin ones. Buy the same color batch.
+google 499876 | Building materials | Glue, grout and caulk
+
+tile adhesive, thinset, mortar, tile mortar, floor adhesive, mastic, tile leveling, tile leveling clips, spacers, tile spacers, thinset admixture, tile leveling system, leveling system, part of tile leveling system, white clip, yellow wedge, stair nose adhesive
+The glue or mortar that holds tile down, plus the spacers that keep it even. | Tile floors, showers, backsplashes | Match it to your tile and surface. Large tile needs a stronger mix.
+google 2282 | Building materials | Glue, grout and caulk
+
+construction adhesive, adhesive, glue, super glue, wood glue, epoxy adhesive
+Strong glue that holds building materials, often without nails. | Trim, panels, loose steps, repairs | Check the materials listed and how long it needs to cure.
+google 503742 | Building materials | Glue, grout and caulk
+
+caulk, sealant, silicone sealant, sealant and filler, caulking
+A soft filler that seals gaps so water and air stay out. | Tubs, sinks, windows, trim | Silicone for wet spots. Pick paintable if you plan to paint it.
+google 503744 | Building materials | Glue, grout and caulk
+
+spray foam, foam sealant, insulating foam sealant
+Foam that swells to fill gaps, then hardens. | Pipes through walls, drafts, windows | It grows a lot. Use the window and door type around frames.
+google 122 | Building materials | Glue, grout and caulk
+
+caulk gun, caulking gun, adhesive gun
+A holder that pushes caulk or glue out of its tube. | Bathrooms, windows, trim jobs | Match the tube size. Most are 10 ounces.
+google 1215 | Building materials | Glue, grout and caulk
+
+metal bar or sheet, flat bar, steel flat bar, plain steel flat bar, solid round rod, round rod, aluminum sheet, metal sheet, steel sheet, sheet metal, angle iron, steel angle, slotted angle, square tube, steel rod, steel solid round rod
+Plain metal in bars, rods or sheets, to cut and shape for a project. | Brackets, frames, repairs, crafts | Check the metal, the thickness and the length. Wear gloves, since cut edges are sharp.
+google 115 | Building materials | Metal and framing
+
+metal stud or track, steel track, metal track, metal stud, steel stud, galvanized steel track, galvanized metal track, drywall corner bead
+Light steel framing that drywall is screwed to. | Basement walls, offices, ceilings | Studs stand up and track runs along the floor and ceiling. Match the width and the gauge.
+google 115 | Building materials | Metal and framing
+
+drywall, gypsum board, cement board, backer board, backerboard, tile backer board, tile backer, building panel, shower board, sheetrock, access panel drywall
+Flat panels that make up most inside walls, and patches for them. | New walls, holes, repairs | Half inch is common for walls. Use moisture resistant board in bathrooms.
+google 503776 | Building materials | Drywall
+
+drywall mud, joint compound, spackling, spackle, putty, wood filler, filler, patching compound, wall patch, repair patch, wall texture, wall texture spray, ceiling texture, popcorn ceiling spray, knockdown texture, orange peel texture, plaster, plaster of paris, wood putty, repair compound
+Paste that fills seams, holes and dents before you paint. | Nail holes, cracks, patches | Walls need joint compound or spackle. Wood needs wood filler. Let each coat dry before sanding.
+google 503776 | Building materials | Drywall
+
+drywall tape, corner bead, joint tape, bead
+Tape and corner strips that make drywall seams strong and straight. | Seams, corners, cracks | Paper tape is stronger in corners. Mesh is easier for patches.
+google 503776 | Building materials | Drywall
+
+taping knife, putty knife, joint knife, drywall knife, mud pan, scraper, sander head, pole sander, pole sander head, drywall sander, trowel tool, texture sponge, drywall tool, finishing trowel, texture gun, drywall taper, drywall rasp, outside corner tool, corner tool, hawk, drywall t-square, t-square, masonry hawk
+A wide flat blade for spreading or scraping. | Drywall mud, putty, old paint | Use 6 inches for the first coat and 10 or more to finish.
+google 1202 | Building materials | Drywall
+
+lattice, lattice panel, privacy screen, privacy panel, lattice cap, vinyl lattice cap
+A crisscross panel that gives cover and lets air through. | Under decks, privacy, climbing plants | Check the thickness so it fits your frame.
+google 502984 | Building materials | Fencing
+
+fence panel, fencing, picket, fence picket, chain link fence, garden fence, fence roll, wire fence, garden border, garden border fence, poultry netting, hardware cloth, chicken wire, barbed wire, welded wire, silt fence, safety fence, bamboo fence, reed fence, snow fence, fence slats, privacy slats, electric fence, decorative fence, border fence
+Ready-made fence sections, pickets or rolls of wire. | Yards, pets, gardens | Call 811 before you dig. Check your property line and town rules.
+google 502973 | Building materials | Fencing
+
+fence post, line post, corner post, end post, gate post, fence bracket, tension band, brace band, tension bar, fence rail, fence rail clips, rail clips, u post, t-post, fence t-post, fence u post, sign post, fence cap, fence post cap, fence post bracket, eye top, rail end cup, tie wires, chain link post, dome cap, post anchor spike, post spike, fence bracket kit, fence mounting bracket, end fence wood post, in-ground post, fencetension band, fence tension band, ground master post system
+Posts and clamps that hold a fence up. | New fences, replacing a leaning post | About a third of the post goes in the ground.
+google 1919 | Building materials | Fencing
+
+fence gate, gate, gate latch, gate hardware, gate kit, gate hinge, drive gate, walk gate, gate wheel, gate frame, drop rod, gate handle, gate spring
+A gate, or the latch and hinges for one. | Side yards, driveways | Measure between the posts and leave room to swing.
+google 1788 | Building materials | Fencing
+
+insulation, fiberglass insulation, insulation batt, batt, insulation roll, foam board insulation, foam board, thermafiber, insulating sheathing, sheathing, radiant barrier, polyiso, foam insulation, foam insulation board, insulation support, r-matte, r-matte plus-3, rigid insulation, attic insulation, duct insulation, vapor barrier, moisture vapor barrier, moldable heat and flame shield
+Material that holds heat in or out. | Attics, walls, lower bills | A higher R number holds more heat. Match the width between your studs.
+google 122 | Building materials | Insulation
+
+ceiling tile, ceiling panel, ceiling grid, ceiling grid main tee, ceiling cross tee, wall angle
+Light panels that sit in a metal grid or glue up to cover a plain ceiling. | Basements, offices, hiding pipes | Match the size of your grid, usually 2 by 2 or 2 by 4 feet.
+google 7136 | Building materials | Ceiling tiles
+
+wood screws, screw, deck screws, screws, drywall screws, sheet metal screws, lag screw, machine screw, concrete screw, self-drilling screws, exterior screw, deck screw, lag screws, metal screw, metal screws, cap screw, set screw, screw covers, screw cover, hidden fastening system, deck fastener, hidden deck fastener, collated screws, drill point screw, subfloor screw, sheet metal screw, metal roofing screw, gutter screw, through-bolt replacement, screw through-bolt replacement
+Screws that hold wood, metal or drywall together. | Decks, shelves, walls | Match length, head type and material. Use coated ones outside.
+google 2251 | Hardware | Screws, nails and bolts
+
+nails, nail, finishing nails, framing nails, roofing nails, common nails, brad nails, siding nails, trim nails, staples, collated nails, spike nail, corrugated fastener, corrugated fasteners, wood joiner, wood joiners, brads, finish nail, tacks, upholstery nails, hog rings, escutcheon pin, subfloor nail
+Nails or staples, loose or for a nail gun. | Trim, framing, roofs | For a nail gun, match the angle and length.
+google 2408 | Hardware | Screws, nails and bolts
+
+bolt, hex bolt, carriage bolt, eye bolt, nut, hex nut, washer, lock washer, flat washer, threaded rod, u-bolt, toggle bolt, lock nut, connecting bolt, anchor bolt, hitch pin, cotter pin, eyebolt, fender washer, turnbuckle, clevis pin, screw eye, bearing plate
+Bolts, nuts and washers for a joint you can take apart. | Furniture, machines, decks | Match the width, thread and length. Bring the old one.
+google 1739 | Hardware | Screws, nails and bolts
+
+wall anchor, anchor, concrete anchor, drywall anchor, anchors, anchor kit, wedge anchor, sleeve anchor, screw anchor
+A piece that lets a screw hold in drywall or concrete. | Shelves, TVs, mirrors | Check the weight it holds. Use a stud when you can.
+google 1508 | Hardware | Screws, nails and bolts
+
+joist hanger, post anchor, hurricane tie, structural connector, angle, strap tie, framing angle, tie plate, zmax, rafter tie, framing connector, strong-tie, simpson strong-tie, column base, post anchor base, u hanger, rafter u hanger, frame hanger, post frame hanger, beam hanger, truss clip, hold-down, joist tie, joist support, bridging, tension tie, post cap base, deck tie, stud tie, post to beam connector, beam connector, holdown, coiled strap, coil strap, strut fitting, corner plate, mounting hardware, floor truss hanger, stair panel attach kit, deck panel attachment kit, window clip, hurricane window clip
+Metal connectors that lock framing together. | Decks, roofs, posts | Match the lumber size, and use the nails the maker calls for.
+google 7092 | Hardware | Joist hangers and brackets
+
+door knob, doorknob, bed/bath door knob, passage door knob, hall/closet door knob, dummy door knob, bed bath knob, knob combo pack, knob lock, bi-fold door pull knob, bath handle
+A knob and latch for an inside or outside door. | Bedrooms, bathrooms, closets | Passage has no lock, privacy locks from inside, keyed takes a key, dummy does not turn.
+google 1356 | Hardware | Door knobs and locks
+
+door lever, door handle, passage lever, privacy lever, lever
+A handle you push down, easier than a knob when your hands are full. | Bathrooms, kids, sore hands | Check if it locks, and if it fits left or right doors.
+google 1356 | Hardware | Door knobs and locks
+
+door handleset, handleset, entry door handleset, front door handle, handleset grip, patio door handle, sliding patio door handle, door knocker, exterior knobset, jamb handle, foot door opener, panic exit device
+A matching front door handle and lock set. | Front doors | Measure the space between the two holes in your door.
+google 1356 | Hardware | Door knobs and locks
+
+deadbolt, single cylinder deadbolt, double cylinder deadbolt, double cylinder, single cylinder
+A lock with a solid bolt, much harder to force than a knob lock. | Front and back doors | Single cylinder has a thumb turn inside. Double needs a key on both sides, which can slow you down in a fire.
+google 503730 | Hardware | Door knobs and locks
+
+smart lock, electronic deadbolt, keypad deadbolt, wifi deadbolt, smart deadbolt
+A door lock you open with a code, your phone or a fingerprint. | Kids without keys, guests, rentals | Check your door thickness and whether it needs a hub or Wi-Fi.
+google 503730 | Hardware | Door knobs and locks
+
+door lock, sash lock, latch, slide bolt, barrel bolt, door bolt, window lock, strike plate, door latch, safety hasp, hasp, slide lock, door slide lock, flip lock, chain door guard, door guard, door chain, door reinforcer, door viewer, mortise lock, rim lock, night latch, cam lock, lock cylinder, rekey kit, mortise cylinder, screen door latch, screen door closer, sliding door latch, gate latch lock, patio door mortise lock, re-keying lock kit, casement window lock, mailbox lock, brass lock
+Latches, bolts and plates that hold a door, gate or window shut. | Extra security, replacing a worn latch | Measure the old one before you buy.
+google 503730 | Hardware | Door knobs and locks
+
+door hinge, hinge, strap hinge, cabinet hinge, door closer spring, tension spring, spring hinge
+The metal joint a door swings on. | Sagging or squeaky doors, new doors | Match the size and the corner shape, square or rounded.
+google 1771 | Hardware | Hinges and door stops
+
+door stop, doorstop, door holder, door closer, floor stop, dome floor stop, door silencer
+A small stop that keeps a door from hitting the wall, or a closer that shuts it for you. | Saving walls, doors that blow open | Pick wall, floor or hinge style.
+google 2665 | Hardware | Hinges and door stops
+
+push plate, kick plate, pull plate, kickplate
+A metal plate that keeps hands and shoes from wearing out a door. | Kitchens, shops, busy doors | Measure the door width for a kick plate.
+google 499970 | Hardware | Hinges and door stops
+
+cabinet knob, knob, drawer knob, cabinet knobs, cabinet t-knob, t-knob
+A small round handle for a cabinet or drawer. | A cheap kitchen refresh | One screw hole. Count your doors and drawers first.
+google 4700 | Hardware | Cabinet knobs and pulls
+
+cabinet pull, drawer pull, bar pull, cabinet handle, drawer handle, pull, handle pull, center-to-center bar pull, arch pull, cup pull, pulls, center to center, drawer cup pull, appliance pull, finger pull, sash lift, edge pull, tab pull, door pull, screen door pull, cabinet drawer pull, offset pull handle, pull handle
+A bar or cup handle for a cabinet or drawer. | A cheap kitchen refresh | Measure between the centers of the two screw holes.
+google 4700 | Hardware | Cabinet knobs and pulls
+
+rope, chain, bungee cord, tie-down strap, ratchet tie-down, tow strap, ratchet strap, paracord, twine, moving strap, proof coil chain, tie down, carabiner, snap hook, quick link, shackle, tie down track, e-track, x-track, e-track strap, x-track rail, cam strap, cargo bar, cargo net, rope clamp, steel cable, wire cable, cable clamp, wire rope, rope thimble, swivel eye, lashing strap, winch strap, utility pulley, d-ring, eye strap, dock cleat, anti-rattle d-ring, hook and eye
+Rope, chain and straps for tying or pulling. | Moving, trucks, camping | Stay under the working load printed on it.
+google 502977 | Hardware | Rope, chain and wheels
+
+caster, caster wheel, casters, furniture pads, felt pads, furniture leg, furniture slider, table leg, rubber wheel, chair glide, chair glides, berber pads, furniture glides, chair tips, leg tips, bumpers, edge bumpers, corner guards, corner guard, furniture cups, swivel plate, surface protection pads, felt strip, rubber bumpers, vinyl bumpers, pneumatic wheel, furniture leg floor protector, floor protector, rubber leg cap, leg cap, furniture mover, reuse furniture mover, ball bearing roller, style roller
+Wheels, legs or pads for furniture and carts. | Moving heavy things, saving floors | Add up the weight limit of all four.
+google 499981 | Hardware | Rope, chain and wheels
+
+hanger wire, picture wire, galvanized wire, steel wire, utility wire, tie wire, smooth wire, coil smooth wire, sawtooth hanger, decor hanger
+Plain metal wire for hanging or tying. | Pictures, ceilings, gardens | Check the weight it holds. It is not for electricity.
+google 6904 | Hardware | Rope, chain and wheels
+
+padlock, combination padlock, combination lock, keyed padlock, keyed lock, brass keyed lock, laminated padlock, cable lock, bike lock, disc lock, padlock set
+A lock you can take with you, opened by key or number. | Sheds, gates, lockers | For outside, look for weatherproof. A thicker shackle is harder to cut.
+google 503730 | Hardware | Padlocks and safes
+
+safe, home safe, fire safe, key safe, key box, key lock box, lock box, cash box
+A locked box for papers, cash or keys. | Passports, valuables, spare keys | Check the fire rating, and bolt it down if you can.
+google 3819 | Hardware | Padlocks and safes
+
+duct tape, gorilla tape, double-sided tape, mounting tape, foil tape, repair tape, tape, rescue tape, gaffer tape, waterproof tape, foam tape
+Strong tape for quick fixes, sealing and mounting. | Leaks, bundling, hanging light things | Check if it is made for wet or outdoor use, and if it peels off clean.
+google 2212 | Hardware | Tape
+
+circuit breaker, breaker, gfci breaker, tandem breaker, arc fault breaker, arc fault circuit breaker, plug-in circuit breaker, single-pole breaker, double-pole breaker, triplex breaker, quad breaker, surge protective device, surge protection device, surge device, whole house surge protector, surge breaker, surge protected-circuit breaker, surge protective panel, protective panel
+The switch in your electrical panel that cuts power when a line is overloaded. | Replacing a bad breaker, new circuits | It must match your panel’s brand and type. Have an electrician do it if unsure.
+google 6807 | Electrical | Breakers and panels
+
+breaker box, breaker panel, load center, main breaker, main breaker panel, electrical panel, main lug load center, plug-on neutral load center, loadcenter, lug loadcenter, main lug loadcenter, panel cover, center value pack, panel filler plate, filler plate, meter socket, meter main, disconnect, ac disconnect, safety switch, transfer switch, generator interlock kit, interlock kit, ground bar, ground bar kit, breaker lock, hub conduit
+The electrical panel that feeds the circuits in a house. | Upgrades, garages, sheds | This is a job for an electrician, and most towns want a permit.
+google 6807 | Electrical | Breakers and panels
+
+electrical box, switch box, outlet box, junction box, weatherproof box, box cover, mud ring, extension ring, old work box, ceiling box, floor box, electrical box cover, fan box, square box, square cover, work cover, raised cover, work square cover, tv box, handy box, drawn octagon, octagon, drawn handy box, siding mounting block, metallic octagon, octagon box, wall box, old work wall box, saddle box, fixture box, closure plug, outlet box closure, blank cover, weatherproof cover, in-use cover, box extender, steel box, bracket box, drawn box, square electrical box, box bracket, low-voltage bracket, low voltage mounting bracket, mounting plate box, bar hanger, box support, box mounting bracket, fsc fs box, fs box, pancake box, saddle mount box, side mount box, wall mount box, device leveler, gangable box, support box, ceiling pan, round ceiling pan, raised round cover
+The box behind an outlet, switch or light that holds the wires safely. | New outlets, repairs | Count your wires. A deeper box is easier. Old work boxes fit finished walls.
+google 2006 | Electrical | Electrical boxes
+
+light switch, dimmer, dimmer switch, switch, smart switch, fan control, timer switch, rocker switch, occupancy sensor, dimmer light switch, volume control, speaker volume control, switch kit, 3-way switch, toggle switch, single-pole switch, paddle switch, motion switch, motion sensor switch, pull chain, pull chain switch, photocell, light control, dimmer knob, lamp dimmer, keypad
+A wall switch, dimmer or fan control. | Mood lighting, worn switches | Two switches for one light means you need 3-way. LEDs need an LED dimmer.
+google 1935 | Electrical | Switches and outlets
+
+electrical outlet, outlet, duplex outlet, gfci outlet, receptacle, usb outlet, usb wall outlet, outlet shield, decorator outlet, tamper resistant outlet, floor outlet, usb receptacle, usb charger outlet, gfci, dryer outlet, range outlet, recessed outlet, outlet sheild, straight-blade plug, non-grounded plug, fit-all plug, outlet label
+The socket you plug into. | Loose outlets, adding USB | Use GFCI near water. Match 15 or 20 amps to the breaker.
+google 1869 | Electrical | Switches and outlets
+
+timer, light timer, outdoor timer, plug-in timer, digital timer, in-wall timer, countdown timer, mechanical timer
+A switch that turns things on and off by the clock. | Holiday lights, lamps while you travel | Check if it is for outdoors, and how many watts it takes.
+google 3348 | Electrical | Switches and outlets
+
+wall plate, wallplate, switch plate, outlet cover, decorator wall plate, duplex wall plate, toggle wall plate, cover plate, screwless wall plate, switch wall plate, wall jack, keystone jack, phone jack, blank wall plate, coax wall plate, data jack, coax jack, brush wall plate, cable wall plate, wallplates, wall plates
+The cover around a switch or outlet. | Cracked plates, finishing a paint job | Count the openings and match the shape: toggle, duplex or decorator.
+google 2377 | Electrical | Wall plates
+
+electrical wire, building wire, copper wire, thhn wire, romex, lamp wire, electrical cable, speaker wire, cable, nm-b wire, uf-b wire, g wire, grounding wire, bare copper grounding wire, simpull wire, nm-b cable, uf-b cable, thhn, stranded wire, landscape wire, bell wire, alarm wire, thermostat wire, security wire, mc cable, ser cable, w/g wire, tracer wire, sprinkler wire, copper sprinkler wire, ground code tag
+Wire that carries power or signal. | New circuits, lamps, repairs | Gauge must match the breaker: 14 for 15 amps, 12 for 20.
+google 2345 | Electrical | Wire and conduit
+
+electrical conduit, conduit, conduit fitting, conduit elbow, emt conduit, conduit connector, conduit coupling, liquidtight, cable connector, conduit strap, metallic tube, conduit body, conduit bender, electrical pvc coupling, pvc standard coupling, watertight connector, water-tight connector, strut channel, channel strut, strut, flexible metal conduit, emt, set screw connector, set-screw connector, compression connector, box connector, conduit hanger, chase nipple, conduit nipple, conduit locknut, service entrance cap, weatherhead, conduit bushing, nm connector, cable clamp connector, conduit cap, terminal adapter box, sch 80-conduit, cable strap, ground cable strap, pvc clamp / strap
+Pipe, and its fittings, that protects electrical wire. | Garages, basements, outside | Not for water. Match the size and type of your conduit.
+google 499770 | Electrical | Wire and conduit
+
+wire connector, wire nut, electrical tape, splice, terminal, cable tie, zip tie, cable staple, wire connectors, ring terminal, spade terminal, heat shrink tubing, heat shrink, butt splice, disconnects, cable ties, staples cable, twist-on connector, push-in connector, crimp connector, electrical putty, liquid electrical tape, wire lubricant, wire loom, cable clip, cable clips, cable management, tubing assortment, wire marker, split bolt, lug, terminal lug
+Caps, tape and ties that join or bundle wires. | Any wiring job | Match the number and size of wires listed on the pack.
+google 503729 | Electrical | Wire and conduit
+
+wire raceway, wiremold, cord cover, raceway, cord protector, cable raceway, floor cord cover, raceway kit, metal raceway, raceway box, raceway elbow, cable management kit, cord channel, wire channel, tv cord cover, cord hider, series metal raceway, cord/cable management kit
+A cover that hides or protects cords. | TVs, desks, offices | Measure the run and count the corners.
+google 499768 | Electrical | Wire and conduit
+
+extension cord, outdoor extension cord, power cord, cord, power inverter, cord reel, extension cord reel, cord organizer, splitter, cord adapter, indoor cord, appliance cord, replacement cord, power supply cord, rv cord, locking cord, power block
+A longer cord for a tool, light or appliance. | Yards, holidays, garages | A lower gauge number is thicker and carries more. Don’t run it under rugs.
+google 4789 | Electrical | Cords and power
+
+surge protector, power strip, outlet extender, wall tap, plug adapter, battery backup, ups, power tower, wall adapter, power center, power tap, outlet adapter, usb wall plug, rv power adapter, power locking adapter, rv power locking adapter
+Extra outlets that also guard electronics from power spikes. | TVs, computers | A higher joule number protects more. A plain power strip has none.
+google 3160 | Electrical | Cords and power
+
+electrical relay, relay, contactor, capacitor, motor, solenoid, fuse, fuse holder, ground rod, grounding clamp, electrical plug, locking plug, power plug, cord plug, connector body, ground clamp, grounding rod, cord connector, plug connector, flag connector, capacitor kit, run capacitor, start capacitor, fuses, cartridge fuse, plug fuse, power connector, angle plug, replacement plug
+Fuses, plugs, relays and grounding parts. | Repairs, machines | Match volts, amps and shape to the old one. Unplug first.
+google 127 | Electrical | Cords and power
+
+household batteries, aa batteries, aaa batteries, alkaline batteries, batteries, coin battery, 9v battery, aa battery, aaa battery, lithium coin battery, button battery, c batteries, d batteries, cr2032 battery, lantern battery, rechargeable batteries, 6v battery
+Batteries for toys, remotes and clocks. | Every house | Work out the price per battery and check the size.
+google 4928 | Electrical | Cords and power
+
+smoke detector, smoke alarm, carbon monoxide detector, carbon monoxide alarm, combination smoke and carbon monoxide detector, smoke and carbon monoxide detector, gas detector, smoke and co alarm, radon test kit, radon detector, natural gas detector, smoke alarm battery, co detector, smoke absorber
+An alarm or a test for smoke, gas or water. | Every floor and bedroom | Replace smoke alarms every 10 years. Test them monthly.
+google 1471 | Electrical | Smoke and fire safety
+
+fire extinguisher, fire escape ladder, first aid kit, fire blanket, escape ladder, emergency kit, extinguisher cabinet, extinguisher bracket
+Gear for a fire or an accident. | Kitchens, garages, cars | ABC covers most home fires. Check the date.
+google 1434 | Electrical | Smoke and fire safety
+
+pvc fitting, pvc elbow, pvc tee, pvc coupling, pvc adapter, pvc cap, pvc bushing, dwv cap, abs fitting, schedule 40 elbow, sanitary tee, wye, dwv fitting, cleanout plug, cleanout adapter, dwv, abs dwv, dwv hub, dwv spg, dwv spigot, toilet flange, pvc union, pvc plug, dwv trap adapter, expansion pipe, sani tee, comb wye, wye joint, street elbow fitting, flush bushing, reducer adapter, manifold transition adapter, transition adapter, swivel tray adapter, tray adapter spigot, spigot adapter, hub adapter, slip coupling, bushing fitting, slip bushing fitting, lock cap, manifold cap, pvc-lock cap, condensate trap, bend trap
+Plastic pieces that join or turn drain and water pipe. | Drains, sprinklers | PVC and ABS don’t share the same glue. DWV parts are for drains, not pressure.
+google 2359 | Plumbing | PVC pipe and fittings
+
+pvc pipe, abs pipe, drain pipe, dwv pipe, corrugated tubing, corrugated pipe, corrugated drain pipe, solid pipe, perforated pipe, poly pipe, nsf poly pipe
+Plastic pipe for drains, vents or irrigation. | Drains, yard projects | Check the diameter, and whether it is rated for pressure.
+google 2216 | Plumbing | PVC pipe and fittings
+
+copper fitting, copper elbow, copper coupling, copper tee, copper pipe, sweat adapter, copper adapter, cup elbow, elbow fitting, copper pressure, cup coupling, copper pressure cup, coupling fitting, press coupling, press coupling fitting, copper cover tube, cover tube
+Pieces that join or turn copper pipe. | Water lines, repairs | Most are soldered. Match the pipe size exactly.
+google 2359 | Plumbing | Copper and PEX
+
+pex fitting, pex elbow, pex tee, pex coupling, pex pipe, crimp ring, push-to-connect coupling, push-to-connect elbow, push-to-connect fitting, pex barb, barb elbow, barb tee, barb coupling, pex tubing, pex ring, push-fit coupling, pex manifold, open manifold, closed manifold, manifold, crimp sleeve, pex-b barb, max push-to-connect, pex elbow pro, expansion barb, pex-a expansion barb, pex supply, cold expansion pex, expansion sleeve, pex-a pipe
+Parts for PEX, the bendable plastic water pipe. | Quick water line repairs | PEX-A and PEX-B use different rings and tools. Match yours.
+google 2359 | Plumbing | Copper and PEX
+
+pipe fitting, black steel fitting, galvanized fitting, nipple, pipe nipple, reducing coupling, reducing tee, elbow, coupling, tee, bushing, union, adapter fitting, brass fitting, brass adapter, compression fitting, compression coupling, reducer bushing, flare fitting, gas fitting, hub elbow, fitting, swivel adapter, male adapter, female adapter, fpt adapter, reducing adapter, pipe plug, pipe coupler, pipe cap, straight adapter, hex bushing, locknut, mip adapter, fip adapter, mnpt adapter, fnpt adapter, compression adapter, street elbow, compression adapter fitting, iron fitting, push-to-connect adapter, press adapter, wye bend, pipe length, cts compression, compression tee, brass coupling, brass elbow, brass tee, brass nipple, sweat coupling, barb brass insert adapter, insert adapter, female hose adapter, swivel plug, black iron cross, iron cross, tapped cap, square escutcheon, lamp pipe kit
+A small part that joins, turns or caps a pipe. | Leaks, adding a line | Match size, thread and material. Bring the old piece with you.
+google 2359 | Plumbing | Metal pipe and fittings
+
+steel pipe, black steel pipe, galvanized steel pipe, cut pipe, galvanized pipe, black pipe, threaded pipe, brass pipe, steel cut pipe
+Metal pipe with threads on the ends. | Water and gas lines, shelves and rails people build | Match the width and the threads. Gas lines are a job for a licensed plumber.
+google 2216 | Plumbing | Metal pipe and fittings
+
+gas connector, gas line connector, gas range connector, gas valve, gas valve key, log lighter, gas valve flange, gas ball, gas stop, gas regulator
+A flexible line that hooks a gas appliance to the pipe. | Stoves, dryers, water heaters | Never reuse an old one. Test for leaks with soapy water, or have a pro do it.
+google 6841 | Plumbing | Metal pipe and fittings
+
+pipe strap, pipe hanger, pipe clamp, pipe support, repair clamp, hose clamp, bend support, pipe bend support, strut clamp, conduit clamp, j-hook, bell hanger, pipe guard, stud guard, riser clamp, split ring hanger, talon clamp, worm gear clamp, worm drive clamp
+Clamps and hangers that hold pipe in place. | Rattling or sagging pipes | Match the pipe size and use the same metal.
+google 2634 | Plumbing | Pipe supports and sealing
+
+plumbing tape, thread seal tape, pipe cement, pvc cement, pipe sealant, solder, flux, plumber's putty, solder wire, plumbing solder, electrical solder, solder paste, cpvc cement, solvent cement, pipe dope, duct seal compound, rubber gasket, pvc primer, purp primer, primer twin pack
+Tape, cement or solder that seals pipe joints. | Any small plumbing job | Yellow tape is for gas, white for water. Match cement to your plastic.
+google 2212 | Plumbing | Pipe supports and sealing
+
+pipe insulation, pipe sleeve, pipe wrap, foam pipe insulation, pipe cover
+Foam sleeves that wrap around pipes. | Cold basements, hot water lines | Match the pipe size, and copper or iron.
+google 122 | Plumbing | Pipe supports and sealing
+
+water supply line, supply line, faucet supply line, toilet supply line, water connector, braided supply line, water heater connector, water softener connector, icemaker installation kit, ice maker supply line, washing machine connector, dishwasher supply line, toilet connector line, poly tubing, vinyl tubing, clear tubing, tubing, copper oil line
+The flexible hose that feeds water to a faucet, toilet or appliance. | Leaks, any new faucet or toilet | Match both ends and the length. Leave a little slack.
+google 2570 | Plumbing | Valves and supply lines
+
+shutoff valve, stop valve, angle stop, angle stop valve, straight stop valve, straight valve, straight stop, turn straight stop, turn angle, angle valve, supply stop, check valve, flow check, flo-check, solder swing check valve, tank drain valve, drain valve assembly
+The small valve under a sink or toilet that turns off its water. | Repairs without shutting off the house | Know your pipe type: copper, PEX or iron.
+google 2466 | Plumbing | Valves and supply lines
+
+ball valve, gate valve, valve, brass valve, backwater valve, relief valve, mixing valve, tempering valve, swing check valve, solder valve, gas ball valve, water hammer arrestor, valve box, gate valve box, irrigation valve box, valve box and cover, thermal expansion tank, expansion tank, globe valve, butterfly valve, zone valve, ball and waste valve, waste valve
+A valve that opens or closes a pipe. | Shutting off a line, gas or water | Match the pipe size, and check it is rated for what flows through it.
+google 2466 | Plumbing | Valves and supply lines
+
+water pressure gauge, pressure gauge, pressure regulator, pressure reducing valve, gauge
+A gauge or regulator that shows or limits pressure. | Banging pipes, weak or strong water | House water should usually sit between 40 and 80 PSI.
+google 1810 | Plumbing | Valves and supply lines
+
+air admittance valve, vent valve
+A valve that lets air into a drain so it flows and doesn’t smell. | Island sinks, slow drains | Not allowed everywhere. Check your local code.
+google 2466 | Plumbing | Valves and supply lines
+
+sink drain, pop-up drain, sink strainer, basket strainer, shower drain, floor drain, drain cover, drain kit, drain assembly, drain stopper, tub drain, drain, rubber stopper, hair catcher, tub stopper, drain stopper kit, tub rubber stopper, tub drain trim, trip lever, overflow plate, bath waste, tub waste, bathtub drain, shower strainer, sink stopper, tub drain cover, round grate, grate, channel drain, channel grate, trench drain, drain grate, strainer, hair strainer, sink hole cover, bath drain, linear shower drain, linear drain
+The drain, stopper or strainer in a sink, tub or shower. | Leaks, hair clogs, rusty drains | Know if your sink has an overflow hole, and measure the opening.
+google 504637 | Plumbing | Drains
+
+sink trap, p-trap, drain trap, slip joint, tailpiece, bottle trap, round bottle trap, dishwasher branch connector, branch connector
+The curved pipe under a sink that blocks sewer smell. | Leaks or smells under the sink | Bathroom sinks are often 1-1/4 inch and kitchens 1-1/2.
+google 1319 | Plumbing | Drains
+
+drain cleaner, drain opener, drain snake, drain auger, clog remover, clog buster, septic tank treatment, septic treatment, septic restorer, septic system treatment, grease trap treatment, root killer, drain treatment, drain line cleaning kit, condensate drain cleaner, drain gel, fly drain gel, root kill, sewer rod, sink plunger, mini sink plunger
+A liquid or tool that clears a blocked drain. | Slow sinks, hair clogs | Never mix products. Try a snake first on old pipes.
+google 1749 | Plumbing | Drains
+
+faucet part, faucet aerator, aerator, faucet handle, faucet cartridge, faucet stem, faucet connector, faucet repair kit, replacement cartridge, escutcheon, brass faucet stem, faucet hose, faucet deckplate, deck plate, sillcock, quarter-turn sillcock, hose bibb, frost free sillcock, outdoor faucet, faucet sprayer, side sprayer, spray hose, faucet washer, faucet seat, o-ring, o-rings, o-ring kit, bonnet, handle kit, lever handle, faucet handles, hole cover, faucet hole cover, washer assortment, stem, cartridge, cartridge assembly, hydrant, yard hydrant, wall hydrant, freezeless hydrant, vacuum breaker, faucet cover, spout, tub spout diverter, diverter
+Small parts that fix or finish a faucet. | Drips, weak flow, covering extra holes | Bring the old part or the faucet’s brand and model.
+google 2032 | Plumbing | Faucet and toilet parts
+
+toilet part, toilet repair kit, flush valve, fill valve, toilet flapper, wax ring, closet flange, closet bolt, toilet tank lever, toilet lever, wax ring kit, tank to bowl, toilet connector, toilet bolts, toilet seal, toilet handle, toilet gasket, toilet shim, tank lever, toilet seat hinge, urinal flush valve, flushometer, toilet seat bolts, toilet valve, bowl gasket, toilet installation kit
+The parts inside or under a toilet that wear out. | Running toilets, leaks at the floor | Look for your toilet’s brand and model under the tank lid.
+google 2691 | Plumbing | Faucet and toilet parts
+
+water heater, tankless water heater, water heater blanket, water heater element, heating element, water heater pan, water heater stand, water heater timer, water heater vent, anode rod, water heater thermostat, water heater blanket jacket
+A heater for the hot water in your house, or a part for one. | No hot water, old tanks | Match gas or electric, and tank size to your family. Installing is usually extra.
+google 621 | Plumbing | Water heaters, filters and pumps
+
+water filter, water filter cartridge, whole house water filter, replacement water filter, refrigerator water filter, water filtration system, water filter housing, reverse osmosis system, replacement filter, sediment filter, filter cartridge, filter housing, water test kit, shower filter, pitcher filter, water filter pitcher, whole house replacement filter
+A filter that takes taste, dirt or chemicals out of water. | Better tasting water, saving on bottles | Match the cartridge to your housing or fridge. Check how often it needs changing.
+google 765 | Plumbing | Water heaters, filters and pumps
+
+water softener, water softener salt, water dispenser
+A system that softens hard water, the salt it uses, or a cooler for drinking water. | Hard water spots, dry skin | Test how hard your water is first.
+google 1952 | Plumbing | Water heaters, filters and pumps
+
+sump pump, utility pump, well pump, water pump, transfer pump, pond pump, fountain pump, circulator pump, circulator, pump flange, circulator pump flange, float switch, pump switch, pump, condensate pump, sewage pump, effluent pump, jet pump, booster pump, pool cover pump, pressure tank, well tank, pressure switch, pump control, backflow valve, sewage ejector basin system, sewage ejector, septic tank, circulator flange
+A pump that moves water out of a basement, pond or yard. | Wet basements, floods, fountains | Match gallons per hour to how much water you get. A battery backup helps in storms.
+google 500102 | Plumbing | Water heaters, filters and pumps
+
+air vent register, floor register, ceiling register, wall register, baseboard register, vent cover, air grille, return air grille, grille, floor grille, register, diffuser, filter grille, magnetic vent cover, diffuser supply, duct damper, access door, access panel, air deflector, vent deflector, round diffuser, diffuser damper, round diffuser damper, wall vent, vent, sidewall register, eyeball register
+The cover over a heating or cooling vent. | Rusty or broken vent covers | Measure the hole in the floor or wall, not the old cover.
+google 2766 | Heating and cooling | Vents and ducts
+
+air duct, duct, duct pipe, flexible duct, duct elbow, duct cap, duct reducer, dryer vent, dryer vent kit, dryer duct, duct connector, air duct sleeve, duct sleeve, insulation sleeve, ductwork insulation sleeve, round reducer, flexible ducting, vent boot, round boot, oval-to-round boot, stove pipe, chimney pipe, pellet vent, take-off collar, duct starting collar, starting collar, duct hanger, duct clamp, duct strap, vent pipe, plenum, wall thimble, double-wall chimney pipe, vent cap, vent collar, storm collar, ceiling collar, vent flex connector, expandable flex connector, smoke pipe, fan boot, hood transition fan boot, flush clip
+Pipe and parts that carry air to a room or out of a dryer. | Dryers, vents, repairs | Match the diameter. Dryer vents should be metal and short.
+google 499874 | Heating and cooling | Vents and ducts
+
+thermostat, smart thermostat, programmable thermostat, fan speed control, thermostat cover, thermostat guard, wall plate thermostat, zone controller, hvac control, humidistat
+The control for your heat and cooling. | Lower bills, setting a schedule | Look at your old wires. Many smart ones need a C wire.
+google 1897 | Heating and cooling | Thermostats
+
+heater, space heater, electric heater, wall heater, propane heater, patio heater, garage heater, infrared heater, baseboard heater, baseboard heating enclosure, hot water baseboard, baseboard cover, baseboard heating cover, wall furnace, furnace, radiator, steam angle vent, angle vent, filler sleeve, hot water hydronic baseboard, hydronic baseboard, oil nozzle, oil burner electrode assembly, baseboard-heating enclosure, heat cable kit, surface igniter kit, face panel, gas installation kit
+A heater for one room, a patio or a garage. | Cold rooms, garages, outdoor nights | Plug big electric ones straight into the wall. Never run gas ones indoors unless made for it.
+google 611 | Heating and cooling | Heaters and fireplaces
+
+electric fireplace, fireplace insert, fireplace, wood stove, pellet stove, mantel, fireplace mantel
+A fireplace or stove that adds heat and a cozy look. | Living rooms, bedrooms | Electric needs only an outlet. Gas and wood need venting.
+google 6792 | Heating and cooling | Heaters and fireplaces
+
+fan, tower fan, box fan, pedestal fan, floor fan, wall fan, desk fan, jobsite fan, portable fan, misting fan, fan heater, ventilator, air circulator, drum fan, clip fan, air mover, whole house fan, window fan, high velocity fan, blower fan, carpet blower, hybrid cordless fan, cordless fan
+A plug-in or battery fan that moves air. | Hot rooms, workshops, sleeping | Check the size, and if the battery is included.
+google 608 | Heating and cooling | Fans and air conditioners
+
+bath fan, bathroom exhaust fan, exhaust fan, ventilation fan, bath exhaust fan, fan grille, inline fan, fan with light, ventilation fan cover, fan motor, fan cover, exhaust fan cover, bath vent, exhaust fan with light, ventilation kit
+A fan that pulls steam and smells out of a bathroom. | Foggy mirrors, mold | You want about 1 CFM for each square foot of the room. Fewer sones means quieter.
+google 4485 | Heating and cooling | Fans and air conditioners
+
+air conditioner, window air conditioner, portable air conditioner, mini split, ac cover, air conditioner cover, line set, line set kit, ac support bracket, condensate pan, evaporative cooler, swamp cooler, condenser pad, air handler, heat pump, line set cover, portable evaporative cooler
+A unit that cools a room. | Bedrooms, apartments, offices | Match BTUs to room size. About 20 BTU for each square foot is a common start.
+google 605 | Heating and cooling | Fans and air conditioners
+
+air filter, furnace filter, pleated air filter, hvac filter, air conditioner filter, filter, filters, furnace filters, washable filter, vent filter, register filter, filter media
+The square filter in your furnace or air conditioner. | Dust, allergies, lower bills | The size is printed on the old one’s edge. Change it every 1 to 3 months.
+google 6773 | Heating and cooling | Air filters and purifiers
+
+air purifier, air purifier filter
+A fan with a filter that cleans the air in a room. | Allergies, smoke, pets | Add the price of new filters each year.
+google 606 | Heating and cooling | Air filters and purifiers
+
+humidifier, vaporizer
+A machine that adds moisture to dry air. | Winter dryness, stuffy noses | It needs regular cleaning. Check the room size it covers.
+google 613 | Heating and cooling | Air filters and purifiers
+
+dehumidifier, damp absorber
+A machine that pulls water out of damp air. | Basements, musty rooms | Pints per day is how much it can pull. Look for a drain hose option.
+google 607 | Heating and cooling | Air filters and purifiers
+
+phone charger, usb charger, charging cable, usb cable, car charger, wall charger, wireless charger, sync cable, charge and sync cable, ethernet cable, audio cable, phone cable, lightning cable, charging block, usb wall charger, usb-c cable, coaxial cable, power bank, power bank charger, charger block, travel adapter, pocket juice, chargepak, home chargepak, charging pad, charging station, usb adapter, car adapter, cable c, sync type, usb-c port, wireless charge stand, charge stand, power adapter, power adapter wall plug, car fm transmitter, fm transmitter, phone wallet
+A charger, cable or power bank. | Travel, cars, nightstands | Match your phone’s port. Watts tell you how fast it charges.
+google 505295 | Electronics | Phone chargers and mounts
+
+smartphone mount, phone mount, phone holder, tablet stand, phone case, screen protector, phone stand, dash mount, vent mount, charging mount, car mount, proglass iphone, smartphone bar mount, bar mount, tablet mount, flexible tablet mount
+A holder that keeps your phone in place. | Cars, bikes, desks | Check your phone’s size with its case on.
+google 5566 | Electronics | Phone chargers and mounts
+
+speaker, bluetooth speaker, portable speaker, headphones, earbuds, radio, jobsite radio, radio/speaker, packout radio/speaker, bluetooth adapter
+A speaker, radio or headphones. | Yards, job sites, calls | Check battery life and if it can handle water.
+google 249 | Electronics | Speakers, TV and radios
+
+television or mount, tv mount, tv, tv stand, tv wall mount, antenna, projector, sound bar wall mount bracket, sound bar mount, hdmi cable, hdmi extension adaptor, vga adapter, hdmi adapter, indoor antenna, antenna amplifier, digital amplifier
+A TV, or what holds it up. | Living rooms, bedrooms | For a mount, match screen size, weight and the hole pattern on the back.
+google 404 | Electronics | Speakers, TV and radios
+
+walkie talkies, two-way radio, 2-way radio, way radio
+Radios that talk to each other without a phone. | Camping, job sites, kids | Real range is much shorter than the box says.
+google 273 | Electronics | Speakers, TV and radios
+
+smart plug, smart home hub, smart speaker, sensor, remote control, wifi plug, remote, motion sensor, leak detector, water leak detector, smart lighting bridge, smart bridge, smart hub, mesh wi-fi system, wi-fi system, router wi-fi, wifi extender, network cable, ethernet switch, garage door controller, water shutoff, range extender, wi-fi range extender
+A plug or sensor you control with your phone. | Lamps, leaks, routines | Check it works with Alexa, Google or Apple, whichever you use.
+google 127 | Electronics | Smart home and cameras
+
+security camera, video doorbell, doorbell, security system, outdoor security camera, indoor camera, doorbell camera, wired doorbell, door chime, camera system, security camera system, video doorbell camera, smart security camera, stick up cam
+A camera or doorbell that shows you what is outside. | Front doors, packages, driveways | Many charge monthly to save video. Check that first.
+google 362 | Electronics | Smart home and cameras
+
+car care, car wash, car wax, car wash soap, wiper blade, wiper fluid, car cleaner, jump starter, tire shine, floor jack, jack stand, car mat, car battery, auto part, penetrating oil, grease, lubricant, wd-40, tire, windshield washer fluid, car vacuum, brake cleaner, jack, motor treatment, microfiber wash mitt, cam plus, transmission fluid, brake fluid, headlight restoration kit, radiator flush, ground effects, recovery strap, car charger adapter, spray wax, tire sealant, car wash mitt, tire coating, tire foam, trim restorer, plastic restorer, polishing compound, rubbing compound, car charger battery, battery charger car, jumper cables, booster cables, ratchet jack, bottle jack, scissor jack, trolley jack, penetrant, silicone lubricant, silicone spray, dry lube, multi-use product, wd-40 multi-use, anti-seize, car air freshener, seat cover, windshield sun shade, ice scraper car, funnel, oil drain pan, creeper, wheel cleaner, glass repair kit, windshield repair kit, tire repair kit, tire plug kit, tire chains, floor liners, car wash kit, lubricating oil, chain lube, degreaser car, wheel and tire cleaner spray, tire cleaner spray, restoration kit, headlight renewal, synthetic wax, detailer spray, instant detailer spray, paint sealant, ceramic paint sealant, paint correction, paint scratch remover, scratch remover, tar remover, bug and tar remover, car polish, supreme shine protectant, automotive protectant, wax applicator pad, windshield de-icer, car air refresher, roof top cargo bag, cargo bag, emergency flare, wash brush head, shine protectant
+Things that clean, fix or protect a car or trailer. | Washing, winter, road trips | Match your car’s year and model where it matters.
+google 913 | Auto | Car care
+
+utility trailer, trailer, trailer kit, loading ramp, ramp, wheelchair ramp, cargo carrier, trailer accessory, ramp kit, truck ramp, cargo basket, roof rack, hitch cargo carrier, wheelchair ramp kit, threshold ramp, trailer bed kit
+A trailer or ramp for hauling and loading. | Mowers, moving, wheelchairs | Check the weight limit and your hitch size.
+google 4044 | Auto | Trailers and hitches
+
+trailer hitch, hitch, ball mount, hitch ball, trailer light, receiver hitch, trailer jack, hitch lock, wheel chock, loading strap, trailer coupler, coupler lock, trailer wheel, tow hook, ball diameter, drop hitch, adjustable hitch, trailer tire, ball coupler, tri-ball mount, hitch ball mount, receiver adapter, security kit, axle strap, anchor point, recessed anchor point, trailer tie-down, wheel part, axle conversion kit
+Joins a trailer or a rack to a vehicle, or keeps one in place. | Trailers, bike racks, hauling | Match the ball size, the shank size and the weight it is rated for.
+google 8228 | Auto | Trailers and hitches
+
+engine oil, motor oil, small engine oil, 2-cycle oil, bar oil, oil, fuel stabilizer, fuel, engine fuel, spark plug, carburetor, fuel filter, oil filter, engine part, premixed fuel, tune-up kit, antifreeze, antifreeze+coolant, antifreeze plus coolant, coolant, diesel exhaust fluid, power steering fluid, rotella t5 15w40, stop leak, fuel additive, engine cleaner
+Oil, fuel or tune-up parts for cars, mowers and tools. | Oil changes, spring tune-ups | Use the type in your manual, like SAE 30 or 5W-30.
+google 3044 | Auto | Oil and fluids
+
+pet supplies, dog bed, pet bed, pet food, dog crate, pet gate, dog toy, cat litter, dog kennel, leash, dog house, pet door, litter box, pet bowl, cat tree, pet waste bags, pet stain remover, containment collar, receiver collar, in-ground fence, in-ground fence wire, fence collar, dog collar, dog ramp, pet carrier, pet fountain, dog fence, chew toy, dog treat, cat scratcher, pet mat, pet stairs, grooming brush, dog door, pet door wall kit
+Things for dogs, cats and other pets. | New pets, travel, accidents | Go by your pet’s weight and length.
+google 2 | Pets | Pet supplies
+
+baby or pet gate, baby gate, child safety lock, childproofing, outlet plugs, safety gate, cabinet lock, plug protector, plug protectors, door cuff, security gate, dog gate, walk-through gate, corner cushion, cabinet latch, outlet cap, outlet caps, appliance lock, toilet lock, magnetic locking system, magnetic locking system stand alone key
+A gate or lock that keeps little ones out of trouble. | Stairs, kitchens, cabinets | At the top of stairs, use one that screws into the wall.
+google 542 | Baby | Gates and safety
+
+toy, ride-on toy, bubble machine, playset, swing set, swing, trampoline, sandbox, game, water toy, kids toy, basketball hoop, outdoor game, doctor kit, play tent, playhouse, electric ride-on motorcycle, ride-on motorcycle, ride-on car, ride-on toy, play kitchen, dollhouse, slide, climbing holds, swing seat, toy car, building blocks, lego set, water gun, craft kit, puzzle, bounce house, air hockey table, ping pong table, pool table, dartboard, cornhole set, ball, football, basketball, soccer goal, kite, bubble solution, sidewalk chalk
+Something to play with, inside or in the yard. | Kids, birthdays, summer | Check the age on the box.
+google 1253 | Toys and games | Toys
+
+reading glasses, sunglasses, polarized sunglasses, safety readers, m frame sunglasses
+Glasses for close reading or for sun. | Books, menus, driving | Readers come in strengths like 1.50 or 2.00. Know yours.
+google 524 | Health and beauty | Glasses
+
+vitamins or medicine, chewable tablet, chewables, symptom relief stomach tablet, stomach tablet, pain reliever, elbow sleeve, compression elbow sleeve, first aid kit, vitamins
+Something for everyday health. | Medicine cabinets, travel bags | Read the label for who can take it, how much, and the date on the box.
+google 491 | Health and beauty | Health
+
+bbq sauce, sweet rub, seasoning, marinade, snacks, drink mix, bottled water, water delivery, rub, bbq rub, sports drink, sport drink, energy drink, soda, lemonade, jerky, candy, peanuts, dipping sauce, syr
+Food and flavor for cooking or snacks. | Grilling, gifts | Check the date and ingredients if you have allergies.
+google 427 | Food and drinks | Sauces and drinks

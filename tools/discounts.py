@@ -279,7 +279,7 @@ def main():
                 seen, lost_on = TODAY, ''
             elif lost:
                 gone.append(f'{x[0]}: {lost}')
-                gone += ['    it says: ' + m.strip() for m in re.findall(r'[^.!?]{0,110}(?:\bfree\b|\$\d|\d%)[^.!?]{0,110}', t, re.I)[:7]]
+                gone += ['    it says: ' + m.strip() for m in re.findall(r'[^.!?]{0,110}(?:\bfree\b|\$\d|\d%)[^.!?]{0,110}', t, re.I)[:7] or [t[:200]]]
                 lost_on = lost_on or TODAY
             if not seen:  # a new line stays out until its own page has said the same thing once
                 wait.append(x[0])

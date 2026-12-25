@@ -83,13 +83,13 @@ def offers():
         if '¢' in fig:
             worth = int(re.match(r'\d+', fig)[0]) * GALLONS / 100
         yield id, 'days', 'Gas' if '¢' in fig else 'Food' if id in FOOD else 'Kids' if 'Kids' in name else 'Shopping' if id.startswith('walgreens') else 'Fun', name, fig, worth, False, f'{what} {how}', TODAY if str(HERE.isoweekday() % 7) in days and nth in ('', str((HERE.day + 6) // 7)) else '', seen, ''
-    for id, name, k, fig, what, how, worth, _, _, seen, _ in filter(ok, dis.get('join', [])):
+    for id, name, k, fig, what, how, worth, *_, seen, _ in filter(ok, dis.get('join', [])):
         yield id, 'join', k, name, fig, worth, False, f'{what} {how}', ends(f'{what} {how}'), seen, ''
     for name, cents, store, on, last, url, _, *since in load('d-games.json').get('items', []):
         yield 'game-' + url.split('/')[-1], 'games', 'Games', name, 'Free', cents / 100, True, f'{store} account', last[:10], str(HERE), since[0] if since else ''
 
 
-EASY = [(12, r'credit check'), (6, r'\$(?:[3-9]|\d\d),\d{3} in direct'), (14, r'direct deposit|paychecks|qualifying (?:activities|transactions)'), (10, r'some items only'), (8, r'then it costs|then \$[\d.]+ a month unless|until you stop it|\$\d+ a month\.'), (5, r'after you spend|debit purchases|paid up front'),
+EASY = [(12, r'credit check'), (6, r'\$(?:[3-9]|\d\d),\d{3} in direct'), (14, r'direct deposit|paychecks|qualifying (?:activities|transactions)'), (5, r'some items only'), (8, r'then it costs|then \$[\d.]+ a month unless|until you stop it|\$\d+ a month\.'), (5, r'after you spend|debit purchases|paid up front'),
         (4, r'with an? \$\d+ purchase|with (?:a|your first) \$\d+ order|when you buy|when you spend|with a grown-up|with (?:any|a) purchase|grown-up order|a purchase of \$'), (4, r'monthly fee|for \$[\d.]+ a month'),
         (3, r'\b(?:join|sign up|register|app|members?|account|code)\b'), (8, r'ages 18 to 24|SNAP|fourth grade|ages 55|incomes? of|customers, in the'),
         (4, r'not in [A-Z]|local partner|takes part|one (?:Tuesday|Friday)|app shows which|check your own|card needed'), (3, r'new (?:checking |chase )?(?:customers|subscribers|lines)|have not had|first-time|never had')]

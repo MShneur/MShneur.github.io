@@ -3,14 +3,15 @@
 gas station rewards, cards and bank accounts that pay, and offers that come back on the same day of the week.
 
 Each line below was read on the page it links to. Every run opens those pages again and looks for the words that back
-the claim. Found: the line gets today's date. The page opens but the words are gone for three days: the figure comes
+the claim. A page that is empty to a simple reader is opened once more in a normal browser. Found: the line gets today's date. The page opens but the words are gone for three days: the figure comes
 off the site and only the link stays. A page that turns automatic visits away keeps the date a person last read
-it, and the site drops the figure once that is 90 days old. So nothing here needs looking after, it only gets shorter.
+it, and the site drops the figure once that is 90 days old. A new line shows up only after its page has said the same thing
+once. So nothing here needs looking after, it only gets shorter.
 
   python3 tools/discounts.py            write the file
   python3 tools/discounts.py --look     only print what each page says
 """
-import concurrent.futures as cf, datetime as dt, gzip, html, json, os, re, sys, urllib.request
+import concurrent.futures as cf, datetime as dt, gzip, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-discounts.json')
 READ = '2026-12-24'  # the day every page below was last read through
@@ -208,8 +209,19 @@ GO = {'prime-t': 'https://www.amazon.com/prime' + TAG, 'prime-y': 'https://www.a
 PARTS = [('who', WHO), ('again', AGAIN), ('free', FREE), ('gas', GAS), ('cards', CARDS), ('banks', BANKS), ('days', DAYS), ('join', JOIN)]
 
 
+def words(s, url, at=''):
+    """The words on a page, or None when there is nothing on it worth reading."""
+    head = ' '.join(re.findall(r'<meta[^>]+name="description"[^>]+content="([^"]*)', s))
+    text = re.sub(r'\s+', ' ', html.unescape(head + ' ' + re.sub('<[^>]+>', ' ', re.sub(r'<(script|style|svg)\b.*?</\1>', '', s, flags=re.S))))
+    # an empty shell, a robot check or a trip back to the front page says nothing about the offer
+    if len(text) < 500 or 'blocked?' in at or re.search(r'Robot or human|Access Denied|Page Not Found|Just a moment', text[:400]):
+        print('nothing to read:', url, len(text), file=sys.stderr)
+        return None
+    return text
+
+
 def page(url):
-    """The words on a page, or None when it would not open."""
+    """Read a page the simple way."""
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; feed reader)', 'Accept-Language': 'en-US'}), timeout=20)
         s = r.read(6_000_000)
@@ -217,13 +229,26 @@ def page(url):
     except Exception as e:
         print('did not open:', url, type(e).__name__, str(e)[:40], file=sys.stderr)
         return None
-    head = ' '.join(re.findall(r'<meta[^>]+name="description"[^>]+content="([^"]*)', s))
-    text = re.sub(r'\s+', ' ', html.unescape(head + ' ' + re.sub('<[^>]+>', ' ', re.sub(r'<(script|style|svg)\b.*?</\1>', '', s, flags=re.S))))
-    # an empty shell, a robot check or a trip back to the front page says nothing about the offer
-    if len(text) < 500 or 'blocked?' in r.url or re.search(r'Robot or human|Access Denied|Page Not Found', text[:400]):
-        print('nothing to read:', url, len(text), file=sys.stderr)
+    return words(s, url, r.url)
+
+
+CHROME = next(filter(None, map(shutil.which, ('google-chrome', 'chromium', 'chrome'))), os.environ.get('CHROME', ''))
+
+
+def browser(url):
+    """Open a page once in plain Chrome, for the ones that stay empty without it. Chrome says what it is and nothing is
+    disguised, so a company that does not want automatic visits can still say no, and then we leave it."""
+    try:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            s = subprocess.run([CHROME, '--headless=new', *['--no-sandbox'] * (os.geteuid() == 0), '--disable-gpu', '--mute-audio', '--lang=en-US', f'--user-data-dir={d}', '--virtual-time-budget=9000', '--timeout=20000', '--dump-dom', url],
+                               capture_output=True, timeout=35).stdout.decode('utf8', 'replace')
+    except Exception as e:
+        print('browser could not open:', url, type(e).__name__, file=sys.stderr)
         return None
-    return text
+    t = words(s, url)
+    if t:
+        print('read in the browser:', url, file=sys.stderr)
+    return t
 
 
 def main():
@@ -234,6 +259,9 @@ def main():
     urls = sorted({x[-2] for _, l in PARTS for x in l})
     with cf.ThreadPoolExecutor(12) as p:
         text = dict(zip(urls, p.map(page, urls)))
+    again = [u for u in urls if text[u] is None] if CHROME else []
+    with cf.ThreadPoolExecutor(4) as p:
+        text.update(zip(again, p.map(browser, again)))
     opened = sum(t is not None for t in text.values())
     rows, gone, wait = {}, [], []
     for part, l in PARTS:
@@ -250,12 +278,13 @@ def main():
                 seen, lost_on = TODAY, ''
             elif lost:
                 gone.append(f'{x[0]}: {lost}')
+                gone += ['    it says: ' + m.strip() for m in re.findall(r'[^.!?]{0,110}(?:\bfree\b|\$\d|\d%)[^.!?]{0,110}', t, re.I)[:7]]
                 lost_on = lost_on or TODAY
             if not seen:  # a new line stays out until its own page has said the same thing once
                 wait.append(x[0])
                 continue
             rows[part].append([*keep, GO.get(x[0], url), seen, lost_on])
-    print(f'{opened} of {len(urls)} pages opened,', len(gone), 'claims not found', *gone, sep='\n  ')
+    print(f'{opened} of {len(urls)} pages opened, {len(again)} of them tried in the browser. Claims not found:', *gone, sep='\n  ')
     print('waiting for their page to say it once:', ' '.join(wait) or 'none')
     if look:
         return

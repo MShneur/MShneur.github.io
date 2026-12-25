@@ -1,5 +1,5 @@
 // Made by tools/stores.py. Do not edit by hand. "big" and "again" come from DealNews (dealnews.com), in their words and with their links.
-const STORES={"bigMade":"2026-12-25T03:46Z","againMade":"2026-12-25T03:46Z","onlineMade":"2026-12-25T03:46Z","online":[
+const STORES={"bigMade":"2026-12-25T03:51Z","againMade":"2026-12-25T03:51Z","onlineMade":"2026-12-25T03:51Z","online":[
 ["Arccaptain","PT31 plasma cutting torch",990,4999,"https://www.arccaptain.com/products/arccaptain-pt31-plasma-cutter-torch","0613/8458/9369/files/PT31_Plasma_Cutting_Torch_9.png?v=1744960746",52929,[14,3,373,394],"s",400,400,"Cutting torch"],
 ["Best Choice Products","Square solar LED lighted patio umbrella",5999,19999,"https://bestchoiceproducts.com/products/square-solar-led-lighted-patio-umbrella-w-faux-wood-texture-9ft?variant=43720372453562","0636/7991/files/SKY7972LRG-1.jpg?v=1738624542",33479,[6,23,390,365],"s",400,400,"Patio umbrella"],
 ["ProtoArc","Flexer Pro office chair",12999,39999,"https://www.protoarc.com/products/flexer-pro-ergonomic-chair","0551/3972/9497/files/43.webp?v=1767778345",56905,[72,53,256,394],"s",400,500,"Office chair"],

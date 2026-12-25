@@ -168,7 +168,7 @@ def online():
 
 # Turn on only after savingsfor.me is listed as a website in the owner's Impact account. Online deals then use that account's
 # own links, and the site marks each one as a paid link by itself.
-PAID = False
+PAID = True
 
 
 def main():

@@ -120,7 +120,13 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $LISTS
           git commit -m 'Refresh deals'
-          git push
+          # someone else may have changed the site in the meantime: put the lists on top of that and try again
+          for try in 1 2 3 4; do
+            git push && break
+            [ "$try" = 4 ] && exit 1
+            sleep $((try * 3))
+            git pull --quiet --rebase -X theirs origin "$GITHUB_REF_NAME"
+          done
           # a test run on another branch saves there and leaves the live site alone
           if [ "$GITHUB_REF" = refs/heads/main ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
       - name: Say so if a list could not be refreshed

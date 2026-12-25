@@ -11,7 +11,7 @@ Each file is kept as it was if the new one looks wrong.
   python3 tools/everyday.py [--only shelf|staples] [--if-older HOURS] [--dumps FOLDER]
 """
 import argparse, collections, datetime as dt, gzip, json, os, re, sys, tempfile, time, urllib.parse, shutil
-from stores import NEWS, NOW, get, store
+from stores import NEWS, NOT_OURS, NOW, get, store
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DUMPS = 'https://prices.openfoodfacts.org/data/'
@@ -84,10 +84,10 @@ def staples():
             print('no feed today:', q, type(e).__name__, e, file=sys.stderr)
             continue
         need = {stem(w) for w in re.findall(r'[a-z]+', q) if len(w) > 1}
-        for shop, *d in store(xml, named=True, oldest=75, most=20):
-            if need <= {stem(w) for w in re.findall(r'[a-z]+', d[0].lower())}:
+        for shop, *d in store(xml, named=True, oldest=75, most=80):
+            if not NOT_OURS.match(shop) and need <= {stem(w) for w in re.findall(r'[a-z]+', d[0].lower())}:
                 seen[d[1]] = [shop, *d]
-    if len(seen) < 60:
+    if len(seen) < 25:
         raise ValueError(f'only {len(seen)} deals')
     return {'about': 'Deals found by DealNews (https://www.dealnews.com). The titles, pictures and links are theirs.', 'made': f'{NOW:%Y-%m-%dT%H:%MZ}', 'items': sorted(seen.values(), key=lambda d: d[3], reverse=True)}
 

@@ -17,7 +17,9 @@ from deals import CAPS, look
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-stores.js')
 NEWS, PICS, SHOPIFY = 'https://www.dealnews.com/', 'https://d.dlnws.com/', 'https://cdn.shopify.com/s/files/1/'
-BIG = [('Walmart', 's321/Walmart'), ('Target', 's318/Target'), ('Best Buy', 's560/Best-Buy'), ('Amazon', 's313/Amazon'), ("Lowe's", 's1308/Lowes'),
+# Amazon lets a site show only the prices its own program sends, so no feed's Amazon deals are kept.
+NOT_OURS = re.compile(r'amazon\b', re.I)
+BIG = [('Walmart', 's321/Walmart'), ('Target', 's318/Target'), ('Best Buy', 's560/Best-Buy'), ("Lowe's", 's1308/Lowes'),
        ('Home Depot', 's958/Home-Depot'), ('Costco', 's897/Costco'), ("Sam's Club", 's857/Sams-Club'), ("Kohl's", 's1009/Kohls'), ("Macy's", 's288/Macys'),
        ('Walgreens', 's289/Walgreens'), ('Staples', 's274/Staples'), ('eBay', 's50/eBay'), ('Woot', 's1692/Woot-An-Amazon-Company')]
 PER_STORE, FRESH_DAYS, OLDEST_DAYS = 16, 10, 30  # a deal with no end date counts as over after 10 days
@@ -93,7 +95,7 @@ def again(old):
             continue
         for d in deals:
             how = next((k for k, w in USED if re.search(w, d[1], re.I)), '')
-            if not how or not d[0] or d[1] in seen or re.search(r'auction|bidding|ebay live', d[1], re.I):
+            if not how or not d[0] or NOT_OURS.match(d[0]) or d[1] in seen or re.search(r'auction|bidding|ebay live', d[1], re.I):
                 continue
             seen.add(d[1])
             out.append([*d, how, next((k for k, w in KIND if re.search(w, d[1], re.I)), 'Home and tools')])

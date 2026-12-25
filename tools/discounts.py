@@ -49,8 +49,8 @@ WHO = [
     ('peacock', 'Peacock', 's', 'a', '$6.99 a month', 'Premium, instead of $12.99, for 12 months.', 'Prove enrollment every year.', 'https://www.peacocktv.com/student', [r'\$12\.99 \$6\.99/mo']),
     ('headspace', 'Headspace', 's', 'a', '85% off', 'The meditation and sleep app.', 'Verify with SheerID.', 'https://www.headspace.com/studentplan', [r'85% off, just for students']),
     ('headspace-t', 'Headspace', 't', 'a', 'Free', 'The meditation and sleep app.', 'For K-12 teachers and school staff.', 'https://www.headspace.com/educators', [r'free Headspace access to K-12 educators']),
-    ('prime-s', 'Amazon Prime', 's', 's', '$7.49 a month', 'Prime for Young Adults, instead of $14.99.', 'Prove your age or enrollment.', 'https://www.amazon.com/amazonprime/student', [r'Prime for Young Adults \$7\.49']),
-    ('prime-l', 'Amazon Prime', 'l', 's', '$6.99 a month', 'Prime Access, instead of $14.99, with everything in Prime.', 'SNAP, Medicaid, WIC and some other programs count.', 'https://www.aboutamazon.com/news/retail/amazon-prime-access-discounted-membership', [r'\$6\.99 per month', r'government assistance']),
+    ('prime-s', 'Amazon Prime', 's', 's', 'Half price', 'Prime for Young Adults, compared with regular Prime.', 'Prove your age or enrollment.', 'https://www.amazon.com/amazonprime/student', [r'Prime for Young Adults \$7\.49']),
+    ('prime-l', 'Amazon Prime', 'l', 's', '53% off', 'Prime Access, with everything in Prime.', 'SNAP, Medicaid, WIC and some other programs count.', 'https://www.aboutamazon.com/news/retail/amazon-prime-access-discounted-membership', [r'\$6\.99 per month', r'government assistance']),
     ('walmart-l', 'Walmart+', 'l', 's', '50% off', 'Walmart+ Assist, with everything in Walmart+.', 'SNAP, WIC, Medicaid and some other programs count.', 'https://www.walmart.com/plus/assist', [r'50% off|half', r'Assist']),
     ('walgreens-o', 'Walgreens', 'o', 's', '20% off', 'Seniors Day, the first Tuesday of the month. Regular-price items.', 'For myWalgreens members 55 and over.', 'https://www.walgreens.com/topic/promotion/seniorday.jsp', [r'20 ?% OFF', r'once a month on the first Tuesday', r'55\+']),
     ('7eleven', '7-Eleven', 'stnfm', 's', '5¢ off a gallon', 'Extra, on up to 25 gallons a fill-up.', 'Verify in the 7-Eleven app.', IDME + '12748-7-eleven', [r'5¢/gal for Nurses', r'5¢/gal for Teachers', r'up to 25 gallons']),
@@ -93,14 +93,15 @@ AGAIN = [
     ('Amazon Renewed', 'p', 'Many brands', '90 days', 'https://www.amazon.com/b/?node=12653393011', [r'within 90 days of receipt']),
 ]
 # id, name, t a free trial, d nearly free, f free for good or k for kids, figure, what, the catch, page, words. A trial always says what it costs afterwards.
+# Amazon's own plans are the exception: a site may only show the prices Amazon's program sends it, so those lines name a share off, or say the price comes before you join.
 FREE = [
     ('spotify-t', 'Spotify Premium', 't', '3 months', 'Then $12.99 a month.', 'If you have not had Premium before.', 'https://www.spotify.com/us/premium/', [r'\$0 for 3 months, then \$12\.99 per month', r"haven't tried Premium before"]),
     ('apple-music', 'Apple Music', 't', '3 months', 'Then $11.99 a month.', 'For a limited time.', 'https://www.apple.com/apple-music/', [r'For a limited time, get 3 months of Apple Music free', r'\$11\.99 per month after your free trial']),
-    ('prime-t', 'Amazon Prime', 't', '30 days', 'Then $14.99 a month.', 'Cancel any time.', 'https://www.amazon.com/amazonprime', [r'free 30-day trial of Prime', r'\$14\.99 per month']),
-    ('music-t', 'Amazon Music Unlimited', 't', '3 months', 'Then $12.99 a month, or $11.99 with Prime.', 'For new subscribers, until January 11.', 'https://www.amazon.com/music/unlimited', [r'\$0 for 3 months', r'\$12\.99/mo \(\$11\.99/mo for Prime']),
-    ('prime-y', 'Prime for Young Adults', 't', '6 months', 'Then $7.49 a month.', 'For ages 18 to 24 and college students.', 'https://www.amazon.com/joinyoungadult', [r'6-month trial for \$0', r'auto-renews at \$7\.49']),
-    ('prime-a', 'Prime Access', 't', '30 days', 'Then $6.99 a month.', 'With SNAP, Medicaid, WIC and some other programs.', 'https://www.amazon.com/qualify', [r'Prime Access free for 30 days', r'\$6\.99/month']),
-    ('audible-d', 'Audible Standard', 'd', '99¢ a month', 'For 4 months, then $8.99 a month.', 'Until January 3. Comes with $20 to spend at Audible.', 'https://www.amazon.com/hz/audible/arya/mlp', [r'4 months of Audible Standard for \$0\.99 a month', r'renews at \$8\.99/mo']),
+    ('prime-t', 'Amazon Prime', 't', '30 days', 'Then it renews monthly.', 'You see the price first. Cancel any time.', 'https://www.amazon.com/amazonprime', [r'free 30-day trial of Prime', r'\$14\.99 per month']),
+    ('music-t', 'Amazon Music Unlimited', 't', '3 months', 'Then it renews monthly.', 'You see the price first. For new subscribers, until January 11.', 'https://www.amazon.com/music/unlimited', [r'\$0 for 3 months', r'\$12\.99/mo \(\$11\.99/mo for Prime']),
+    ('prime-y', 'Prime for Young Adults', 't', '6 months', 'Then half the regular Prime price.', 'For ages 18 to 24 and college students.', 'https://www.amazon.com/joinyoungadult', [r'6-month trial for \$0', r'auto-renews at \$7\.49']),
+    ('prime-a', 'Prime Access', 't', '30 days', 'Then 53% off the regular Prime price.', 'With SNAP, Medicaid, WIC and some other programs.', 'https://www.amazon.com/qualify', [r'Prime Access free for 30 days', r'\$6\.99/month']),
+    ('audible-d', 'Audible Standard', 'd', '88% off', 'For 4 months, then the regular price.', 'Until January 3. Comes with $20 to spend at Audible.', 'https://www.amazon.com/hz/audible/arya/mlp', [r'4 months of Audible Standard for \$0\.99 a month', r'renews at \$8\.99/mo']),
     ('strava-t', 'Strava', 't', '30 days', 'Then $79.99 a year, plus tax.', 'You get a reminder two days before.', 'https://www.strava.com/subscribe', [r'30-day trial for \$0', r'\$79\.99/year', r'2 days before Get a reminder']),
     ('instacart-t', 'Instacart+', 't', '14 days', 'Then $99 a year.', 'Grocery delivery. Service fees still apply.', 'https://www.instacart.com/instacart-plus', [r'Try free for (?:14 days|2 weeks)', r'\$99/year']),
     ('calm-t', 'Calm Premium', 't', '14 days', 'Then $79.99 a year.', 'Sleep and meditation.', 'https://www.calm.com/', [r'14-Day Free Trial', r'yearly subscription is \$79\.99']),
@@ -187,7 +188,7 @@ JOIN = [(x['id'], x['company'], x['kind'], x['figure'], x['what'], x['how'], x['
 # the last day of an offer that says when it ends
 ENDS = {'music-t': '2027-01-10', 'audible-d': '2027-01-03', 'chase-q': '2027-03-31', 'truist': '2027-02-02', 'sofi': '2027-12-31'} | {x['id']: x['ends'] for x in OFFERS if 'ends' in x}
 # Amazon links carry our tag and go to the page Amazon names for each plan. The site marks them as paid links.
-TAG = '?tag=mstep0a-20'
+TAG = '?tag=savingsfor.me-20'
 GO = {'prime-t': 'https://www.amazon.com/prime' + TAG, 'prime-y': 'https://www.amazon.com/joinyoungadult' + TAG, 'prime-s': 'https://www.amazon.com/joinyoungadult' + TAG,
       'prime-a': 'https://amazon.com/qualify' + TAG, 'prime-l': 'https://amazon.com/qualify' + TAG, 'music-t': 'https://www.amazon.com/music/unlimited' + TAG,
       'audible-d': 'https://www.amazon.com/hz/audible/arya/mlp' + TAG}

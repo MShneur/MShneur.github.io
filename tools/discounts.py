@@ -96,6 +96,7 @@ AGAIN = [
 # id, name, t a free trial, d nearly free, f free for good or k for kids, figure, what, the catch, page, words. A trial always says what it costs afterwards.
 # Amazon's own plans are the exception: a site may only show the prices Amazon's program sends it, so those lines name a share off, or say the price comes before you join.
 FREE = [
+    ('chatgpt-business-t', 'ChatGPT Business', 't', '1 month', 'Up to five Standard seats. Then $25 per seat monthly or $20 per seat per month billed annually; check your checkout total.', 'Only if your account shows the offer for a new workspace. Credit card required. Renews unless canceled.', 'https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business', [r'trial offer while signed in and your account qualifies', r'up to five Standard seats free for one month', r'A credit card is required', r'price and billing interval shown at checkout unless you cancel', r'Standard seats are \$20 per month billed annually, or \$25 per month billed monthly']),
     ('spotify-t', 'Spotify Premium', 't', '3 months', 'Then $12.99 a month.', 'If you have not had Premium before.', 'https://www.spotify.com/us/premium/', [r'\$0 for 3 months, then \$12\.99 per month', r"haven't tried Premium before"]),
     ('apple-music', 'Apple Music', 't', '3 months', 'Then $11.99 a month.', 'For a limited time.', 'https://www.apple.com/apple-music/', [r'For a limited time, get 3 months of Apple Music free', r'\$11\.99 per month after your free trial']),
     ('prime-t', 'Amazon Prime', 't', '30 days', 'Then it renews monthly.', 'You see the price first. Cancel any time.', 'https://www.amazon.com/amazonprime', [r'free 30-day trial of Prime', r'\$14\.99 per month']),
@@ -247,6 +248,10 @@ def sale(t):
             return say.format(max(n)), max(n)
 
 
+# Account-specific trials must be verified afresh, and a failed fetch is not retried in Chromium.
+CURRENT_TRIALS = {'chatgpt-business-t'}
+
+
 def main():
     look, was = '--look' in sys.argv, {}
     if os.path.exists(OUT):
@@ -255,7 +260,8 @@ def main():
     urls = sorted({x[-2] for _, l in PARTS for x in l})
     with cf.ThreadPoolExecutor(12) as p:
         text = dict(zip(urls, p.map(page, urls)))
-    again = [u for u in urls if text[u] is None] if CHROME else []
+    no_browser_retry = {x[-2] for _, rows in PARTS for x in rows if x[0] in CURRENT_TRIALS}
+    again = [u for u in urls if text[u] is None and u not in no_browser_retry] if CHROME else []
     with cf.ThreadPoolExecutor(4) as p:
         text.update(zip(again, p.map(browser, again)))
     opened = sum(t is not None for t in text.values())
@@ -278,6 +284,9 @@ def main():
             seen = max(seen, READ) if seen else ''
             t = text[url]
             lost = [] if t is None else [w for w in words if not re.search(w, t, re.I)]
+            if x[0] in CURRENT_TRIALS and (t is None or lost):
+                wait.append(x[0])
+                continue
             if t is not None and not lost:
                 seen, lost_on = TODAY, ''
             elif lost:

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Impact Brand Exporter - Mobile Stable v2
 // @namespace    https://local.tools/impact-brand-exporter-mobile-v2
-// @version      2.0.0
+// @version      2.1.0
 // @description  Save Impact All Brands table rows (name, domain, category, payout and badges) while scrolling the lazy-loaded list; export CSV locally.
 // @match        https://app.impact.com/*
 // @match        https://*.app.impact.com/*
@@ -15,7 +15,7 @@
 'use strict';
 if (window.__impactBrandExporterMobileV2Loaded) return;
 window.__impactBrandExporterMobileV2Loaded = true;
-const CONFIG = Object.freeze({ delayMs: 1150, bottomIdleLimit: 20, maxSteps: 12000, textLimit: 1500 });
+const CONFIG = Object.freeze({ delayMs: 220, settleMs: 420, bottomIdleLimit: 32, maxSteps: 12000, textLimit: 1500 });
 const TABLE_ROW_SELECTOR = '.scrollable-data-view-container .table-body > .table-row';
 const TABLE_SCROLL_SELECTOR = '.scrollable-data-view-container';
 const state = {
@@ -62,7 +62,7 @@ panel.innerHTML = `
     #impact-brand-exporter-v2-panel #ibe-help{font-size:16px!important}
   }
 </style>
-  <strong>Impact Brand Exporter v2.0</strong>
+  <strong>Impact Brand Exporter v2.1 - Fast jump</strong>
   <div id="ibe-count">0 brands collected</div>
   <div id="ibe-status" role="status">Open All Brands, then press Start.</div>
   <div class="ibe-buttons">
@@ -275,7 +275,7 @@ status();
 function scrollerFor(card) {
 if (state.mode === 'table') {
 const fixed = document.querySelector(TABLE_SCROLL_SELECTOR);
-if (fixed) return fixed;
+if (fixed && fixed.scrollHeight > fixed.clientHeight + 20) return fixed;
 }
 for (let n = card?.parentElement || state.listParent; n && n !== document.body; n = n.parentElement) {
 const css = getComputedStyle(n);
@@ -289,10 +289,19 @@ return { page, top: page ? (document.scrollingElement?.scrollTop || window.scrol
 height: node.scrollHeight, client: page ? window.innerHeight : node.clientHeight };
 }
 function scroll(node, before) {
-const target = Math.min(Math.max(0, before.height - before.client), before.top + Math.max(300, Math.floor(before.client * .82)));
-if (before.page) window.scrollTo(0, target);
-else node.scrollTop = target;
-node.dispatchEvent(new Event('scroll', { bubbles: true }));
+  const end = Math.max(0, before.height - before.client);
+  // Jump to the end of the currently loaded batch, not past unseen virtual rows.
+  const rows = state.mode === 'table' ? currentCards() : [];
+  const samples = rows.slice(0, 6).map((r) => r.getBoundingClientRect().height).filter((h) => h > 10);
+  const rowHeight = samples.length ? samples.reduce((a, b) => a + b, 0) / samples.length : 90;
+  const virtualized = rows.length > 5 && before.height > Math.max(12000, rows.length * rowHeight * 3);
+  const target = virtualized
+    ? Math.min(end, before.top + Math.max(before.client * .8, rowHeight * 3))
+    : end;
+  if (before.page) window.scrollTo(0, target);
+  else node.scrollTop = target;
+  node.dispatchEvent(new Event('scroll', { bubbles: true }));
+  return virtualized;
 }
 function clickNextOrMore() {
 const buttons = [...document.querySelectorAll('button,[role="button"]')].filter((n) => visible(n) && !panel.contains(n) && !n.disabled);
@@ -329,7 +338,7 @@ status(`${prefix}${reason === 'end' && partial ? ' List stopped growing; retry S
 }
 async function run(token) {
 state.running = true; state.paused = false; state.idle = 0; state.finished = false;
-status('Scrolling and collecting Impact brands…');
+status('Fast jump: reaching the end of each loaded batch and collecting every row…');
 let finishReason = 'idle';
 while (state.running && token === state.session && state.steps < CONFIG.maxSteps) {
 capture();
@@ -339,25 +348,36 @@ const rows = currentCards();
 const scroller = scrollerFor(rows.find(visible) || rows[0] || state.sampleCard);
 if (!scroller) { finishReason = 'missing'; break; }
 const before = stats(scroller);
-scroll(scroller, before);
+const virtualized = scroll(scroller, before);
 await sleep(CONFIG.delayMs);
 if (!state.running || token !== state.session) return;
 capture();
-const after = stats(scroller);
-const bottom = after.top + after.client >= after.height - 8;
+let after = stats(scroller);
+let bottom = after.top + after.client >= after.height - 8;
 let moved = after.top > before.top + 2;
 let newData = state.records.size > startCount || after.height > before.height + 2;
+// Allow an in-flight lazy-load batch a short additional grace period.
+if (bottom && !newData) {
+  await sleep(CONFIG.settleMs);
+  if (!state.running || token !== state.session) return;
+  capture();
+  const later = stats(scroller);
+  newData = state.records.size > startCount || later.height > after.height + 2;
+  moved = moved || later.top > after.top + 2;
+  after = later;
+  bottom = after.top + after.client >= after.height - 8;
+}
 if (bottom && !newData && clickNextOrMore()) {
-await sleep(CONFIG.delayMs + 250);
-if (!state.running || token !== state.session) return;
-capture();
-const later = stats(scroller);
-newData = state.records.size > startCount || later.height > after.height + 2;
-moved = moved || later.top > after.top + 2;
+  await sleep(CONFIG.settleMs);
+  if (!state.running || token !== state.session) return;
+  capture();
+  const later = stats(scroller);
+  newData = state.records.size > startCount || later.height > after.height + 2;
+  moved = moved || later.top > after.top + 2;
 }
 state.idle = bottom && !newData && !moved ? state.idle + 1 : 0;
 state.steps++;
-status(`Step ${state.steps.toLocaleString()}; ${state.records.size.toLocaleString()} collected.${state.idle ? ` Waiting for more rows (${state.idle}/${CONFIG.bottomIdleLimit}).` : ''}`);
+status(`Fast jump ${state.steps.toLocaleString()}${virtualized ? " (virtualized-safe)" : ""}; ${state.records.size.toLocaleString()} collected.${state.idle ? ` Waiting for more rows (${state.idle}/${CONFIG.bottomIdleLimit}).` : ''}`);
 if (state.idle >= CONFIG.bottomIdleLimit) { finishReason = 'idle'; break; }
 }
 if (token !== state.session) return;

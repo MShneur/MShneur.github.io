@@ -15,7 +15,7 @@ const src=b=>'data:image/webp;base64,'+b;
 function get(){
  return busy||=(async()=>{err='';try{const r=await Account.finds(PAGE,items.length);total=r?.total||0;items=items.concat((r?.items||[]).filter(n=>!items.some(x=>x.product_id===n.product_id)))}catch(e){err=e.code||'busy'}busy=null})()}
 const card=(x,i)=>{const p=x.pictures.find(q=>q.thumb)||x.pictures[0],n=esc(x.name);
- return `<div class="it"><button class="stand" data-find="${i}" tabindex="-1" aria-hidden="true"><img alt="" width="360" height="360" loading="lazy" src="${src(p.thumb)}"></button><span class="lab">${n}</span><div class="hang"><button class="tag solo" data-find="${i}" style="--t:${TILT[i%5]}deg"><span class="vh">${n}, </span><span class="cent">1¢</span><em>See proof</em></button></div></div>`};
+ return `<div class="it"><button class="stand" data-find="${i}" tabindex="-1" aria-hidden="true"><img alt="" width="360" height="360" loading="lazy" src="${src(p.thumb)}"></button><span class="lab">${n}</span><div class="hang"><button class="tag solo" data-find="${i}" style="--t:${TILT[i%5]}deg"><span class="vh">${n}, </span><span class="cent">1¢</span><em>See proof</em></button></div>${onA(x.name,' sm')}</div>`};
 function paint(focus){
  const box=$('finds'),row=box?.querySelector('.row'),cap=box?.querySelector('.cap2');if(!row||box.dataset.on!=='yes')return;
  const x=row.scrollLeft;row.classList.add('pf');row.setAttribute('aria-label','Penny shelf');

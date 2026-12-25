@@ -157,13 +157,18 @@ def online():
         per[x['retailer_slug']] += 1
         keep = '&'.join(p for p in page.query.split('&') if p.startswith('variant='))
         logo = re.fullmatch(r'/c/\d+/\d+/(\d+)', aff.path)
-        picked.append([x['retailer_name'], name, now, was, f'https://{page.netloc}{page.path}' + (f'?{keep}' if keep else ''), pic[len(SHOPIFY):],
+        picked.append([x['retailer_name'], name, now, was, x['url'] if PAID and logo else f'https://{page.netloc}{page.path}' + (f'?{keep}' if keep else ''), pic[len(SHOPIFY):],
                        int(logo[1]) if logo else 0, box, mode, *im.size, short if len(short) <= 22 else short.split()[-1].capitalize()])
         if len(picked) == 12:
             break
     if len(picked) < 5:
         raise ValueError(f'only {len(picked)} partner deals')
     return picked
+
+
+# Turn on only after savingsfor.me is listed as a website in the owner's Impact account. Online deals then use that account's
+# own links, and the site marks each one as a paid link by itself.
+PAID = False
 
 
 def main():
@@ -187,8 +192,8 @@ def main():
     text = ('// Made by tools/stores.py. Do not edit by hand. "big" and "again" come from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
             + f'"bigMade":{J(data["bigMade"])},"againMade":{J(data["againMade"])},"onlineMade":{J(data["onlineMade"])},"online":{rows(data["online"])},\n"again":{rows(data["again"])},\n"big":[\n'
             + ',\n'.join(f'[{J(n)},{rows(d)}]' for n, d in data['big']) + '\n]};\n')
-    if 'sjv.io' in text or 'supabase' in text:
-        sys.exit('kept the old file: it held a tracking link or an internal address')
+    if 'supabase' in text or not PAID and re.search(r'/c/\d+/\d+/\d+\?', text):
+        sys.exit('kept the old file: it held an internal address, or a partner link while those are off')
     open(OUT, 'w').write(text)
     print(len(data['online']), 'partner deals,', len(data['again']), 'refurbished and open-box,', {n: len(d) for n, d in data['big']}, len(text) // 1024, 'KB')
     if failed:

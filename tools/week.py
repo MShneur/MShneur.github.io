@@ -71,7 +71,7 @@ def sources():
     out['gas'] = [dict(id=x[0], t=x[1], f=f'{x[3]}¢ off', s='a gallon', n=f'{x[5]} {x[6]}', u=x[7], say=f'{x[1]}: {x[3]}¢ off a gallon for new members, on {x[4]} fill-ups. That is {money(x[3] * x[4] * 12)} if you buy 12 gallons each time.')
                   for x in best(gas)]
     # any company's offer for new members can take this place, not only a gas station's
-    join = [dict(id=x[0], t=x[1], f=x[3], s='for new members', n=f'{x[4]} {x[5]}', u=x[7], say=f'{x[1]}, for new members: {low(x[3])}. {x[4]} {x[5]}') for x in dis.get('join', []) if ok(x)]
+    join = [dict(id=x[0], t=x[1], f=x[3], s='for new members', n=f'{x[4]} {x[5]}', u=x[8], say=f'{x[1]}, for new members: {low(x[3])}. {x[4]} {x[5]}') for x in dis.get('join', []) if x[7] in ('for members', 'for new customers') and ok(x)]
     out['gas'] = sorted(join + out['gas'], key=lambda x: -score.get(x['id'], 0))
     out['card'] = [dict(id=x[0], t=x[1], f=x[3], s=x[4], n=f'No annual fee. Interest is {x[6]}, so pay it off every month.', u=x[7], say=f'{x[1]}: {x[3]} back {x[4]}. No annual fee. Interest is {x[6]}, so pay it off every month.')
                    for x in best([x for x in dis.get('cards', []) if x[2] == 'b' and x[6] and x[3].startswith('$') and ok(x)])]

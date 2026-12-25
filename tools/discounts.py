@@ -108,7 +108,7 @@ FREE = [
     ('philo-t', 'Philo', 't', '7 days', 'Then from $25 a month.', 'Live TV, with 70 or more channels.', 'https://www.philo.com/', [r'free 7 ?-day trial', r'\$ ?25']),
     ('britbox-t', 'BritBox', 't', '7 days', 'Then $10.99 a month.', 'British shows, without ads.', 'https://www.britbox.com/us/', [r'\$10\.99/month After 7-day free trial']),
     ('uber-t', 'Uber One', 't', '4 weeks', 'Then $9.99 a month.', 'For first-time members.', 'https://www.uber.com/us/en/uber-one/', [r'4.week free trial', r'\$9\.99']),
-    ('walmart-t', 'Walmart+', 't', '30 days', 'Then $12.95 a month, plus tax.', 'One trial for each customer.', 'https://www.walmart.com/plus', [r'free 30-day trial', r'\$12\.95']),
+    ('walmart-t', 'Walmart+', 'd', '$1 a month', 'For the first 30 days, then $12.95 a month, plus tax.', 'One trial for each customer.', 'https://www.walmart.com/plus', [r'30 days of Walmart\+ for just \$1']),
     ('youtube-t', 'YouTube Premium', 't', '1 month', 'Then $15.99 a month.', 'For new members.', 'https://www.youtube.com/premium', [r'1.month trial for \$0', r'\$15\.99']),
     ('dolly', 'Dolly Parton’s Imagination Library', 'k', 'A book every month', 'Mailed to your child from birth to age five.', 'Where a local partner takes part.', 'https://imaginationlibrary.com/', [r'mails free books to children from birth', r'each month']),
     ('lowes-k', 'Lowe’s Kids Club', 'k', 'A workshop every month', 'Build something together at the store.', 'Usually the third Saturday. Sign up first.', 'https://www.lowes.com/events', [r'free monthly DIY workshops', r'typically on the third Saturday']),
@@ -179,28 +179,13 @@ DAYS = [
     ('beef-6', 'Beef ‘O’ Brady’s', '6', '', '$12.99', 'A cheeseburger, three wings and fries.', 'Check your own restaurant first.', 'https://www.beefobradys.com/', [r'\$12\.99 Cheeseburger and Wings Saturdays']),
     ('beef-0', 'Beef ‘O’ Brady’s', '0', '', '$2.99', 'A kids’ meal with a side, a drink and a treat.', 'Ages 12 and under, with a grown-up’s meal.', 'https://www.beefobradys.com/', [r'\$2\.99 Kids Combo Sundays', r'Dine-in only with adult entree purchase']),
 ]
-# id, company, kind, figure, what, how to get it, about how many dollars it saves (only used to rate it), page, words
-JOIN = [
-    ('krispy', 'Krispy Kreme', 'Food', 'Free', 'A doughnut of your choice after you join.', 'Join Krispy Kreme Rewards.', 2, 'https://www.krispykreme.com/rewards', [r'free doughnut of (?:your )?choice']),
-    ('panera', 'Panera', 'Food', 'Free', 'A bakery treat or bagel with any purchase.', 'Join MyPanera. For people who never had an account.', 4, 'https://www.panerabread.com/en-us/mypanera/meet-mypanera.html', [r'free individual bakery (?:treat|item)', r'any purchase']),
-    ('sonic', 'Sonic', 'Food', 'Free', 'A burger, or medium tots or fries, with a purchase.', 'Join SONIC Rewards.', 5, 'https://www.sonicdrivein.com/', [r'free [^.]{0,40}burger', r'medium tots or fries']),
-    ('popeyes', 'Popeyes', 'Food', 'Free', 'A chicken sandwich, tenders or nuggets with your first $10 order.', 'Register, then order in the app or on their site.', 6, 'https://www.popeyes.com/always-on-offer-terms/', [r'One free chicken sandwich per Account', r'\$10']),
-    ('culvers', 'Culver’s', 'Food', '25% off', 'Your first order after you join.', 'Join Delicious Rewards.', 4, 'https://www.culvers.com/delicious-rewards', [r'25% off (?:your )?(?:first|next) order']),
-    ('chipotle', 'Chipotle', 'Food', 'Free', 'Chips and guac with a $5 order.', 'Join Chipotle Rewards.', 5, 'https://www.chipotle.com/rewards', [r'free chips (?:and|&) guac', r'\$5']),
-    ('ulta', 'Ulta Beauty', 'Shopping', '$5 off', 'A purchase of $10 or more after you join.', 'Join Ulta Beauty Rewards.', 5, 'https://www.ulta.com/rewards/all', [r'\$5 off (?:any |a |your )?\$10']),
-    ('sephora', 'Sephora', 'Shopping', 'Free', 'A birthday gift when you spend $25.', 'Join Beauty Insider.', 10, 'https://www.sephora.com/BeautyInsider', [r'free birthday gift', r'\$25']),
-    ('bbw', 'Bath & Body Works', 'Shopping', '$10 off', 'A purchase of $30 or more.', 'For new members of their rewards program.', 10, 'https://customercare.bathandbodyworks.com/hc/en-us/articles/11721642973971-I-m-a-new-Rewards-member-When-should-I-expect-my-Welcome-Offer', [r'\$10 off (?:a |your )?\$30']),
-    ('chewy', 'Chewy', 'Shopping', '35% off', 'Your first Autoship order, up to $20 off.', 'For new customers. Autoship sends it again until you stop it.', 20, 'https://www.chewy.com/customer-care/autoship/autoship-overview/autoship-overview', [r'35% off (?:your )?first Autoship', r'\$20']),
-    ('petco', 'Petco', 'Shopping', '35% off', 'Your first repeat delivery, up to $20 off.', 'It comes again until you stop it. Some brands are left out.', 20, 'https://www.petco.com/s/autoship', [r'35% off', r'\$20']),
-    ('ikea', 'IKEA', 'Shopping', '$20 off', 'Your first store purchase after you join.', 'Join IKEA Family. Their page says which purchases count.', 20, 'https://www.ikea.com/us/en/ikea-family/', [r'\$20 off']),
-    ('dsw', 'DSW', 'Shopping', '20% off', 'Your second purchase as a member.', 'Join DSW VIP.', 12, 'https://www.dsw.com/vip', [r'20% off (?:your )?(?:second|2nd)']),
-    ('rakuten', 'Rakuten', 'Shopping', '$10 back', 'After you spend $25 through Rakuten within 90 days.', 'For new members.', 10, 'https://www.rakuten.com/', [r'\$10 bonus', r'at least \$25', r'90 days']),
-    ('mint', 'Mint Mobile', 'Phone plans', '$15 a month', 'Any 3, 6 or 12-month plan, paid up front.', 'For new customers. The price goes up after that.', 60, 'https://www.mintmobile.com/plans/', [r'\$15 ?/ ?mo', r'new customer', r'up.?front payment']),
-    ('tello', 'Tello', 'Phone plans', '$15 a month', 'The unlimited plan for 3 months, then $25 a month.', 'For new lines, until December 28.', 30, 'https://tello.com/', [r'\$15', r'Dec(?:ember)? 28', r'new lines?']),
-    ('metro', 'Metro by T-Mobile', 'Phone plans', '$15 a month', 'One unlimited line for 3 months, then $25 a month.', 'For new customers, with AutoPay.', 30, 'https://www.metrobyt-mobile.com/deals/one-line-for-25-phone-plan', [r'\$15/mo', r'first 3 months', r'\$25/mo']),
-]
+# Offers for new members and customers, short freebies and store sales. They come and go, so they live in offers.json:
+# add a line there and the next run opens the company's page and shows the offer once that page has said the same thing.
+# A line of the kind Sales needs only the store and its page. The figure is read off the page each day.
+OFFERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'offers.json')))
+JOIN = [(x['id'], x['company'], x['kind'], x['figure'], x['what'], x['how'], x['worth'], x['who'], x['page'], x['words']) for x in OFFERS]
 # the last day of an offer that says when it ends
-ENDS = {'music-t': '2027-01-10', 'audible-d': '2027-01-03', 'chase-q': '2027-03-31', 'truist': '2027-02-02', 'sofi': '2027-12-31', 'tello': '2026-12-28'}
+ENDS = {'music-t': '2027-01-10', 'audible-d': '2027-01-03', 'chase-q': '2027-03-31', 'truist': '2027-02-02', 'sofi': '2027-12-31'} | {x['id']: x['ends'] for x in OFFERS if 'ends' in x}
 # Amazon links carry our tag and go to the page Amazon names for each plan. The site marks them as paid links.
 TAG = '?tag=mstep0a-20'
 GO = {'prime-t': 'https://www.amazon.com/prime' + TAG, 'prime-y': 'https://www.amazon.com/joinyoungadult' + TAG, 'prime-s': 'https://www.amazon.com/joinyoungadult' + TAG,
@@ -251,6 +236,14 @@ def browser(url):
     return t
 
 
+def sale(t):
+    """What a store's page says its sale is: ('Up to 75% off', 75), or None."""
+    for way, say in ((r'up to (?:an? )?(?:extra )?(\d\d) ?% off', 'Up to {}% off'), (r'(?<!to )(?<!an )extra (\d\d) ?% off', 'Extra {}% off'), (r'(\d\d) ?% off (?:sitewide|everything|entire (?:site|store|purchase))', '{}% off')):
+        n = [int(x) for x in re.findall(way, t or '', re.I)]
+        if n:
+            return say.format(max(n)), max(n)
+
+
 def main():
     look, was = '--look' in sys.argv, {}
     if os.path.exists(OUT):
@@ -271,6 +264,14 @@ def main():
             if TODAY > ENDS.get(x[0], TODAY):
                 continue
             seen, lost_on = was.get(x[0], ['', ''])
+            if part == 'join' and x[2] == 'Sales':  # a store's own sale: the figure is whatever its page says today, and no page means no line
+                found = sale(text[url])
+                if not found:
+                    wait.append(x[0])
+                    continue
+                keep[3:7] = [found[0], keep[4], 'Some items only. The store picks which, and when it ends.', round(found[1] * .3)]
+                rows[part].append([*keep, url, TODAY, ''])
+                continue
             seen = max(seen, READ) if seen else ''
             t = text[url]
             lost = [] if t is None else [w for w in words if not re.search(w, t, re.I)]

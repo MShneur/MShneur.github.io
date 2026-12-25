@@ -22,7 +22,8 @@ def brands(rows):
     out = {}
     for x in rows:
         link = str(x.get('link') or '').split('?')[0]
-        if LINK.fullmatch(link) and x.get('slug'):
+        # "X Walmart Seller" is one seller's program. It must never turn every Walmart link into theirs.
+        if LINK.fullmatch(link) and x.get('slug') and not re.search(r'\bseller\b', x.get('name') or '', re.I):
             out[x['slug']] = (x.get('name') or x['slug'], host(x.get('site') or ''), link, [d.split('//')[-1].split('/')[0] for d in x.get('deep') or []])
     return out
 
@@ -36,6 +37,12 @@ def approved():
     except Exception as e:
         print('no list of approved brands today:', type(e).__name__, str(e)[:60], file=sys.stderr)
         return {}
+
+
+def for_page():
+    """[website, partner link] for every brand whose own website takes links to single pages. The page turns every link to one of
+    these sites into our partner link and marks it, whichever list the link came from."""
+    return sorted([site, link] for _, site, link, _ in approved().values() if site and paid('https://' + site + '/') != 'https://' + site + '/')
 
 
 def paid(url):

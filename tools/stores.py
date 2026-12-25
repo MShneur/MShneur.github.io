@@ -4,17 +4,19 @@
   big     deals at Walmart, Target and other large stores, from DealNews' public RSS feeds. Their terms allow public use
           when DealNews is named and the text and links are left alone, so titles, pictures and links are copied as they are.
   again   refurbished and open-box deals, from DealNews' feeds for those, under the same terms.
-  online  deals from partner stores, from the public deal list on Penny Clearance.
+  online  deals from partner stores, from the public deal list on Penny Clearance. When a brand that approved us has almost nothing
+          there, its own shop's public product list is read instead (`own_shop`).
+  partners  the websites whose links the page turns into our partner links (tools/partners.py).
 
 Each part is kept as it was if the new one looks wrong. The page hides a part that is too old, and every deal past its end date.
 
   python3 tools/stores.py [--only big|again|online]
 """
-import argparse, collections, concurrent.futures as cf, datetime as dt, email.utils, io, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, collections, concurrent.futures as cf, datetime as dt, email.utils, io, json, os, re, sys, time, urllib.parse, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
 from PIL import Image
 from deals import CAPS, look
-from partners import approved
+from partners import approved, for_page, paid
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-stores.js')
 NEWS, PICS, SHOPIFY = 'https://www.dealnews.com/', 'https://d.dlnws.com/', 'https://cdn.shopify.com/s/files/1/'
@@ -117,8 +119,39 @@ def words(title, shop):
     return ' '.join(w), short[:1].upper() + short[1:]
 
 
+def own_shop(slug, name, site):
+    """Marked-down products from a brand's own public product list (/products.json, which shops built on Shopify have), in the same
+    shape as our deal list. Only for brands that approved us, only when their robots.txt allows it, only shops that sell in dollars."""
+    base, out = f'https://{site}', []
+    if paid(base + '/') == base + '/':
+        return []
+    try:
+        robots = urllib.robotparser.RobotFileParser()
+        robots.parse(get(base + '/robots.txt').read().decode('utf8', 'replace').splitlines())
+        if not robots.can_fetch('feed reader', base + '/products.json') or json.load(get(base + '/meta.json')).get('currency') != 'USD':
+            print('not read:', name, file=sys.stderr)
+            return []
+        items = json.load(get(base + '/products.json?limit=250'))['products']
+    except Exception as e:
+        print('no product list of its own:', name, type(e).__name__, str(e)[:60], file=sys.stderr)
+        return []
+    for p in items:
+        # the price and the regular price must belong to the same size or color
+        best = min(((round(float(v['price']) * 100), round(float(v.get('compare_at_price') or 0) * 100), v['id']) for v in p.get('variants', []) if v.get('available')),
+                   key=lambda v: v[0] / (v[1] or v[0] or 1), default=None)
+        pic = (p.get('images') or [{}])[0].get('src') or ''
+        if best and 0 < best[0] < best[1] and pic:
+            out.append({'id': f'{slug}-{p["id"]}', 'title': p['title'], 'retailer_name': name, 'retailer_slug': slug, 'price_cents': best[0], 'regular_price_cents': best[1],
+                        'historical': False, 'availability': 'in_stock', 'url': paid(f'{base}/products/{p["handle"]}?variant={best[2]}'), 'pic': pic})
+    print('its own product list:', name, len(items), 'products,', len(out), 'marked down', file=sys.stderr)
+    return out
+
+
+MOST = 36
+
+
 def online():
-    """Up to 24 partner deals at 20% off or more: one of each kind of thing, at most five from one store, and every store gets a place first."""
+    """Up to 36 partner deals at 20% off or more: one of each kind of thing, at most five from one store, and every store gets a place first."""
     rows, shops = {}, []
     ask = lambda q: json.load(get(f'{PENNY}deal-feed?{q}'))['items']
     for q in ('sort=discount', 'sort=fresh', 'min_discount=50'):
@@ -129,6 +162,11 @@ def online():
     for s in shops:
         for x in ask('sort=discount&retailer=' + urllib.parse.quote(s)):
             rows[x['id']] = x
+    have = collections.Counter(x['retailer_slug'] for x in rows.values() if x['price_cents'] and x['price_cents'] <= (x['regular_price_cents'] or 0) * .8)
+    few = [(s, b[0], b[1]) for s, b in approved().items() if have[s] < 3 and b[1]]
+    with cf.ThreadPoolExecutor(6) as p:
+        for l in p.map(lambda b: own_shop(*b), few):
+            rows.update((x['id'], x) for x in l)
     picked, kind, per = [], set(), collections.Counter()
     best = sorted(rows.values(), key=lambda x: (x['price_cents'] or 0) / (x['regular_price_cents'] or 1))
     for most, x in [(1, x) for x in best] + [(5, x) for x in best]:
@@ -141,11 +179,13 @@ def online():
         thing = short.lower().split()[-1].rstrip('s')
         if thing in kind or per[x['retailer_slug']] >= most:
             continue
-        try:
-            get(f'{PENNY}public-offer-image?offer_id={x["id"]}&size=thumb', urllib.request.build_opener(Stay))
-            continue
-        except urllib.error.HTTPError as e:
-            pic = e.headers.get('location') or ''
+        pic = x.get('pic')
+        if not pic:
+            try:
+                get(f'{PENNY}public-offer-image?offer_id={x["id"]}&size=thumb', urllib.request.build_opener(Stay))
+                continue
+            except urllib.error.HTTPError as e:
+                pic = e.headers.get('location') or ''
         if not pic.startswith(SHOPIFY) or '?' not in pic or re.search('amazon', pic, re.I):  # a picture made for Amazon stays off the site
             continue
         pic = re.sub(r'&(width|height)=\d+', '', pic)
@@ -164,7 +204,7 @@ def online():
         logo = re.fullmatch(r'/c/\d+/\d+/(\d+)', aff.path)
         picked.append([x['retailer_name'], name, now, was, x['url'] if PAID and logo else f'https://{page.netloc}{page.path}' + (f'?{keep}' if keep else ''), pic[len(SHOPIFY):],
                        int(logo[1]) if logo else 0, box, mode, *im.size, short if len(short) <= 22 else short.split()[-1].capitalize()])
-        if len(picked) == 24:
+        if len(picked) == MOST:
             break
     if len(picked) < 5:
         raise ValueError(f'only {len(picked)} partner deals')
@@ -180,7 +220,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--only', choices=['big', 'again', 'online'])
     a = a.parse_args()
-    data = {'bigMade': '', 'big': [], 'againMade': '', 'again': [], 'onlineMade': '', 'online': []}
+    data = {'bigMade': '', 'big': [], 'againMade': '', 'again': [], 'onlineMade': '', 'online': [], 'partners': []}
     if os.path.exists(OUT):
         data.update(json.loads(re.search(r'const STORES=(\{.*\});', open(OUT).read(), re.S)[1]))
     failed = []
@@ -192,10 +232,12 @@ def main():
         except Exception as e:
             failed.append(part)
             print(f'kept the old {part} deals: {type(e).__name__} {e}', file=sys.stderr)
+    if a.only in (None, 'online'):
+        data['partners'] = for_page() or data['partners']  # an empty answer means it could not be read
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     rows = lambda l: '[\n' + ',\n'.join(map(J, l)) + '\n]'
     text = ('// Made by tools/stores.py. Do not edit by hand. "big" and "again" come from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
-            + f'"bigMade":{J(data["bigMade"])},"againMade":{J(data["againMade"])},"onlineMade":{J(data["onlineMade"])},"online":{rows(data["online"])},\n"again":{rows(data["again"])},\n"big":[\n'
+            + f'"bigMade":{J(data["bigMade"])},"againMade":{J(data["againMade"])},"onlineMade":{J(data["onlineMade"])},"partners":{J(data["partners"])},"online":{rows(data["online"])},\n"again":{rows(data["again"])},\n"big":[\n'
             + ',\n'.join(f'[{J(n)},{rows(d)}]' for n, d in data['big']) + '\n]};\n')
     if 'supabase' in text or not PAID and re.search(r'/c/\d+/\d+/\d+\?', text):
         sys.exit('kept the old file: it held an internal address, or a partner link while those are off')

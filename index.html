@@ -554,6 +554,7 @@ body[data-on=cheaper] .top .find{display:none}
 .az.txt{display:inline-flex;flex-wrap:nowrap;align-items:baseline;min-height:44px;padding:11px 0 0;border:0;background:none;color:#1C2126}.az.txt b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#A9AFB3}.az.txt b::after{background:#1C2126}.az.txt small{color:#4C555D}.az.txt:hover b{text-decoration-color:currentColor}
 .addl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px;margin-inline:auto}.addl:not(.top1){margin-top:18px}.addl.top1{margin:18px auto 0}.also .az{margin-top:12px;max-width:520px}
 .go small{display:block;font-weight:400;font-size:12px;line-height:1.3;color:var(--mute)}.go a:hover small{color:var(--blk)}.pl{font-weight:400;font-size:12px;color:var(--mute);white-space:nowrap}
+.ats{display:block;margin-top:2px}.ats a{display:inline-block;padding:5px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .amzl{display:block;margin-bottom:10px;color:#fff;font-size:15px}
 /* "paid link": one small spaced line, centered under the name like an underline */
 .az,.wide>.az,.card>.az{flex-flow:column nowrap;align-items:center;justify-content:center;gap:1px}.az small,.az.big small,.pl{font-size:10px;font-weight:600;line-height:1.3;letter-spacing:.09em;text-transform:uppercase}.az small{margin-right:-.09em}.az.big{gap:2px}.az.big small{font-size:11px;letter-spacing:.14em}
@@ -827,7 +828,16 @@ const ICON={Walmart:'@walmart',Target:'@target','Best Buy':'@bestbuy',"Lowe's":'
 let STS=[];const icon=n=>`<span class="lg" aria-hidden="true">${ICON[n]?`<img src="${ICON[n][0]==='@'?`img/logo/${ICON[n].slice(1)}.webp`:'https://www.'+ICON[n]}" alt="" loading="lazy" data-letter="${n[0].toUpperCase()}">`:n[0].toUpperCase()}</span>`;
 const ago=t=>{const d=new Date(t),n=Math.round((new Date().setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);return n<1?'today':n<2?'yesterday':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
 // DealNews lets others show its deals when it is named and the title, picture and link stay as they are.
-const deal=d=>[`<span class="pic"><img src="${PIC.deal(d.pic)}" alt="" loading="lazy" decoding="async" data-letter="${d.shop[0].toUpperCase()}"></span>`,`<h3><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>`,`via DealNews, posted ${ago(d.at)}`];
+// Partner sites: every link to a brand that approved us becomes our partner link with "paid link" beside it, whichever list it came from.
+// tools/partners.py makes the list. Links that belong to someone else, such as DealNews, are left alone.
+const bare=h=>h.replace(/^www\d?\./,''),payTo=()=>new Map(typeof STORES==='undefined'?[]:STORES.partners||[]);
+const atShop=d=>{const l=[...LOOK,...HOUSE].find(l=>l[0]===d.shop),q=l&&wanted(d.title);return q&&payTo().has(bare(new URL('https://'+l[1]).hostname))?`<span class="ats"><a href="https://www.${l[1]}${encodeURIComponent(q)}">Look at ${esc(d.shop)}</a></span>`:''};
+function pays(root){const m=payTo();if(!m.size)return;for(const a of [...root.querySelectorAll?.('a[href^="https://"]')||[],...root.matches?.('a[href^="https://"]')?[root]:[]]){
+ const to=m.get(bare(a.hostname));if(!to)continue;
+ a.href=to+'?u='+encodeURIComponent(a.href);a.target='_blank';a.rel='sponsored noopener';a.referrerPolicy='strict-origin-when-cross-origin';
+ const n=document.createElement('small');n.textContent='paid link';
+ if(a.closest('.go')||a.classList.contains('az'))a.append(n);else{n.className='pl';if(a.classList.contains('btn')){a.classList.add('col');a.append(n)}else a.after(' ',n)}}}
+const deal=d=>[`<span class="pic"><img src="${PIC.deal(d.pic)}" alt="" loading="lazy" decoding="async" data-letter="${d.shop[0].toUpperCase()}"></span>`,`<h3><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>`,`via DealNews, posted ${ago(d.at)}${atShop(d)}`];
 const CREDIT='<p class="credit">Found by <a href="https://www.dealnews.com/" target="_blank" rel="noopener noreferrer">DealNews</a>. The titles, pictures and links are theirs. Prices can change after a deal is posted.</p>';
 /* ---- the front of the store ---- */
 const TODAY=(d=>Math.floor((d-d.getTimezoneOffset()*6e4)/864e5))(new Date()),turn=(l,k=0)=>l[(TODAY+k)%l.length],iso=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -840,7 +850,7 @@ const few1=()=>innerWidth>720?6:8;
 // A ticket: their picture on the left, our stub on the right.
 const EXT='target="_blank" rel="noopener noreferrer"',paid=u=>u.includes('tag='+AMZ)||/^https:\/\/[^/?]+\/c\/\d+\/\d+\/\d+\?/.test(u),ext=u=>paid(u)?'target="_blank" rel="sponsored noopener" referrerpolicy="strict-origin-when-cross-origin"':EXT,pl=u=>paid(u)?' <small class="pl">paid link</small>':'',AMZN='A “paid link” is an affiliate link: we get paid if you buy or sign up. As an Amazon Associate I earn from qualifying purchases.';
 const tick=(art,name,url,note,stub,id='')=>`<article class="tix">${art}<h3>${id?`<a href="#/deal/${esc(id)}">${esc(name)}</a>`:`<a href="${esc(url)}" ${ext(url)}>${esc(name)}</a>${pl(url)}`}</h3><p>${note}</p><span class="stub">${stub}</span></article>`;
-const tile=d=>{const w=worth(d.title);return tick(`<span class="art0 dn"><img src="${PIC.deal(d.pic)}" alt="" loading="lazy" decoding="async" data-letter="${esc(d.shop)}"></span>`,d.title,d.url,`via DealNews, ${ago(d.at)}`,`${icon(d.shop)}<span class="pr0${/\$\d{4}/.test(w)?' sm':''}">${w||'<b>Deal</b>'}</span><span>at ${esc(d.shop)}</span>${onA(wanted(d.title),' sm')}`)};
+const tile=d=>{const w=worth(d.title);return tick(`<span class="art0 dn"><img src="${PIC.deal(d.pic)}" alt="" loading="lazy" decoding="async" data-letter="${esc(d.shop)}"></span>`,d.title,d.url,`via DealNews, ${ago(d.at)}${atShop(d)}`,`${icon(d.shop)}<span class="pr0${/\$\d{4}/.test(w)?' sm':''}">${w||'<b>Deal</b>'}</span><span>at ${esc(d.shop)}</span>${onA(wanted(d.title),' sm')}`)};
 function drawDeals(){
  const all=BIG.flatMap(b=>b[1]).filter(d=>!/^refurb/i.test(d.title)),m=new Map(KO.map(k=>[k,all.filter(d=>kindOf(d.title)===k)]).filter(e=>e[1].length>3));
  for(const [k,l] of m)l.sort((a,b)=>!!worth(b.title)-!!worth(a.title)); // one with a price in its name leads
@@ -964,7 +974,8 @@ function drawBig(focus){
   n.querySelector('.sel').scrollLeft=x}
 }
 function drawOnline(){SHELF.online=O.filter(x=>{const a=x.box[2]/x.box[3];return a>.4&&a<2.4}).slice(0,12);stock('online');$('online2').hidden=!O.length;$('oshop').innerHTML=O.map(card).join('')}
-function late(){online();gather();drawBig();drawOnline();drawDeals();if(page==='refurb')drawRenew();if(page==='deal')drawDeal();$('tries').innerHTML=['paper towels','coffee','laundry detergent',...['drill','air fryer','vacuum','TV','laptop','heater'].filter(t=>seek(D,t).length||deals(t).length).slice(0,2)].map(t=>`<button data-do="try" data-id="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');if(page==='cheaper')drawVs()}
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1)pays(n)}).observe(document.body,{childList:true,subtree:true});
+function late(){pays(document.body);online();gather();drawBig();drawOnline();drawDeals();if(page==='refurb')drawRenew();if(page==='deal')drawDeal();$('tries').innerHTML=['paper towels','coffee','laundry detergent',...['drill','air fryer','vacuum','TV','laptop','heater'].filter(t=>seek(D,t).length||deals(t).length).slice(0,2)].map(t=>`<button data-do="try" data-id="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');if(page==='cheaper')drawVs()}
 const deals=t=>seek(dealList,t);
 let dealList=[],shelfList=null,shelfOff=false,askedShelf,askedStaples,scanned=null;
 const asDeal=(shop,[title,link,pic,at,ends])=>({shop,title,url:'https://www.dealnews.com/'+link,pic,at,ends,hay:norm(shop+' '+title)});

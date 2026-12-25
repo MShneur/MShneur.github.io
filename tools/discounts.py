@@ -10,7 +10,7 @@ it, and the site drops the figure once that is 90 days old. So nothing here need
   python3 tools/discounts.py            write the file
   python3 tools/discounts.py --look     only print what each page says
 """
-import concurrent.futures as cf, datetime as dt, html, json, os, re, sys, urllib.request
+import concurrent.futures as cf, datetime as dt, gzip, html, json, os, re, sys, urllib.request
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'd-discounts.json')
 READ = '2026-12-24'  # the day every page below was last read through
@@ -116,20 +116,20 @@ FREE = [
     ('freefile', 'IRS Free File', 'f', 'Your federal tax return', 'Guided tax software, at no cost.', 'For incomes of $95,000 or less.', 'https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free', [r'\$95,000 adjusted gross income \(AGI\) or less']),
 ]
 
-# id, station, n for new members or e for every fill-up, cents off a gallon, what, how to get it, page, words
+# id, station, n for new members or e for every fill-up, cents off a gallon, how many fill-ups (0 for all), what, how to get it, page, words
 GAS = [
-    ('circlek', 'Circle K', 'n', 25, 'On each of your first 5 fuel visits, up to 35 gallons.', 'Join Inner Circle. Not in Wisconsin.', 'https://www.circlek.com/inner-circle', [r'Save 25¢ per gallon on your first 5 fuel visits', r'Up to 35 gallons']),
-    ('chevron', 'Chevron and Texaco', 'n', 25, 'On your next 5 fill-ups, up to 25 gallons, within 90 days.', 'Join Chevron Texaco Rewards.', 'https://www.chevrontexacorewards.com/', [r'save 25¢/gal on (?:their|your) next 5 fill.ups', r'maximum of 25 gallons']),
-    ('citgo-n', 'Citgo', 'n', 20, 'On your first fill-up, up to 30 gallons.', 'Join Club Citgo.', 'https://www.clubcitgo.com/benefits.html', [r'20¢ off per gallon\*? on your first fill-up \(up to 30 gallons\)']),
-    ('phillips-n', 'Phillips 66, Conoco and 76', 'n', 20, 'On your first fill-up.', 'Pay with the Fuel Forward app.', 'https://www.phillips66gas.com/', [r'20¢/gal(?:lon)?\* on your first fill-up']),
-    ('seven-n', '7-Eleven', 'n', 11, 'On your first 7 trips.', 'Join 7Rewards and turn on Fuel Savings.', 'https://www.7-eleven.com/7rewards', [r'save 11¢/gal on your first 7 trips']),
-    ('sinclair', 'Sinclair', 'e', 10, 'Every fill-up, up to 35 gallons.', 'Pay with a credit card in the DinoPay app.', 'https://www.sinclairoil.com/dinopay', [r'10¢ per gallon up to 35 gallons', r'with any credit card']),
-    ('racetrac', 'RaceTrac', 'e', 10, 'Every visit, for $2.49 a month. It pays for itself after 25 gallons.', 'Join as a RaceTrac VIP.', 'https://www.racetrac.com/rewards', [r'\$2\.49 a month and save 10¢/gal']),
-    ('marathon', 'Marathon', 'e', 5, 'Every gallon, as rewards for a later fill-up.', 'Join Marathon Rewards.', 'https://www.marathonrewards.com/', [r'at least 5¢ in Rewards on every gallon']),
-    ('arco', 'ARCO', 'e', 5, 'Every gallon, as rewards.', 'Join ARCO Rewards.', 'https://www.arco.com/', [r'at least 5 cents in Rewards on every gallon']),
-    ('citgo-e', 'Citgo', 'e', 3, 'Every day. One Tuesday a month it is 9¢, and one Friday it is 5¢.', 'Join Club Citgo.', 'https://www.clubcitgo.com/benefits.html', [r'3¢ per gallon every day, 5¢ on Fridays once per month and 9¢ on Tuesdays once per month']),
-    ('sunoco', 'Sunoco', 'e', 3, 'Every fill-up.', 'Pay with the Sunoco app.', 'https://www.sunoco.com/go-rewards', [r'Save 3¢ per gallon when you pay for fuel through the Sunoco app']),
-    ('upside', 'Upside', 'e', 0, 'Cash back at gas stations, grocery stores and restaurants. It changes by place.', 'Check the free app before you fill up. Works with any station’s rewards.', 'https://www.upside.com/', [r'cash back on gas, groceries, and dining']),
+    ('circlek', 'Circle K', 'n', 25, 5, 'On each of your first 5 fuel visits, up to 35 gallons.', 'Join Inner Circle. Not in Wisconsin.', 'https://www.circlek.com/inner-circle', [r'Save 25¢ per gallon on your first 5 fuel visits', r'Up to 35 gallons']),
+    ('chevron', 'Chevron and Texaco', 'n', 25, 5, 'On your next 5 fill-ups, up to 25 gallons, within 90 days.', 'Join Chevron Texaco Rewards.', 'https://www.chevrontexacorewards.com/', [r'save 25¢/gal on (?:their|your) next 5 fill.ups', r'maximum of 25 gallons']),
+    ('citgo-n', 'Citgo', 'n', 20, 1, 'On your first fill-up, up to 30 gallons.', 'Join Club Citgo.', 'https://www.clubcitgo.com/benefits.html', [r'20¢ off per gallon\*? on your first fill-up \(up to 30 gallons\)']),
+    ('phillips-n', 'Phillips 66, Conoco and 76', 'n', 20, 1, 'On your first fill-up.', 'Pay with the Fuel Forward app.', 'https://www.phillips66gas.com/', [r'20¢/gal(?:lon)?\* on your first fill-up']),
+    ('seven-n', '7-Eleven', 'n', 11, 7, 'On your first 7 trips.', 'Join 7Rewards and turn on Fuel Savings.', 'https://www.7-eleven.com/7rewards', [r'save 11¢/gal on your first 7 trips']),
+    ('sinclair', 'Sinclair', 'e', 10, 0, 'Every fill-up, up to 35 gallons.', 'Pay with a credit card in the DinoPay app.', 'https://www.sinclairoil.com/dinopay', [r'10¢ per gallon up to 35 gallons', r'with any credit card']),
+    ('racetrac', 'RaceTrac', 'e', 10, 0, 'Every visit, for $2.49 a month. It pays for itself after 25 gallons.', 'Join as a RaceTrac VIP.', 'https://www.racetrac.com/rewards', [r'\$2\.49 a month and save 10¢/gal']),
+    ('marathon', 'Marathon', 'e', 5, 0, 'Every gallon, as rewards for a later fill-up.', 'Join Marathon Rewards.', 'https://www.marathonrewards.com/', [r'at least 5¢ in Rewards on every gallon']),
+    ('arco', 'ARCO', 'e', 5, 0, 'Every gallon, as rewards.', 'Join ARCO Rewards.', 'https://www.arco.com/', [r'at least 5 cents in Rewards on every gallon']),
+    ('citgo-e', 'Citgo', 'e', 3, 0, 'Every day. One Tuesday a month it is 9¢, and one Friday it is 5¢.', 'Join Club Citgo.', 'https://www.clubcitgo.com/benefits.html', [r'3¢ per gallon every day, 5¢ on Fridays once per month and 9¢ on Tuesdays once per month']),
+    ('sunoco', 'Sunoco', 'e', 3, 0, 'Every fill-up.', 'Pay with the Sunoco app.', 'https://www.sunoco.com/go-rewards', [r'Save 3¢ per gallon when you pay for fuel through the Sunoco app']),
+    ('upside', 'Upside', 'e', 0, 0, 'Cash back at gas stations, grocery stores and restaurants. It changes by place.', 'Check the free app before you fill up. Works with any station’s rewards.', 'https://www.upside.com/', [r'cash back on gas, groceries, and dining']),
 ]
 # id, card, b pays a bonus, q a category for the season or e every day, figure, for what, what else, interest rate, page, words
 CARDS = [
@@ -156,7 +156,7 @@ DAYS = [
     ('mainevent', 'Main Event', '1', '', '$12.99', 'All you can play after 4 pm, for each person.', 'Activities or games.', 'https://www.mainevent.com/specials', [r'\$12\.99 per person after 4pm on Mondays']),
     ('beef-1', 'Beef ‘O’ Brady’s', '1', '', '$8.99', 'Burger Mondays.', 'Check your own restaurant first.', 'https://www.beefobradys.com/', [r'\$8\.99 Burger Mondays']),
     ('cinemark', 'Cinemark', '2', '', 'Less all day', 'Cheaper movie tickets, all day.', 'The price depends on the theater.', 'https://www.cinemark.com/discounts', [r'discounted movie tickets all day Tuesday']),
-    ('uno', 'Uno Pizzeria', '2', '', 'Kids free', 'Kids eat free.', 'Ask about the grown-up order it needs.', 'https://www.unos.com/specials', [r'Kids Eat Free on Tuesdays']),
+    ('uno', 'Uno Pizzeria', '2', '', 'Kids free', 'Kids eat free.', 'Ask about the grown-up order it needs.', 'https://www.unos.com/', [r'Kids Eat Free on Tuesdays']),
     ('chuck-2', 'Chuck E. Cheese', '2', '', '50% off', 'The second large pizza when you buy one.', 'Topping Tuesday.', 'https://www.chuckecheese.com/deals', [r'Topping Tuesday \(buy 1 large pizza, get 1 at 50% off\)']),
     ('tmo-2', 'T-Mobile Tuesdays', '2', '', 'New perks', 'Movie tickets, food and other savings that change each week.', 'For T-Mobile customers, in the T-Life app.', TM + 'offers/t-mobile-tuesdays', [r'T-Mobile Tuesdays', r'movie ticket']),
     ('phillips-2', 'Phillips 66, Conoco and 76', '2', '1', '10¢ off', 'Every gallon, on top of other offers.', 'Pay with the Fuel Forward app.', 'https://www.phillips66gas.com/', [r'extra 10¢/gal every first Tuesday']),
@@ -187,7 +187,8 @@ def page(url):
     """The words on a page, or None when it would not open."""
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; feed reader)', 'Accept-Language': 'en-US'}), timeout=20)
-        s = r.read(6_000_000).decode('utf8', 'replace')
+        s = r.read(6_000_000)
+        s = (gzip.decompress(s) if s[:2] == b'\x1f\x8b' else s).decode('utf8', 'replace')  # some stores send it packed without being asked
     except Exception as e:
         print('did not open:', url, type(e).__name__, str(e)[:40], file=sys.stderr)
         return None

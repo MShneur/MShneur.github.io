@@ -3,7 +3,7 @@
 The site at https://savingsfor.me. Plain HTML, CSS and JavaScript, with no build step: anything merged to `main` is live.
 
 - `index.html` is the whole site.
-- `d-*.js` and `d-*.json` are the lists it shows. The "Refresh deals" job rebuilds them three times a day, about 6 am, 11 am and 5 pm in New York, with the scripts in `tools/`. GitHub skips many scheduled starts, so the job knocks more often than that and works only when one of the three times has passed since the last refresh. Do not edit them by hand.
+- `d-*.js` and `d-*.json` are the lists it shows. The "Refresh deals" job rebuilds them three times a day, about 6 am, 11 am and 5 pm in New York, with the scripts in `tools/`. GitHub skips many scheduled starts, so the job knocks more often than that and works only when one of the three times has passed since the last refresh. Do not edit them by hand. Browsers may keep one for four hours, so when the shape of `d-deals.js` or `d-stores.js` changes, raise its `?v=` number in `index.html`.
 - The front page runs from the biggest savings down: Home Depot clearance, price drops, member finds, the week's top ten, free things, groceries, gas and cards, store deals, online deals, discounts. A section whose list is missing or old stays away. Two parts repeat down the page:
   - A shelf holds products. Every picture gets the same size of box and hangs a yellow tag (`it` and `fit` in the code).
   - A ticket holds an offer. The left side is the other side's own picture or logo, and the yellow stub on the right says what you get (`tick`). Logos and their colors are in `MARK`; a name without a logo is set in large letters.

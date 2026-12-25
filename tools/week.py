@@ -23,7 +23,6 @@ TURN = MONDAY.toordinal() // 7
 YELLOW, BLACK = (255, 214, 10), (28, 33, 38)
 HD, SHOP = 'https://images.thdstatic.com/productImages/%s/svn/item-64_600.jpg', 'https://cdn.shopify.com/s/files/1/%s&width=600'
 DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-NTH = {'': '%s', '1': 'the first %s', '2': 'the second %s', '3': 'the third %s', '4': 'the fourth %s', 'm': 'one %s a month'}
 
 
 def money(c):
@@ -37,6 +36,13 @@ def load(name, pattern=None):
     except Exception as e:
         print('without', name, type(e).__name__, e, file=sys.stderr)
         return {}
+
+
+def drawn(s):
+    """The brand font holds plain letters only, so anything else is swapped or left out of the pictures."""
+    for a, b in {'‘': '’', '“': '"', '”': '"', '–': '-', '—': '-', 'é': 'e', '½': ' 1/2', '¼': ' 1/4', '¾': ' 3/4', '×': 'x'}.items():
+        s = s.replace(a, b)
+    return re.sub(r'\s+', ' ', re.sub(r'[^ -~¢·’‹›]', '', s))
 
 
 def low(s):
@@ -143,6 +149,7 @@ def span():
 
 def draw(items):
     """The link preview, 1200 by 630, and the post, 1080 by 1350."""
+    items = [{**x, 't': drawn(x['t']), 'f': drawn(x['f']), 's': drawn(x['s']), 'n': drawn(x['n'])} for x in items]
     first = items[0]
     # the link preview: one thing, seen from across the room
     im = Image.new('RGB', (1200, 630), YELLOW)

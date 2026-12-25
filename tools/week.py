@@ -285,7 +285,7 @@ def main():
     text = post(items)
     for x in items:
         x.pop('say')
-    if re.search(r'penny|dealnews|slickdeals', text, re.I):
+    if re.search(r'penny|dealnews', text, re.I):
         raise ValueError('a pick that must not be shared')
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     open(at('d-week.json'), 'w').write('{"made":' + J(f'{NOW:%Y-%m-%dT%H:%MZ}') + f',"week":"{MONDAY}","lately":' + J(lately(old)) + ',"post":' + J(text) + ',"items":[\n' + ',\n'.join(map(J, items)) + '\n]}\n')

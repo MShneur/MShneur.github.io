@@ -28,7 +28,7 @@ def main():
         if ends < now or not x['open_giveaway_url'].startswith(SITE) or not x['image'].startswith(SITE):
             continue
         phone = 'PC' not in x['platforms'] and ('Android' in x['platforms'] or 'iOS' in x['platforms'])
-        out.append([title, round(float(worth[1]) * 100), store, 'phone' if phone else 'PC', f'{ends:%Y-%m-%dT%H:%MZ}', x['open_giveaway_url'][len(SITE):], x['image'][len(SITE):]])
+        out.append([title, round(float(worth[1]) * 100), store, 'phone' if phone else 'PC', f'{ends:%Y-%m-%dT%H:%MZ}', x['open_giveaway_url'][len(SITE):], x['image'][len(SITE):], x['published_date'][:10]])
     out = sorted(out, key=lambda x: -x[1])[:8]
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     open(OUT, 'w').write('{"made":' + J(f'{now:%Y-%m-%dT%H:%MZ}') + ',"items":[\n' + ',\n'.join(map(J, out)) + '\n]}\n')

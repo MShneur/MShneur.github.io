@@ -93,6 +93,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python3 tools/gas.py
+      - id: rate   # which company offers are best, new and free, from the lists above
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 tools/rate.py
       - id: week   # last, because it picks from all the lists above
         continue-on-error: true
         timeout-minutes: 3
@@ -101,7 +105,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          LISTS='d-deals.js d-drops.json d-recalls.json d-stores.js d-shelf.json d-staples.json d-discounts.json d-games.json d-groceries.json d-gas.json d-week.json week'
+          LISTS='d-deals.js d-drops.json d-recalls.json d-stores.js d-shelf.json d-staples.json d-discounts.json d-games.json d-groceries.json d-gas.json d-top.json d-week.json week'
           [ -z "$(git status --porcelain -- $LISTS)" ] && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -111,5 +115,5 @@ jobs:
           # a test run on another branch saves there and leaves the live site alone
           if [ "$GITHUB_REF" = refs/heads/main ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
       - name: Say so if a list could not be refreshed
-        if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.discounts.outcome == 'failure' || steps.gas.outcome == 'failure' || steps.week.outcome == 'failure' || steps.games.outcome == 'failure' || steps.groceries.outcome == 'failure' || steps.everyday.outcome == 'failure'
-        run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, discounts ${{ steps.discounts.outcome }}, gas ${{ steps.gas.outcome }}, top ten ${{ steps.week.outcome }}, free games ${{ steps.games.outcome }}, grocery ads ${{ steps.groceries.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1
+        if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.discounts.outcome == 'failure' || steps.gas.outcome == 'failure' || steps.rate.outcome == 'failure' || steps.week.outcome == 'failure' || steps.games.outcome == 'failure' || steps.groceries.outcome == 'failure' || steps.everyday.outcome == 'failure'
+        run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, discounts ${{ steps.discounts.outcome }}, gas ${{ steps.gas.outcome }}, offer ratings ${{ steps.rate.outcome }}, top ten ${{ steps.week.outcome }}, free games ${{ steps.games.outcome }}, grocery ads ${{ steps.groceries.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1

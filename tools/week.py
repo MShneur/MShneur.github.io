@@ -2,7 +2,7 @@
 """Rebuild d-week.json, this week's top ten, and the pictures and page people share.
 
 Runs last, after every other list. It takes the best line from each list the site already has, one kind of saving at a
-time. The ten stay the same from Monday to Sunday. A pick that ends or drops out of its own list is replaced the same day,
+time. For company offers, best is what tools/rate.py says. Anything picked in the last four weeks waits its turn. The ten stay the same from Monday to Sunday. A pick that ends or drops out of its own list is replaced the same day,
 and prices follow their list. Deals found by other sites are never picked. Member finds are never picked.
 
   week/index.html      the address to share. It has the picture and text for a link preview, then opens the real page.
@@ -19,7 +19,6 @@ at = lambda *p: os.path.join(ROOT, *p)
 NOW = dt.datetime.now(dt.timezone.utc)
 HERE = (NOW - dt.timedelta(hours=5)).date()  # the day in New York, near enough
 MONDAY = HERE - dt.timedelta(days=HERE.weekday())
-TURN = MONDAY.toordinal() // 7
 YELLOW, BLACK, MUTE = (255, 214, 10), (28, 33, 38), (95, 106, 116)
 SOFT, FLOOR, LINE = (244, 245, 247), (227, 231, 234), (227, 230, 234)
 HD, SHOP = 'https://images.thdstatic.com/productImages/%s/svn/item-64_600.jpg', 'https://cdn.shopify.com/s/files/1/%s&width=600'
@@ -54,7 +53,8 @@ def sources():
     """Every slot's candidates, best first: {slot: [item]}. An item is a dict the page and the pictures can both draw."""
     out, dis = {}, load('d-discounts.json')
     ok = lambda x: not x[-1] and (HERE - dt.date.fromisoformat(x[-2])).days < 90
-    turned = lambda l: l[TURN % len(l):] + l[:TURN % len(l)] if l else []
+    score = {x[0]: x[3] for x in load('d-top.json').get('items', [])}
+    best = lambda l: sorted(l, key=lambda x: -score.get(x[0], 0))
     s = open(at('d-deals.js')).read()
     deals = json.loads(s[s.index('[', s.index('items:')):s.rindex(']') + 1])
     # id, name, dept, low, now, was, stores, since, iso, pic, box, mode, clean, label
@@ -69,17 +69,18 @@ def sources():
                      for x in sorted(shop, key=lambda x: x[2] - x[3]) if x[8] == 's']
     gas = [x for x in dis.get('gas', []) if x[2] == 'n' and x[4] > 1 and ok(x)]
     out['gas'] = [dict(id=x[0], t=x[1], f=f'{x[3]}¢ off', s='a gallon', n=f'{x[5]} {x[6]}', u=x[7], say=f'{x[1]}: {x[3]}¢ off a gallon for new members, on {x[4]} fill-ups. That is {money(x[3] * x[4] * 12)} if you buy 12 gallons each time.')
-                  for x in turned(sorted((x for x in gas), key=lambda x: -x[3] * x[4])[:2])]
+                  for x in best(gas)]
+    # any company's offer for new members can take this place, not only a gas station's
+    join = [dict(id=x[0], t=x[1], f=x[3], s='for new members', n=f'{x[4]} {x[5]}', u=x[7], say=f'{x[1]}, for new members: {low(x[3])}. {x[4]} {x[5]}') for x in dis.get('join', []) if ok(x)]
+    out['gas'] = sorted(join + out['gas'], key=lambda x: -score.get(x['id'], 0))
     out['card'] = [dict(id=x[0], t=x[1], f=x[3], s=x[4], n=f'No annual fee. Interest is {x[6]}, so pay it off every month.', u=x[7], say=f'{x[1]}: {x[3]} back {x[4]}. No annual fee. Interest is {x[6]}, so pay it off every month.')
-                   for x in turned([x for x in dis.get('cards', []) if x[2] == 'b' and x[6] and x[3].startswith('$') and ok(x)])]
+                   for x in best([x for x in dis.get('cards', []) if x[2] == 'b' and x[6] and x[3].startswith('$') and ok(x)])]
     trials = [x for x in dis.get('free', []) if x[2] == 't' and ok(x)]
-    ends = re.compile(r'until (January|February|March|April|May|June|July|August|September|October|November|December) (\d+)', re.I)
-    trials = sorted([x for x in trials if ends.search(x[5])], key=lambda x: x[0]) + turned([x for x in trials if not ends.search(x[5])])
-    out['trial'] = [dict(id=x[0], t=x[1], f='Free', s=f'for {x[3]}', n=f'{x[4]} {x[5]}', u=x[6], say=f'{x[1]}, free for {x[3]}. {x[4]} {x[5]}') for x in trials]
+    out['trial'] = [dict(id=x[0], t=x[1], f='Free', s=f'for {x[3]}', n=f'{x[4]} {x[5]}', u=x[6], say=f'{x[1]}, free for {x[3]}. {x[4]} {x[5]}') for x in best(trials)]
     when = lambda x: ' and '.join(DAY[int(d)] for d in sorted(x[2], key=lambda d: (int(d) - 1) % 7))
     out['day'] = [dict(id=x[0], t=x[1], f=x[4], s=f'on {when(x)}', n=f'{x[5]} {x[6]}', u=x[7], say=f'{x[1]} on {when(x)}: {x[4] if x[4][0] in "$0123456789" else low(x[4])}. {x[5]} {x[6]}')
-                  for x in turned([x for x in dis.get('days', []) if not x[3] and re.match(r'\d|Free', x[4]) and ok(x)])]
-    out['free'] = [dict(id=x[0], t=x[1], f='Free', s=low(x[3]), n=f'{x[4]} {x[5]}', u=x[6], say=f'{x[1]}: {low(x[3])}, free. {x[4]} {x[5]}') for x in turned([x for x in dis.get('free', []) if x[2] in 'kf' and ok(x)])]
+                  for x in best([x for x in dis.get('days', []) if not x[3] and re.match(r'\d|Free', x[4]) and ok(x)])]
+    out['free'] = [dict(id=x[0], t=x[1], f='Free', s=low(x[3]), n=f'{x[4]} {x[5]}', u=x[6], say=f'{x[1]}: {low(x[3])}, free. {x[4]} {x[5]}') for x in best([x for x in dis.get('free', []) if x[2] in 'kf' and ok(x)])]
     food = [x for x in load('d-groceries.json').get('items', []) if x[3] >= str(HERE) and x[5] and x[4] < x[5] * .95 and os.path.exists(at('img/food', x[0] + '.webp'))]
     out['food'] = [dict(id=x[0], t=x[1], f=money(x[4]), s=x[2].split(',')[0], n=f'The average in this week’s store ads. {round((1 - x[4] / x[5]) * 100)}% less than last year.', u='#/groceries', art=f'img/food/{x[0]}.webp',
                         say=f'{x[1]}, {money(x[4])} {x[2]}, on average in this week’s store ads. That is {round((1 - x[4] / x[5]) * 100)}% less than last year.') for x in sorted(food, key=lambda x: x[4] / x[5])]
@@ -89,11 +90,18 @@ def sources():
 ORDER = ['clearance', 'gas', 'trial', 'food', 'card', 'online', 'day', 'drop', 'clearance2', 'free']
 
 
+def lately(old):
+    """What was picked in the last four weeks, and when."""
+    was = {i: w for i, w in old.get('lately', {}).items() if w >= str(MONDAY - dt.timedelta(days=28))}
+    return was | ({x['id']: old['week'] for x in old.get('items', [])} if old.get('week', str(MONDAY)) != str(MONDAY) else {})
+
+
 def choose(src, old):
     same = {x['k']: x['id'] for x in old.get('items', [])} if old.get('week') == str(MONDAY) else {}
-    got, used, depts = {}, set(), set()
+    got, used, depts, was = {}, set(), set(), lately(old)
     for k in sorted(ORDER, key=lambda k: k not in same):  # this week's picks first, so a new one cannot take their place
         l = [x for x in src.get(k, []) if x['t'] not in used and not (k == 'clearance2' and x['dept'] in depts and x['id'] != same.get(k))]
+        l.sort(key=lambda x: was.get(x['id'], ''))
         x = next((x for x in l if x['id'] == same.get(k)), l[0] if l else None)
         if x:
             got[k] = {'k': k, **x}
@@ -220,7 +228,7 @@ def draw(items):
     d.rectangle((0, 330, 1080, 341), fill=BLACK)
     y, top = 341, 184
     rows = (1350 - 96 - y - top) / (len(items) - 1)
-    where = {'clearance': 'Home Depot clearance', 'clearance2': 'Home Depot clearance', 'drop': 'Home Depot, just marked down', 'gas': 'Gas, for new members', 'trial': 'Free trial', 'food': 'Average grocery ad price', 'card': 'Cash back card, no annual fee', 'day': 'Every week', 'free': 'Free for good'}
+    where = {'clearance': 'Home Depot clearance', 'clearance2': 'Home Depot clearance', 'drop': 'Home Depot, just marked down', 'gas': 'Gas, for new members' if '¢' in ''.join(x['f'] for x in items if x['k'] == 'gas') else '', 'trial': 'Free trial', 'food': 'Average grocery ad price', 'card': 'Cash back card, no annual fee', 'day': 'Every week', 'free': 'Free for good'}
     for n, x in enumerate(items, 1):
         tall = top if n == 1 else rows
         mid = y + tall / 2 + (6 if n == 1 else 0)
@@ -280,7 +288,7 @@ def main():
     if re.search(r'penny|dealnews|slickdeals', text, re.I):
         raise ValueError('a pick that must not be shared')
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    open(at('d-week.json'), 'w').write('{"made":' + J(f'{NOW:%Y-%m-%dT%H:%MZ}') + f',"week":"{MONDAY}","post":' + J(text) + ',"items":[\n' + ',\n'.join(map(J, items)) + '\n]}\n')
+    open(at('d-week.json'), 'w').write('{"made":' + J(f'{NOW:%Y-%m-%dT%H:%MZ}') + f',"week":"{MONDAY}","lately":' + J(lately(old)) + ',"post":' + J(text) + ',"items":[\n' + ',\n'.join(map(J, items)) + '\n]}\n')
     print(text)
 
 

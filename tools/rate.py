@@ -89,7 +89,7 @@ def offers():
         yield 'game-' + url.split('/')[-1], 'games', 'Games', name, 'Free', cents / 100, True, f'{store} account', last[:10], str(HERE), since[0] if since else ''
 
 
-EASY = [(12, r'credit check'), (6, r'\$(?:[3-9]|\d\d),\d{3} in direct'), (14, r'direct deposit|paychecks|qualifying (?:activities|transactions)'), (5, r'some items only'), (8, r'then it costs|then \$[\d.]+ a month unless|until you stop it|\$\d+ a month\.'), (5, r'after you spend|debit purchases|paid up front'),
+EASY = [(12, r'credit check'), (18, r'give blood'), (6, r'\$(?:[3-9]|\d\d),\d{3} in direct'), (14, r'direct deposit|paychecks|qualifying (?:activities|transactions)'), (5, r'some items only'), (8, r'then it costs|then \$[\d.]+ a month unless|until you stop it|\$\d+ a month\.'), (5, r'after you spend|debit purchases|paid up front'),
         (4, r'with an? \$\d+ purchase|with (?:a|your first) \$\d+ order|when you buy|when you spend|with a grown-up|with (?:any|a) purchase|grown-up order|a purchase of \$'), (4, r'monthly fee|for \$[\d.]+ a month'),
         (3, r'\b(?:join|sign up|register|app|members?|account|code)\b'), (8, r'ages 18 to 24|SNAP|fourth grade|ages 55|incomes? of|customers, in the'),
         (4, r'not in [A-Z]|local partner|takes part|one (?:Tuesday|Friday)|app shows which|check your own|card needed'), (3, r'new (?:checking |chase )?(?:customers|subscribers|lines)|have not had|first-time|never had')]

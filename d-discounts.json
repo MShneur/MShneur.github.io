@@ -1,4 +1,4 @@
-{"made":"2026-12-25T03:52Z","who":[
+{"made":"2026-12-25T04:30Z","who":[
 ["verizon-s","Verizon","s","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify enrollment with Verizon.","https://www.verizon.com/featured/students","2026-12-25",""],
 ["verizon-t","Verizon","t","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify with Verizon.","https://www.verizon.com/featured/teachers","2026-12-25",""],
 ["verizon-n","Verizon","n","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","For RNs, LPNs, LVNs and nurse practitioners.","https://www.verizon.com/featured/nurses","2026-12-25",""],
@@ -142,4 +142,10 @@
 ["lowes-6","Lowe’s Kids Club","6","3","Free","Kids build something at the store.","Usually the third Saturday. Sign up first.","https://www.lowes.com/events","2026-12-25",""],
 ["beef-6","Beef ‘O’ Brady’s","6","","$12.99","A cheeseburger, three wings and fries.","Check your own restaurant first.","https://www.beefobradys.com/","2026-12-25",""],
 ["beef-0","Beef ‘O’ Brady’s","0","","$2.99","A kids’ meal with a side, a drink and a treat.","Ages 12 and under, with a grown-up’s meal.","https://www.beefobradys.com/","2026-12-25",""]
+],
+"join":[
+["culvers","Culver’s","Food","25% off","Your first order after you join.","Join Delicious Rewards.",4,"https://www.culvers.com/delicious-rewards","2026-12-25",""],
+["petco","Petco","Shopping","35% off","Your first repeat delivery, up to $20 off.","It comes again until you stop it. Some brands are left out.",20,"https://www.petco.com/s/autoship","2026-12-25",""],
+["ikea","IKEA","Shopping","$20 off","Your first store purchase after you join.","Join IKEA Family. Their page says which purchases count.",20,"https://www.ikea.com/us/en/ikea-family/","2026-12-25",""],
+["metro","Metro by T-Mobile","Phone plans","$15 a month","One unlimited line for 3 months, then $25 a month.","For new customers, with AutoPay.",30,"https://www.metrobyt-mobile.com/deals/one-line-for-25-phone-plan","2026-12-25",""]
 ]}

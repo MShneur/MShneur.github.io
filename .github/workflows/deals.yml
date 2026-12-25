@@ -1,4 +1,4 @@
-# Refreshes the deals on SavingsFor.me about four times a day, when the job itself changes, and when someone presses "Run workflow" under Actions.
+# Refreshes the deals on SavingsFor.me three times a day (about 6 am, 11 am and 5 pm in New York), when the job itself changes, and when someone presses "Run workflow" under Actions.
 # The owner asked for automatic updates on 2026-12-23. It costs nothing, because this repository is public,
 # and it needs no server or extra key. To stop it, turn off "Refresh deals" under Actions.
 # tools/deals.py makes the clearance picks, tools/drops.py the price drops, tools/stores.py the online deals, tools/recalls.py the recall notices,
@@ -10,7 +10,10 @@
 name: Refresh deals
 on:
   schedule:
-    - cron: '17 * * * *'   # GitHub skips many scheduled starts, so it asks every hour and works only when the lists are due
+    # GitHub skips many scheduled starts, so it knocks often around the three times and once an hour after that.
+    # It works only when one of the three times has passed and the lists are older than that.
+    - cron: '7,27,47 10-12,15-17,21-23 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:            # also right after the job itself changes, so a mistake shows the same day
     branches: [main]
@@ -34,10 +37,16 @@ jobs:
         run: |
           made=$(grep -oP '"bigMade":"\K[^"]+' d-stores.js || true)
           then=$(date -d "${made:-1970-01-01}" +%s 2>/dev/null || echo 0)
-          minutes=$(( ($(date +%s) - then) / 60 ))
+          export TZ=America/New_York
+          now=${NOW:-$(date +%s)}
+          slot=0
+          for t in 'yesterday 17:00' 'today 06:00' 'today 11:00' 'today 17:00'; do
+            s=$(date -d "$(date -d "@$now" +%F) ${t#* } ${t%% *}" +%s)
+            if [ "$s" -le "$now" ]; then slot=$s; fi
+          done
           go=true
-          if [ "$EVENT" = schedule ] && [ "$minutes" -lt 330 ]; then go=false; fi
-          echo "The lists are $minutes minutes old. Refresh: $go"
+          if [ "$EVENT" = schedule ] && [ "$then" -ge "$slot" ]; then go=false; fi
+          echo "Lists made $(date -d "@$then"), last time to refresh $(date -d "@$slot"). Refresh: $go"
           echo "go=$go" >> "$GITHUB_OUTPUT"
   refresh:
     needs: due

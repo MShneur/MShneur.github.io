@@ -3,10 +3,15 @@
 The site at https://savingsfor.me. Plain HTML, CSS and JavaScript, with no build step: anything merged to `main` is live.
 
 - `index.html` is the whole site.
-- `d-*.js` and `d-*.json` are the lists it shows. The "Refresh deals" job rebuilds them about four times a day with the scripts in `tools/`: it looks every hour, because GitHub skips many scheduled starts, and works when the lists are 5½ hours old. Do not edit them by hand.
+- `d-*.js` and `d-*.json` are the lists it shows. The "Refresh deals" job rebuilds them three times a day, about 6 am, 11 am and 5 pm in New York, with the scripts in `tools/`. GitHub skips many scheduled starts, so the job knocks more often than that and works only when one of the three times has passed since the last refresh. Do not edit them by hand.
 - The front page runs from the biggest savings down: Home Depot clearance, price drops, member finds, the week's top ten, free things, groceries, gas and cards, store deals, online deals, discounts. A section whose list is missing or old stays away. Two parts repeat down the page:
   - A shelf holds products. Every picture gets the same size of box and hangs a yellow tag (`it` and `fit` in the code).
   - A ticket holds an offer. The left side is the other side's own picture or logo, and the yellow stub on the right says what you get (`tick`). Logos and their colors are in `MARK`; a name without a logo is set in large letters.
+- Every deal opens a page of ours first (`drawItem` for a clearance product, `drawDeal` for an offer or an online deal). Each one says the same five things in the same order: What it is, Good for, Check first, How to get it, How long it lasts. The words come from two files we wrote, never from the seller's page:
+  - `text/about.txt` has one block for every kind of product. It also puts that kind in one of our departments and types, next to its number in Google's public product categories.
+  - `text/companies.txt` has one line for every company.
+- Departments: `tools/words.py` sorts a product by its title, and the page does the same (`sort0` and `placeOf`), so change both together. For a new store or partner feed that sends Google's category, use `of_google` in the same file: it turns the number or the path into our department. `python3 tools/words.py` lists common products that have no block yet.
+- Prices from Google Shopping are never shown, because Google does not allow that. The button only opens the shopper's own search there.
 - `d-groceries.json` holds average prices from store ads, by region, from the US Department of Agriculture's weekly reports. They do not name the store. `d-games.json` holds free games from GamerPower, which asks for a visible link. The free trials are in `tools/discounts.py`; each one is checked against its own page every day.
 - Gas, card, bank and weekday offers are also in `tools/discounts.py` (`GAS`, `CARDS`, `BANKS`, `DAYS`). Each row carries the words that must still be on the company's own page. When they are gone, the offer leaves the site. Use only the company's page as the source.
 - `d-gas.json` holds the government's average gas prices by region (`tools/gas.py`). They come out once a week.

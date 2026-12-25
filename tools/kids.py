@@ -5,7 +5,7 @@ Runs after the other lists and only picks from them, so a new store or partner b
   https://savingsfor.me/d-kids.json   any website may load it (GitHub Pages allows that)
 
 Each item: id, from, title, shop, price and was (cents, or null), kind, picture, link, paid, ends, here (its page on SavingsFor.me).
-  from "online"     a product from a partner brand. Its link pays us, so "paid" is true: show "paid link" beside it.
+  from "online"     a product from a partner brand. Its link pays us, so "paid" is true: show "affiliate link" beside it.
   from "clearance"  a clearance product at The Home Depot. "price" is the lowest price seen at any store: say "as low as".
   from "dealnews"   found by DealNews. Show the credit, and leave the title, picture and link as they are.
 
@@ -65,14 +65,18 @@ def main():
     except Exception as e:
         print('no clearance list today:', type(e).__name__, e, file=sys.stderr)
     if fresh('bigMade', 2):
-        for shop, deals in stores['big']:
-            for title, link, pic, _, ends in deals:
-                if kid(title) and not (ends and dt.datetime.fromisoformat(ends.replace('Z', '+00:00')) < now):
-                    row(id='dn-' + re.sub(r'\D', '', link.split('/')[-1])[:12], **{'from': 'dealnews'}, title=title, shop=shop, kind=group(title),
+        ours, seen = [(s, d, '') for s, l in stores['big'] for d in l], set()
+        if fresh('kidsMade', 2):
+            ours = [(d[0], d[1:6], d[6]) for d in stores['kids']] + ours
+        for shop, deal, sure in ours:  # sure: its kind, when it came from a feed that is only for kids
+                title, link, pic, _, ends = deal
+                if title not in seen and (sure or kid(title)) and not (ends and dt.datetime.fromisoformat(ends.replace('Z', '+00:00')) < now):
+                    seen.add(title)
+                    row(id='dn-' + re.sub(r'\D', '', link.split('/')[-1])[:12], **{'from': 'dealnews'}, title=title, shop=shop, kind=sure or group(title),
                         picture='https://d.dlnws.com/' + pic, link='https://www.dealnews.com/' + link, ends=ends)
     if not out:
         sys.exit('kept the old list: nothing for kids was found')
-    head = {'made': f'{now:%Y-%m-%dT%H:%MZ}', 'credit': 'Some deals found by DealNews, https://www.dealnews.com/', 'paid_note': 'Links marked paid are affiliate links. Say so beside each one.'}
+    head = {'made': f'{now:%Y-%m-%dT%H:%MZ}', 'credit': 'Some deals found by DealNews, https://www.dealnews.com/', 'paid_note': 'Links with paid true are affiliate links. Say so beside each one.'}
     open(os.path.join(ROOT, 'd-kids.json'), 'w').write(json.dumps(head, ensure_ascii=False)[:-1] + ',"items":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in out) + '\n]}\n')
     print(len(out), 'things for kids:', {f: sum(x['from'] == f for x in out) for f in ('online', 'clearance', 'dealnews')})
 

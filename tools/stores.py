@@ -4,13 +4,14 @@
   big     deals at Walmart, Target and other large stores, from DealNews' public RSS feeds. Their terms allow public use
           when DealNews is named and the text and links are left alone, so titles, pictures and links are copied as they are.
   again   refurbished and open-box deals, from DealNews' feeds for those, under the same terms.
+  kids    deals on toys, kids' clothes and baby things, from DealNews' feeds for those, under the same terms.
   online  deals from partner stores, from the public deal list on Penny Clearance. When a brand that approved us has almost nothing
           there, its own shop's public product list is read instead (`own_shop`).
   partners  the websites whose links the page turns into our partner links (tools/partners.py).
 
 Each part is kept as it was if the new one looks wrong. The page hides a part that is too old, and every deal past its end date.
 
-  python3 tools/stores.py [--only big|again|online]
+  python3 tools/stores.py [--only big|again|kids|online]
 """
 import argparse, collections, concurrent.futures as cf, datetime as dt, email.utils, io, json, os, re, sys, time, urllib.parse, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
@@ -105,6 +106,28 @@ def again(old):
     if len(out) < 6:
         raise ValueError(f'only {len(out)} refurbished deals')
     return sorted(out, key=lambda x: x[4], reverse=True)[:60]
+
+
+FOR_KIDS = [('Toys and games', 'c226/Gaming-Toys/Toys-Hobbies'), ('Clothes and shoes', 'c205/Clothing-Accessories/Kids-Clothes'), ('Baby', 'c224/Home-Garden/Babies-Kids-Items')]
+GROWN = re.compile(r"\badults?\b|toilet paper|paper towel|video game|for nintendo|\bps[45]\b|xbox|stress ball|\bdude wipes|\btopps|collectibles", re.I)
+
+
+def kids(old):
+    out, seen = [], set()
+    for n, (kind, path) in enumerate(FOR_KIDS):
+        time.sleep(2 if n else 0)
+        try:
+            deals = store(get(f'{NEWS}{path}/?rss=1').read(), named=True, most=25)
+        except Exception as e:
+            print('no feed today:', path, type(e).__name__, e, file=sys.stderr)
+            continue
+        for d in deals:
+            if d[0] and not NOT_OURS.match(d[0]) and not NOT_OURS.search(d[1]) and d[1] not in seen and not GROWN.search(d[1]):
+                seen.add(d[1])
+                out.append([re.sub(r'^Woot.*', 'Woot', re.sub(r' Store$', '', d[0])), *d[1:], kind])
+    if len(out) < 5:
+        raise ValueError(f'only {len(out)} deals for kids')
+    return sorted(out, key=lambda x: x[4], reverse=True)[:45]
 
 
 def words(title, shop):
@@ -213,19 +236,19 @@ def online():
 
 
 # Turn on only after savingsfor.me is listed as a website in the owner's Impact account. Online deals then use that account's
-# own links, and the site marks each one as a paid link by itself.
+# own links, and the site marks each one as an affiliate link by itself.
 PAID = True
 
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--only', choices=['big', 'again', 'online'])
+    a.add_argument('--only', choices=['big', 'again', 'kids', 'online'])
     a = a.parse_args()
-    data = {'bigMade': '', 'big': [], 'againMade': '', 'again': [], 'onlineMade': '', 'online': [], 'partners': []}
+    data = {'bigMade': '', 'big': [], 'againMade': '', 'again': [], 'kidsMade': '', 'kids': [], 'onlineMade': '', 'online': [], 'partners': []}
     if os.path.exists(OUT):
         data.update(json.loads(re.search(r'const STORES=(\{.*\});', open(OUT).read(), re.S)[1]))
     failed = []
-    for part, make in (('big', lambda: big(data['big'])), ('again', lambda: again(data['again'])), ('online', online)):
+    for part, make in (('big', lambda: big(data['big'])), ('again', lambda: again(data['again'])), ('kids', lambda: kids(data['kids'])), ('online', online)):
         if a.only and part != a.only:
             continue
         try:
@@ -237,13 +260,13 @@ def main():
         data['partners'] = for_page() or data['partners']  # an empty answer means it could not be read
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     rows = lambda l: '[\n' + ',\n'.join(map(J, l)) + '\n]'
-    text = ('// Made by tools/stores.py. Do not edit by hand. "big" and "again" come from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
-            + f'"bigMade":{J(data["bigMade"])},"againMade":{J(data["againMade"])},"onlineMade":{J(data["onlineMade"])},"partners":{J(data["partners"])},"online":{rows(data["online"])},\n"again":{rows(data["again"])},\n"big":[\n'
+    text = ('// Made by tools/stores.py. Do not edit by hand. "big", "again" and "kids" come from DealNews (dealnews.com), in their words and with their links.\nconst STORES={'
+            + f'"bigMade":{J(data["bigMade"])},"againMade":{J(data["againMade"])},"kidsMade":{J(data["kidsMade"])},"onlineMade":{J(data["onlineMade"])},"partners":{J(data["partners"])},"online":{rows(data["online"])},\n"again":{rows(data["again"])},\n"kids":{rows(data["kids"])},\n"big":[\n'
             + ',\n'.join(f'[{J(n)},{rows(d)}]' for n, d in data['big']) + '\n]};\n')
     if 'supabase' in text or not PAID and re.search(r'/c/\d+/\d+/\d+\?', text):
         sys.exit('kept the old file: it held an internal address, or a partner link while those are off')
     open(OUT, 'w').write(text)
-    print(len(data['online']), 'partner deals,', len(data['again']), 'refurbished and open-box,', {n: len(d) for n, d in data['big']}, len(text) // 1024, 'KB')
+    print(len(data['online']), 'partner deals,', len(data['again']), 'refurbished and open-box,', len(data['kids']), 'for kids,', {n: len(d) for n, d in data['big']}, len(text) // 1024, 'KB')
     if failed:
         sys.exit('not refreshed: ' + ', '.join(failed))
 

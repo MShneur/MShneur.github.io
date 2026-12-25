@@ -1,4 +1,4 @@
-{"made":"2026-12-25T12:31Z","who":[
+{"made":"2026-12-25T13:16Z","who":[
 ["verizon-s","Verizon","s","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify enrollment with Verizon.","https://www.verizon.com/featured/students","2026-12-25",""],
 ["verizon-t","Verizon","t","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify with Verizon.","https://www.verizon.com/featured/teachers","2026-12-25",""],
 ["verizon-n","Verizon","n","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","For RNs, LPNs, LVNs and nurse practitioners.","https://www.verizon.com/featured/nurses","2026-12-25",""],
@@ -161,6 +161,7 @@
 ["sale-soma","Soma","Sales","Up to 70% off","Bras, pajamas and underwear.","Some items only. The store picks which, and when it ends.",21,"","https://www.soma.com/store/","2026-12-25",""],
 ["sale-columbia","Columbia","Sales","Up to 50% off","Coats, fleece and boots.","Some items only. The store picks which, and when it ends.",15,"","https://www.columbia.com/","2026-12-25",""],
 ["sale-worldmarket","World Market","Sales","Extra 25% off","Furniture, food and decor.","Some items only. The store picks which, and when it ends.",8,"","https://www.worldmarket.com/","2026-12-25",""],
+["sale-oldnavy","Old Navy","Sales","Up to 75% off","Clothes for the family.","Some items only. The store picks which, and when it ends.",22,"","https://oldnavy.gap.com/","2026-12-25",""],
 ["sale-hottopic","Hot Topic","Sales","Up to 50% off","Tees, toys and collectibles.","Some items only. The store picks which, and when it ends.",15,"","https://www.hottopic.com/","2026-12-25",""],
 ["sale-footlocker","Foot Locker","Sales","Up to 60% off","Shoes and clothes.","Some items only. The store picks which, and when it ends.",18,"","https://www.footlocker.com/","2026-12-25",""],
 ["sale-eddie","Eddie Bauer","Sales","Up to 50% off","Coats, boots and flannel.","Some items only. The store picks which, and when it ends.",15,"","https://www.eddiebauer.com/","2026-12-25",""],
@@ -168,5 +169,26 @@
 ["sale-laura","Laura Geller","Sales","Up to 65% off","Makeup.","Some items only. The store picks which, and when it ends.",20,"","https://laurageller.com/","2026-12-25",""],
 ["sale-loft","LOFT","Sales","Up to 70% off","Women’s clothes.","Some items only. The store picks which, and when it ends.",21,"","https://www.loft.com/","2026-12-25",""],
 ["sale-disney","Disney Store","Sales","Up to 50% off","Toys, pajamas and ornaments.","Some items only. The store picks which, and when it ends.",15,"","https://www.disneystore.com/","2026-12-25",""],
-["sale-ulta","Ulta Beauty","Sales","Up to 40% off","Makeup, hair and fragrance.","Some items only. The store picks which, and when it ends.",12,"","https://www.ulta.com/","2026-12-25",""]
+["sale-ulta","Ulta Beauty","Sales","Up to 40% off","Makeup, hair and fragrance.","Some items only. The store picks which, and when it ends.",12,"","https://www.ulta.com/","2026-12-25",""],
+["sale-hanna","Hanna Andersson","Sales","Up to 50% off","Kids’ pajamas and clothes.","Some items only. The store picks which, and when it ends.",15,"","https://www.hannaandersson.com/","2026-12-25",""],
+["sale-primary","Primary","Sales","Up to 60% off","Plain kids’ and baby clothes.","Some items only. The store picks which, and when it ends.",18,"","https://www.primary.com/","2026-12-25",""],
+["sale-babytrend","Baby Trend","Sales","Up to 20% off","Strollers, car seats and high chairs.","Some items only. The store picks which, and when it ends.",6,"","https://babytrend.com/","2026-12-25",""],
+["sale-burtsbaby","Burt’s Bees Baby","Sales","Up to 65% off","Baby clothes and bedding.","Some items only. The store picks which, and when it ends.",20,"","https://www.burtsbeesbaby.com/","2026-12-25",""],
+["sale-littlesleepies","Little Sleepies","Sales","Up to 25% off","Pajamas for kids and grown-ups.","Some items only. The store picks which, and when it ends.",8,"","https://littlesleepies.com/","2026-12-25",""],
+["sale-janiejack","Janie and Jack","Sales","Up to 50% off","Dressy kids’ clothes.","Some items only. The store picks which, and when it ends.",15,"","https://www.janieandjack.com/","2026-12-25",""],
+["sale-tea","Tea Collection","Sales","Extra 25% off","Kids’ clothes.","Some items only. The store picks which, and when it ends.",8,"","https://www.teacollection.com/","2026-12-25",""],
+["sale-kindred","Kindred Bravely","Sales","Up to 70% off","Nursing bras and maternity clothes.","Some items only. The store picks which, and when it ends.",21,"","https://www.kindredbravely.com/","2026-12-25",""],
+["sale-gapfactory","Gap Factory","Sales","Up to 75% off","Clothes for the family.","Some items only. The store picks which, and when it ends.",22,"","https://www.gapfactory.com/","2026-12-25",""],
+["sale-shutterfly","Shutterfly","Sales","Up to 50% off","Photo books, cards and mugs.","Some items only. The store picks which, and when it ends.",15,"","https://www.shutterfly.com/","2026-12-25",""],
+["burtsbaby-1","Burt’s Bees Baby","Shopping","15% off","Your first order of baby clothes or bedding.","Sign up for their emails and texts. Limits apply.",7,"for new customers","https://www.burtsbeesbaby.com/","2026-12-25",""],
+["littlesleepies-b","Little Sleepies","Shopping","Up to 25% off","Kids’ pajamas and clothes when you buy a bundle.","Their page says which sets count.",8,"","https://littlesleepies.com/","2026-12-25",""],
+["kindred-b","Kindred Bravely","Shopping","Up to 35% off","Nursing bras and maternity clothes when you buy a bundle.","Their page says which ones count.",10,"","https://www.kindredbravely.com/","2026-12-25",""],
+["enfamil","Enfamil","Freebies","Free","Baby formula samples and offers when you join.","They ask for your due date or your baby’s birthday.",10,"for parents","https://www.enfamil.com/enfamil-family-beginnings/","2026-12-25",""],
+["similac","Similac","Freebies","Free","Baby formula coupons when you join, and sometimes samples.","Join MySimilac Rewards. One per home.",10,"for parents","https://www.similac.com/rewards.html","2026-12-25",""],
+["fanatical-2","Fanatical","Shopping","$6.50","Two PC games you pick yourself. Each costs less as you add more.","Check that a game runs on your computer first.",3,"","https://www.fanatical.com/en/pick-and-mix/fanatical-favorites-build-your-own-bundle","2026-12-25",""],
+["evenflo-ye","Evenflo","Shopping","15% off","Car seats, strollers and everything else on their site.","Use code YEAREND26 by December 31.",20,"","https://www.evenflo.com/","2026-12-25",""],
+["verabradley-eos","Vera Bradley","Shopping","50% off","End-of-season sale on their clearance page.","Clearance items only. Free shipping starts at $99.",null,"","https://verabradley.com/collections/clearance","2026-12-25",""],
+["dutchbros","Dutch Bros","Food","Free","A medium drink when you join.","Sign up for Dutch Rewards.",5,"for members","https://www.dutchbros.com/rewards","2026-12-25",""],
+["sale-lifeisgood","Life is Good","Sales","Up to 50% off","T-shirts, hats and home decor.","Some items only. The store picks which, and when it ends.",15,"","https://www.lifeisgood.com/","2026-12-25",""],
+["sale-nike","Nike","Sales","Extra 25% off","Shoes and workout clothes.","Some items only. The store picks which, and when it ends.",8,"","https://www.nike.com/","2026-12-25",""]
 ]}

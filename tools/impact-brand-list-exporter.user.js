@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         Impact Brand Marketplace Auto-Scroll + CSV Export
 // @namespace    https://local.tools/impact-brand-exporter
-// @version      1.1.0
+// @version      1.1.1
 // @description  Save Impact All Brands table rows (name, domain, category, payout and badges) while scrolling the lazy-loaded list; export CSV locally.
 // @match        https://app.impact.com/*
 // @match        https://*.app.impact.com/*
 // @grant        none
 // @run-at       document-idle
+// @updateURL    https://raw.githubusercontent.com/MShneur/MShneur.github.io/main/tools/impact-brand-list-exporter.user.js
+// @downloadURL  https://raw.githubusercontent.com/MShneur/MShneur.github.io/main/tools/impact-brand-list-exporter.user.js
 // ==/UserScript==
 (() => {
 'use strict';
@@ -39,15 +41,30 @@ const panel = document.createElement('aside');
 panel.id = 'impact-brand-exporter-panel';
 panel.setAttribute('aria-label', 'Impact Marketplace brand exporter');
 panel.innerHTML = `
-Impact Brand Exporter v1.1
-0 brands collected
-Open All Brands, then press Start.
-Start
-Pause
-Export CSV
-Pick a brand card
-Reset
-Works in this tab, without an API or network requests from the script. Leave this tab open while collecting.
+  <style>
+  #impact-brand-exporter-panel {position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;width:318px!important;max-width:calc(100vw - 24px)!important;padding:14px!important;background:#fff!important;color:#142333!important;border:1px solid #a8b9c8!important;border-radius:12px!important;font:13px/1.4 system-ui,Arial,sans-serif!important;box-shadow:0 5px 26px #0004!important}
+  #impact-brand-exporter-panel *{box-sizing:border-box!important;font-family:inherit!important}
+  #impact-brand-exporter-panel strong{font-size:14px!important;color:#142333!important}
+  #impact-brand-exporter-panel .ibe-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  #impact-brand-exporter-panel button{background:#194e87!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:7px 9px!important;min-height:32px!important;font-size:12px!important;cursor:pointer!important;line-height:1.3!important}
+  #impact-brand-exporter-panel button.secondary{color:#142333!important;background:#e8eef5!important}
+  #impact-brand-exporter-panel button:disabled{opacity:.45!important;cursor:default!important}
+  #impact-brand-exporter-panel #ibe-status{font-size:12px!important;margin-top:6px!important;overflow-wrap:anywhere!important;white-space:normal!important}
+  #impact-brand-exporter-panel #ibe-count{font-weight:600!important;margin-top:6px!important}
+  #impact-brand-exporter-panel #ibe-help{font-size:11px!important;color:#4d6070!important;margin-top:8px!important}
+  .ibe-pick-highlight{outline:3px solid #18a878!important;outline-offset:2px!important}
+  </style>
+  <strong>Impact Brand Exporter v1.1.1</strong>
+  <div id="ibe-count">0 brands collected</div>
+  <div id="ibe-status" role="status">Open All Brands, then press Start.</div>
+  <div class="ibe-buttons">
+    <button type="button" id="ibe-start">Start</button>
+    <button type="button" id="ibe-pause" class="secondary" disabled>Pause</button>
+    <button type="button" id="ibe-export">Export CSV</button>
+    <button type="button" id="ibe-pick" class="secondary">Pick a brand card</button>
+    <button type="button" id="ibe-reset" class="secondary">Reset</button>
+  </div>
+  <div id="ibe-help">Works in this tab, without an API or network requests from the script. Leave this tab open while collecting.</div>
 `;
 const attachPanel = () => { if (!panel.isConnected) (document.body || document.documentElement).appendChild(panel); };
 attachPanel();

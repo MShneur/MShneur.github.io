@@ -31,7 +31,7 @@ MONTHS = 'January February March April May June July August September October No
 
 # Where the page gives no sum. Used only to put offers in order, never shown.
 GUESS = {'chase-q': 75, 'discover': 60, 'amex-blue': 90, 'double': SPEND * .02 * 12, 'circle': 60, 'dolly': 60, 'lowes-k': 40, 'outdoors': 80,
-         'libby': 60, 'hoopla': 50, 'pluto': 30, 'credit': 30, 'freefile': 60, 'upside': 40, 'audible-d': 32}
+         'libby': 60, 'hoopla': 50, 'pluto': 30, 'credit': 30, 'freefile': 60, 'upside': 40, 'audible-d': 32, 'prime-t': 15, 'music-t': 39, 'prime-y': 45, 'prime-a': 7}
 TODAY = 'today'
 FOOD = {'beef-1', 'beef-4', 'beef-6', 'beef-0', 'uno', 'chuck-2', 'wendys-3', 'wendys-5'}  # the other weekday offers are a gas station, a store or a day out
 

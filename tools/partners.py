@@ -1,0 +1,54 @@
+"""The brands that approved us in the partner network, read from our own database.
+
+approved() gives {store slug: (name, website host, partner link, pages it lets us link to)}, or {} when the list cannot be read, so every caller
+works the same with or without it. paid(url) turns a company's page into our partner link when that company approved us.
+Being approved is not a deal: this list only changes where a link goes and which stores we ask for products.
+
+  python3 tools/partners.py      say how many brands are approved, and which links on the site now go through them
+"""
+import functools, json, os, re, sys, urllib.parse, urllib.request
+
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+LIST = 'https://thtliteakxkqkcejncpm.supabase.co/rest/v1/rpc/impact_approved_brands_v1'
+LINK = re.compile(r'https://[a-z0-9-]+(?:\.[a-z0-9-]+)+/c/\d+/\d+/\d+/?')  # a plain partner link: our account, the ad, the brand
+
+
+def host(url):
+    return re.sub(r'^www\d?\.', '', (urllib.parse.urlsplit(url if '//' in url else 'https://' + url).hostname or '').lower())
+
+
+def brands(rows):
+    """Only complete rows with a link we recognize. Anything else is left out."""
+    out = {}
+    for x in rows:
+        link = str(x.get('link') or '').split('?')[0]
+        if LINK.fullmatch(link) and x.get('slug'):
+            out[x['slug']] = (x.get('name') or x['slug'], host(x.get('site') or ''), link, [d.split('//')[-1].split('/')[0] for d in x.get('deep') or []])
+    return out
+
+
+@functools.cache
+def approved():
+    try:
+        key = re.search(r'sb_publishable_[\w-]+', open(os.path.join(HERE, 'auth.js')).read())[0]  # the public key every visitor's page uses
+        r = urllib.request.Request(LIST, b'{}', {'apikey': key, 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; feed reader)'})
+        return brands(json.load(urllib.request.urlopen(r, timeout=20)))
+    except Exception as e:
+        print('no list of approved brands today:', type(e).__name__, str(e)[:60], file=sys.stderr)
+        return {}
+
+
+def paid(url):
+    """Our partner link to this same page, when the brand allows links to single pages of that website. Otherwise the page itself."""
+    at = host(url)
+    for _, site, link, deep in approved().values():
+        if site == at and any(at == host(d.removeprefix('*.')) or d.startswith('*.') and at.endswith(d[1:]) for d in deep):
+            return f'{link}?u={urllib.parse.quote(url, safe="")}'
+    return url
+
+
+if __name__ == '__main__':
+    a = approved()
+    print(len(a), 'approved brands:', ', '.join(sorted(b[0] for b in a.values())) or 'none read')
+    urls = sorted({u for u in re.findall(r'https://[^"]+', open(os.path.join(HERE, 'd-discounts.json')).read())})
+    print('offers on the site that go through them:', ', '.join(host(u) for u in urls if paid(u) != u) or 'none')

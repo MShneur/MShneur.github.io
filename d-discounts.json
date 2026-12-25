@@ -1,4 +1,4 @@
-{"made":"2026-12-25T04:30Z","who":[
+{"made":"2026-12-25T04:34Z","who":[
 ["verizon-s","Verizon","s","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify enrollment with Verizon.","https://www.verizon.com/featured/students","2026-12-25",""],
 ["verizon-t","Verizon","t","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","Verify with Verizon.","https://www.verizon.com/featured/teachers","2026-12-25",""],
 ["verizon-n","Verizon","n","n","10% off","Your phone plan, every month. Fios home internet has a discount too.","For RNs, LPNs, LVNs and nurse practitioners.","https://www.verizon.com/featured/nurses","2026-12-25",""],
@@ -81,6 +81,8 @@
 ["appletv-t","Apple TV","t","7 days","Then $14.99 a month.","For new subscribers.","https://www.apple.com/apple-tv/","2026-12-25",""],
 ["philo-t","Philo","t","7 days","Then from $25 a month.","Live TV, with 70 or more channels.","https://www.philo.com/","2026-12-25",""],
 ["britbox-t","BritBox","t","7 days","Then $10.99 a month.","British shows, without ads.","https://www.britbox.com/us/","2026-12-25",""],
+["uber-t","Uber One","t","4 weeks","Then $9.99 a month.","For first-time members.","https://www.uber.com/us/en/uber-one/","2026-12-25",""],
+["youtube-t","YouTube Premium","t","1 month","Then $15.99 a month.","For new members.","https://www.youtube.com/premium","2026-12-25",""],
 ["dolly","Dolly Parton’s Imagination Library","k","A book every month","Mailed to your child from birth to age five.","Where a local partner takes part.","https://imaginationlibrary.com/","2026-12-25",""],
 ["lowes-k","Lowe’s Kids Club","k","A workshop every month","Build something together at the store.","Usually the third Saturday. Sign up first.","https://www.lowes.com/events","2026-12-25",""],
 ["outdoors","Every Kid Outdoors","k","A park pass for a year","Hundreds of parks, for fourth graders and their family.","Get the pass on their site.","https://everykidoutdoors.gov/index.htm","2026-12-25",""],
@@ -144,6 +146,7 @@
 ["beef-0","Beef ‘O’ Brady’s","0","","$2.99","A kids’ meal with a side, a drink and a treat.","Ages 12 and under, with a grown-up’s meal.","https://www.beefobradys.com/","2026-12-25",""]
 ],
 "join":[
+["sonic","Sonic","Food","Free","A burger, or medium tots or fries, with a purchase.","Join SONIC Rewards.",5,"https://www.sonicdrivein.com/","2026-12-25",""],
 ["culvers","Culver’s","Food","25% off","Your first order after you join.","Join Delicious Rewards.",4,"https://www.culvers.com/delicious-rewards","2026-12-25",""],
 ["petco","Petco","Shopping","35% off","Your first repeat delivery, up to $20 off.","It comes again until you stop it. Some brands are left out.",20,"https://www.petco.com/s/autoship","2026-12-25",""],
 ["ikea","IKEA","Shopping","$20 off","Your first store purchase after you join.","Join IKEA Family. Their page says which purchases count.",20,"https://www.ikea.com/us/en/ikea-family/","2026-12-25",""],

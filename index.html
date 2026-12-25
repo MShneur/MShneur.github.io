@@ -863,7 +863,7 @@ const zips=()=>{for(const n of['','2','3']){if(n==='3'?GAS:GRO)$('zipnote'+n).in
 function drawStall(){const l=foods().filter(x=>SHOTS.has(x.id)).sort((a,b)=>a.us-b.us||a.yr-b.yr);space('groc',l.length>3,had.gro);if(l.length<4)return;zips();$('stall').innerHTML=l.slice(0,10).map(x=>food(x)).join('')}
 function drawGroc(){ask0();const l=foods();if(GRO)zips();$('glist').innerHTML=l.length?Object.entries(FOODS).map(([t,k])=>{const m=l.filter(x=>k.split(' ').includes(x.id));return m.length?`<section class="s"><div class="hd"><h2>${t}</h2></div><div class="fds">${m.map(x=>food(x)).join('')}</div></section>`:''}).join(''):`<p class="wait">${had.gro?'This week’s prices are not in yet. Open a store’s ad below.':'Loading the prices.'}</p>`}
 /* free: a ticket for a game, a calendar page for a trial, a line for the rest */
-const frees=k=>(DIS?.free||[]).filter(x=>x[2]===k&&holds(x[7],x[8])).map(([id,name,kin0,fig,what,how,url,seen])=>({id,name,kin0,fig,what,how,url,seen}));
+const frees=k=>(DIS?.free||[]).filter(x=>x[2]===k&&discountRowCurrent(x)).map(([id,name,kin0,fig,what,how,url,seen])=>({id,name,kin0,fig,what,how,url,seen}));
 const games=()=>GAMES.filter(g=>Date.parse(g[4])>Date.now()),until=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const GP='https://www.gamerpower.com/',low1=t=>/^[A-Z][a-z' ]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
 // Whose it is: their own icon on their own color. Without an icon, the name in big letters. Icons stay with their owners.
@@ -916,7 +916,7 @@ function drawWeek(){ask0();$('tlist').innerHTML=WEEK?tens()+'<div class="shr">'+
  drawDays();drawNotes()}
 /* short articles of our own, each checked on the company's page. One leaves as soon as an offer it is about does. */
 function drawNotes(){if(!askedNotes)askedNotes=grab('./d-posts.json',0).then(j=>{NOTES=j.items;if(page==='week')drawNotes()}).catch(()=>{});
- const now=new Set(['free','gas','cards','banks','days','join'].flatMap(k=>(DIS?.[k]||[]).filter(x=>holds(x.at(-2),x.at(-1))).map(x=>x[0]))),l=(NOTES||[]).filter(x=>young(x.checked,x.keep||30)&&x.rows.every(i=>now.has(i)));$('notes').hidden=!l.length;$('posts').innerHTML=l.map(x=>`<article class="post"><div class="mks">${x.who.map(mark).join('')}</div><h3>${esc(x.title)}</h3>${x.body.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="src">${x.links.map(([t,u])=>out(u,esc(t))).join(' ')}<span>Checked ${day(x.checked)}</span></p></article>`).join('')}
+ const now=new Set(['free','gas','cards','banks','days','join'].flatMap(k=>(DIS?.[k]||[]).filter(discountRowCurrent).map(x=>x[0]))),l=(NOTES||[]).filter(x=>young(x.checked,x.keep||30)&&x.rows.every(i=>now.has(i)));$('notes').hidden=!l.length;$('posts').innerHTML=l.map(x=>`<article class="post"><div class="mks">${x.who.map(mark).join('')}</div><h3>${esc(x.title)}</h3>${x.body.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="src">${x.links.map(([t,u])=>out(u,esc(t))).join(' ')}<span>Checked ${day(x.checked)}</span></p></article>`).join('')}
 /* gas: a price sign with the government's average, then who takes money off */
 const EIA=[[5,0],[6,-1],[10,0],[90,-1],[100,0],[350,2],[370,1],[386,2],[398,0],[400,1],[590,3],[600,1],[700,2],[730,1],[733,2],[734,1],[750,2],[800,3],[850,4],[870,2],[889,4],[962,-1],[967,4],[969,-1],[970,4]],gasAt=()=>S.zip?(EIA.filter(z=>z[0]<=+S.zip.slice(0,3)).at(-1)?.[1]??-1)+1:0;
 const ct=n=>Math.round(n/10),digits=c=>`<b class="dig"><span class="vh">$${(c/100).toFixed(2)}</span><span aria-hidden="true">${(c/100).toFixed(2).replace(/\d/g,'<i>$&</i>')}</span></b>`;
@@ -984,6 +984,14 @@ const drawIds=()=>document.querySelectorAll('[data-ids]').forEach(n=>{const x=n.
 let DIS,disOff,askedDis,open1=new Set;const discounts=()=>askedDis||(askedDis=grab('./d-discounts.json').then(j=>{DIS=j;disOff=false;again()}).catch(()=>{disOff=true;later(()=>askedDis=0);again()}));
 // a figure shows while its page still says so: read in the last 90 days, and not missing for three
 const holds=(seen,lost)=>young(seen,90)&&(!lost||young(lost,3)),out=(u,t)=>`<a href="${esc(u)}" ${ext(u)}>${t}</a>${pl(u)}`;
+// A targeted trial must age out even if the whole refresh leaves an old file in place.
+const discountRowCurrent=x=>{
+ const [seen,lost]=x.slice(-2);
+ if(x[0]!=='chatgpt-business-t')return holds(seen,lost);
+ if(lost||!/^\d{4}-\d{2}-\d{2}$/.test(seen||''))return false;
+ const stamp=Date.parse(seen), age=Math.floor(Date.now()/864e5)-stamp/864e5;
+ return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===seen&&age>=0&&age<=1;
+};
 function drawDis(){
  discounts();const B=S.badges;$('dclear').hidden=!B.length;
  if(!DIS){$('dsaid').textContent=disOff?'The list did not load. Check your connection and come back to this page.':'Loading the list.';$('dlist').innerHTML='';return}

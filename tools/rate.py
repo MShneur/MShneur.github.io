@@ -71,6 +71,8 @@ def offers():
     for id, name, fig, forw, what, _, seen, _ in filter(ok, dis.get('banks', [])):
         yield id, 'banks', 'Banks', name, fig, dollars(fig), True, f'{forw} {what}', ends(what), seen, ''
     for id, name, k, fig, what, how, _, seen, _ in filter(ok, dis.get('free', [])):
+        if id == 'chatgpt-business-t':
+            continue  # account-specific; keep it on the Free trials shelf, not in ranked exports
         m, worth = re.match(r'(\d+) (month|day|week)s?', fig), 0
         if k == 't' and m:
             worth = dollars(what) / (12 if 'a year' in what else 1) * int(m[1]) / {'month': 1, 'day': 30, 'week': 4.3}[m[2]]

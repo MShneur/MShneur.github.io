@@ -38,7 +38,7 @@ const DEALS={made:"2026-12-25",total:10395,kinds:{"Holiday":"christmas doormat|c
 ["lifx-beam-smart-light-kit-with-corner","LIFX Beam smart light kit with corner","Lighting",3225,6450,12998,321,"Dec 6","2026-12-06","8128b613-11e4-4847-9428-ced8a50946a8",[35,131,533,351],"s",1,"LIFX Beam kit"],
 ["rechargeable-color-changing-chick-night-light","Rechargeable color-changing chick night light","Lighting",507,524,1498,399,"Dec 6","2026-12-06","94bde6e3-e560-4df7-80a1-6ef623b50191",[120,120,341,445],"s",0,"Chick night light"],
 ["delphi-3-light-brushed-nickel-shaded-pendant-lig","Delphi 3-Light brushed nickel shaded pendant light","Lighting",3143,6925,15900,80,"Dec 16","2026-12-16","5e6882a0-f901-48bb-b6a0-7c488d8c21d2",[158,19,284,562],"s",1,"Delphi pendant light"],
-["corbin-3-light-brushed-nickel-shaded-pendant-lig","Corbin 3-Light brushed nickel shaded pendant light","Lighting",3143,6925,14900,69,"Dec 17","2026-12-17","0ef0f1ea-aa91-4578-b317-ab9b655ae19f",[168,12,264,576],"s",1,"Corbin pendant light"],
+["corbin-3-light-brushed-nickel-shaded-pendant-lig","Corbin 3-Light brushed nickel shaded pendant light","Lighting",3143,6925,14900,69,"Dec 17","2026-12-17","0ef0f1ea-aa91-4578-b317-ab9b655ae19f",[168,12,264,577],"s",1,"Corbin pendant light"],
 ["juniper-5-light-matte-black-chandelier","Juniper 5-Light matte black chandelier","Lighting",3143,6925,14900,60,"Dec 10","2026-12-10","ab79e4c3-07ac-4c36-a1e9-72f0b9f35efd",[86,24,428,552],"s",0,"Juniper chandelier"],
 ["corbin-3-light-brushed-nickel-linear-chandelier","Corbin 3-Light brushed nickel linear chandelier","Lighting",3987,9450,18900,44,"Dec 16","2026-12-16","4c7f006d-ae11-4e7e-8639-f4940ca1b3c6",[63,24,474,551],"s",0,"Corbin chandelier"],
 ["ashba-13-in-2-light-flush-mount","Ashba 13 in. 2-Light flush mount","Lighting",2044,3239,9599,50,"Dec 16","2026-12-16","229ff473-25c2-4b97-a288-94a844cefc93",[0,0,600,600],"p",0,"Ashba flush mount"],
@@ -57,7 +57,7 @@ const DEALS={made:"2026-12-25",total:10395,kinds:{"Holiday":"christmas doormat|c
 ["cedar-raised-bed-frame-with-2-buckets","Cedar raised bed frame with 2 buckets","Garden",1000,1749,5484,537,"Nov 25","2026-11-25","dd5e205a-460d-4302-965c-3f8b701374c8",[113,16,375,568],"s",1,"Cedar raised bed"],
 ["milwaukee-bypass-hand-pruner","Milwaukee bypass hand pruner","Garden",971,1574,4498,388,"Dec 6","2026-12-06","3a3c7315-2db9-4496-9eed-2c3650079bb8",[18,208,552,375],"s",0,"Milwaukee pruner"],
 ["scotts-turf-builder-healthy-plus-lawn-food-8-000","Scotts Turf Builder Healthy Plus lawn food, 8,000 sq. ft.","Garden",700,1749,6997,141,"Dec 10","2026-12-10","5089f963-5661-456d-9ba0-ad55813f08d7",[144,26,312,548],"s",1,"Scotts lawn food"],
-["hummingbird-feeder-cleaning-mop","Hummingbird feeder cleaning mop","Garden",60,348,1394,208,"Dec 11","2026-12-11","7a63f13c-29a4-4102-9cc2-1e949b72d94e",[201,9,198,576],"s",1,"Feeder mop"],
+["hummingbird-feeder-cleaning-mop","Hummingbird feeder cleaning mop","Garden",60,348,1394,208,"Dec 11","2026-12-11","7a63f13c-29a4-4102-9cc2-1e949b72d94e",[200,8,198,577],"s",1,"Feeder mop"],
 ["gray-spruce-raised-garden-bed-47-in","Gray spruce raised garden bed, 47 in.","Garden",3975,3975,14999,202,"Dec 16","2026-12-16","a128a608-5728-4f99-8466-783f387c8c25",[21,35,563,530],"s",1,"Raised planter"],
 ["elevated-garden-bed-with-storage-shelf","Elevated garden bed with storage shelf","Garden",3725,4299,14900,179,"Nov 25","2026-11-25","1c11e140-3a21-4682-9f12-f2ab737d01bf",[52,17,496,566],"s",1,"Elevated garden bed"],
 ["turf-builder-healthy-plus-lawn-food","Turf Builder Healthy Plus lawn food","Garden",350,874,3497,112,"Dec 10","2026-12-10","7e2c8fc6-e839-40fc-9f6e-1722855c808a",[150,48,300,505],"s",1,"Turf Builder"],
@@ -86,5 +86,5 @@ const DEALS={made:"2026-12-25",total:10395,kinds:{"Holiday":"christmas doormat|c
 ["large-pet-bed-blue-flannel","Large pet bed, blue flannel","Home",990,990,1988,121,"Dec 16","2026-12-16","872d6797-9899-4534-8302-9c506a576b86",[15,228,570,187],"s",1,"Large pet bed"],
 ["mini-indoor-wired-1080p-wi-fi-security-camera","Mini indoor wired 1080p Wi-Fi security camera","Home",250,250,2499,30,"Dec 6","2026-12-06","800debf4-0fa5-47f1-8362-71b2fc4835da",[100,139,307,330],"s",1,"Mini security camera"],
 ["stacking-steel-slat-outdoor-dining-chair","Stacking steel slat outdoor dining chair","Home",1600,1600,4900,43,"Dec 16","2026-12-16","2e347937-44b1-4117-b67b-df76f413ad38",[93,19,411,564],"s",1,"Stacking chair"],
-["emerald-view-brown-wicker-outdoor-stack-lounge-c","Emerald view brown wicker outdoor stack lounge chair","Home",2200,2200,8900,21,"Dec 20","2026-12-20","b2b5ef26-f1c5-4014-808c-a632a53e1a37",[68,28,462,545],"s",1,"Emerald chair"]
+["emerald-view-brown-wicker-outdoor-stack-lounge-c","Emerald view brown wicker outdoor stack lounge chair","Home",2200,2200,8900,21,"Dec 20","2026-12-20","b2b5ef26-f1c5-4014-808c-a632a53e1a37",[68,30,462,540],"s",1,"Emerald chair"]
 ]};

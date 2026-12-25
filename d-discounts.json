@@ -91,8 +91,8 @@
 ["freefile","IRS Free File","f","Your federal tax return","Guided tax software, at no cost.","For incomes of $95,000 or less.","https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free","2026-12-25",""]
 ],
 "gas":[
-["circlek","Circle K","n",25,5,"On each of your first 5 fuel visits, up to 35 gallons.","Join Inner Circle. Not in Wisconsin.","https://www.circlek.com/inner-circle","2026-12-25",""],
-["chevron","Chevron and Texaco","n",25,5,"On your next 5 fill-ups, up to 25 gallons, within 90 days.","Join Chevron Texaco Rewards.","https://www.chevrontexacorewards.com/","2026-12-25",""],
+["circlek","Circle K","n",25,5,"On each of your first 5 fuel visits, up to 35 gallons each time.","Join Inner Circle. Not in Wisconsin.","https://www.circlek.com/inner-circle","2026-12-25",""],
+["chevron","Chevron and Texaco","n",25,5,"On your next 5 fill-ups, up to 25 gallons each time, within 90 days.","Join Chevron Texaco Rewards.","https://www.chevrontexacorewards.com/","2026-12-25",""],
 ["citgo-n","Citgo","n",20,1,"On your first fill-up, up to 30 gallons.","Join Club Citgo.","https://www.clubcitgo.com/benefits.html","2026-12-25",""],
 ["phillips-n","Phillips 66, Conoco and 76","n",20,1,"On your first fill-up.","Pay with the Fuel Forward app.","https://www.phillips66gas.com/","2026-12-25",""],
 ["seven-n","7-Eleven","n",11,7,"On your first 7 trips.","Join 7Rewards and turn on Fuel Savings.","https://www.7-eleven.com/7rewards","2026-12-25",""],
@@ -117,7 +117,7 @@
 ["circle","Target Circle Card","e","5% off","at Target","The debit version has no credit check.","","https://www.target.com/circlecard","2026-12-25",""]
 ],
 "banks":[
-["truist","Truist checking","$500","for $2,000 in direct deposits","From at least two paychecks, plus 20 debit purchases, in 120 days. Open it by February 2 with their code. The $12 monthly fee can be waived.","https://www.truist.com/checking","2026-12-25",""],
+["truist","Truist checking","$500","for $2,000 in direct deposits","New checking customers only. From at least two paychecks, plus 20 debit purchases, in 120 days. Open by February 2 with their code. The $12 monthly fee can be waived.","https://www.truist.com/checking","2026-12-25",""],
 ["sofi","SoFi checking","$400","for $5,000 in direct deposits","Within 25 days of the first one. It is $50 for $1,000 or more.","https://www.sofi.com/banking/","2026-12-25",""],
 ["td","TD Beyond Checking","$300","with qualifying activities","Their page lists what counts. The $25 monthly fee can be waived.","https://www.td.com/us/en/personal-banking/checking-accounts","2026-12-25",""],
 ["chase-b","Chase Secure Banking","$175","with qualifying transactions","For new Chase customers. The $4.95 monthly fee can be waived.","https://www.chase.com/personal/checking","2026-12-25",""]

@@ -118,8 +118,8 @@ FREE = [
 
 # id, station, n for new members or e for every fill-up, cents off a gallon, how many fill-ups (0 for all), what, how to get it, page, words
 GAS = [
-    ('circlek', 'Circle K', 'n', 25, 5, 'On each of your first 5 fuel visits, up to 35 gallons.', 'Join Inner Circle. Not in Wisconsin.', 'https://www.circlek.com/inner-circle', [r'Save 25¢ per gallon on your first 5 fuel visits', r'Up to 35 gallons']),
-    ('chevron', 'Chevron and Texaco', 'n', 25, 5, 'On your next 5 fill-ups, up to 25 gallons, within 90 days.', 'Join Chevron Texaco Rewards.', 'https://www.chevrontexacorewards.com/', [r'save 25¢/gal on (?:their|your) next 5 fill.ups', r'maximum of 25 gallons']),
+    ('circlek', 'Circle K', 'n', 25, 5, 'On each of your first 5 fuel visits, up to 35 gallons each time.', 'Join Inner Circle. Not in Wisconsin.', 'https://www.circlek.com/inner-circle', [r'Save 25¢ per gallon on your first 5 fuel visits', r'up to 35 gallons per transaction']),
+    ('chevron', 'Chevron and Texaco', 'n', 25, 5, 'On your next 5 fill-ups, up to 25 gallons each time, within 90 days.', 'Join Chevron Texaco Rewards.', 'https://www.chevrontexacorewards.com/', [r'save 25¢/gal on (?:their|your) next 5 fill.ups', r'maximum of 25 gallons with one vehicle per']),
     ('citgo-n', 'Citgo', 'n', 20, 1, 'On your first fill-up, up to 30 gallons.', 'Join Club Citgo.', 'https://www.clubcitgo.com/benefits.html', [r'20¢ off per gallon\*? on your first fill-up \(up to 30 gallons\)']),
     ('phillips-n', 'Phillips 66, Conoco and 76', 'n', 20, 1, 'On your first fill-up.', 'Pay with the Fuel Forward app.', 'https://www.phillips66gas.com/', [r'20¢/gal(?:lon)?\* on your first fill-up']),
     ('seven-n', '7-Eleven', 'n', 11, 7, 'On your first 7 trips.', 'Join 7Rewards and turn on Fuel Savings.', 'https://www.7-eleven.com/7rewards', [r'save 11¢/gal on your first 7 trips']),
@@ -146,7 +146,7 @@ CARDS = [
 ]
 # id, account, figure, for what, what else, page, words
 BANKS = [
-    ('truist', 'Truist checking', '$500', 'for $2,000 in direct deposits', 'From at least two paychecks, plus 20 debit purchases, in 120 days. Open it by February 2 with their code. The $12 monthly fee can be waived.', 'https://www.truist.com/checking', [r'7/14/26 through 2/2/27 and earn \$500', r'at least two qualifying direct deposits\* totaling \$2,000', r'at least 20 qualifying debit card purchases', r'\$12 or \$0']),
+    ('truist', 'Truist checking', '$500', 'for $2,000 in direct deposits', 'New checking customers only. From at least two paychecks, plus 20 debit purchases, in 120 days. Open by February 2 with their code. The $12 monthly fee can be waived.', 'https://www.truist.com/checking', [r'7/14/26 through 2/2/27 and earn \$500', r'at least two qualifying direct deposits\* totaling \$2,000', r'at least 20 qualifying debit card purchases', r'new checking clients only', r'\$12 or \$0']),
     ('sofi', 'SoFi checking', '$400', 'for $5,000 in direct deposits', 'Within 25 days of the first one. It is $50 for $1,000 or more.', 'https://www.sofi.com/banking/', [r'\$1,000\.00 - \$4,999\.99 \$50', r'\$5,000\.00 or more \$400', r'within 25 calendar days']),
     ('td', 'TD Beyond Checking', '$300', 'with qualifying activities', 'Their page lists what counts. The $25 monthly fee can be waived.', 'https://www.td.com/us/en/personal-banking/checking-accounts', [r'enjoy a \$300 bonus with qualifying activities', r'Monthly maintenance fee: \$25']),
     ('chase-b', 'Chase Secure Banking', '$175', 'with qualifying transactions', 'For new Chase customers. The $4.95 monthly fee can be waived.', 'https://www.chase.com/personal/checking', [r'get \$175 when you open a Chase Secure Banking', r'\$4\.95 or \$0']),

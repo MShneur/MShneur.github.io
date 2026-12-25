@@ -12,7 +12,7 @@ and prices follow their list. Deals found by other sites are never picked. Membe
   python3 tools/week.py [--draw]    --draw makes the pictures again even if the ten did not change
 """
 import datetime as dt, glob, html, io, json, os, re, sys, urllib.request
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 at = lambda *p: os.path.join(ROOT, *p)
@@ -20,7 +20,8 @@ NOW = dt.datetime.now(dt.timezone.utc)
 HERE = (NOW - dt.timedelta(hours=5)).date()  # the day in New York, near enough
 MONDAY = HERE - dt.timedelta(days=HERE.weekday())
 TURN = MONDAY.toordinal() // 7
-YELLOW, BLACK = (255, 214, 10), (28, 33, 38)
+YELLOW, BLACK, MUTE = (255, 214, 10), (28, 33, 38), (95, 106, 116)
+SOFT, FLOOR, LINE = (244, 245, 247), (227, 231, 234), (227, 230, 234)
 HD, SHOP = 'https://images.thdstatic.com/productImages/%s/svn/item-64_600.jpg', 'https://cdn.shopify.com/s/files/1/%s&width=600'
 DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -147,49 +148,98 @@ def span():
     return f'{a:%B} {a.day} to ' + (f'{b.day}' if a.month == b.month else f'{b:%B} {b.day}')
 
 
+def tag(im, x, y, w, item):
+    """The hanging price tag from the site: the only big yellow thing in either picture. Returns its height."""
+    low, c = item['s'] == 'as low as', re.fullmatch(r'\$([\d,]+)(\.\d\d)?', item['f'])
+    was = item.get('was') or ''
+    cut = c and re.fullmatch(r'\$[\d,]+(\.\d\d)?', was) and int((1 - float(item['f'][1:].replace(',', '')) / float(was[1:].replace(',', ''))) * 100)
+    k = w / 200
+    h = round((232 if was else 170) * k)
+    t = Image.new('RGBA', (w, h))
+    d = ImageDraw.Draw(t)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), round(12 * k), fill=YELLOW)
+    d.ellipse((w / 2 - 10 * k, 14 * k, w / 2 + 10 * k, 34 * k), fill=BLACK)
+    if low or not c:
+        d.text((w / 2, 62 * k), item['s'], font=fit(d, item['s'], w - 24 * k, round(24 * k), 700, 98, 12), fill=BLACK, anchor='mm')
+    d.text((w / 2, 112 * k), item['f'], font=fit(d, item['f'], w - 26 * k, round(66 * k), 860, 84), fill=BLACK, anchor='mm')
+    if was:
+        f = font(round(25 * k), 600, 98)
+        d.text((w / 2, 163 * k), was, font=f, fill=BLACK, anchor='mm')
+        n = d.textlength(was, font=f) / 2 + 3 * k
+        d.line((w / 2 - n, 164 * k, w / 2 + n, 164 * k), fill=BLACK, width=max(2, round(2.4 * k)))
+    if cut:
+        d.rounded_rectangle((0, h - 46 * k, w - 1, h - 1), round(8 * k), fill=BLACK, corners=(False, False, True, True))
+        d.text((w / 2, h - 23 * k), f'{cut}% off', font=font(round(27 * k), 780, 100), fill=YELLOW, anchor='mm')
+    t = t.rotate(-3, Image.BICUBIC, expand=True)
+    shade = Image.new('RGBA', im.size)
+    shade.paste((20, 25, 30, 70), (x, y + round(5 * k)), t.getchannel('A'))
+    im.paste(Image.alpha_composite(im.convert('RGBA'), shade.filter(ImageFilter.GaussianBlur(7 * k))).convert('RGB'))
+    im.paste(t, (x, y), t)
+    return h
+
+
 def draw(items):
-    """The link preview, 1200 by 630, and the post, 1080 by 1350."""
+    """The link preview, 1200 by 630, and the post, 1080 by 1350. White, with one yellow tag, like the section on the site."""
     items = [{**x, 't': drawn(x['t']), 'f': drawn(x['f']), 's': drawn(x['s']), 'n': drawn(x['n'])} for x in items]
     first = items[0]
     # the link preview: one thing, seen from across the room
-    im = Image.new('RGB', (1200, 630), YELLOW)
+    im = Image.new('RGB', (1200, 630), 'white')
     d = ImageDraw.Draw(im)
-    y = 132
+    d.rectangle((660, 0, 1200, 392), fill=SOFT)
+    d.rectangle((660, 336, 1200, 392), fill=FLOOR)
+    p = product(first, 480, 326)
+    im.paste(p, (930 - p.width // 2, 374 - p.height), p)
+    d.rectangle((660, 392, 1200, 403), fill=BLACK)
+    y = 158
     for line in ('Ten ways', 'to spend less', 'this week'):
-        d.text((56, y), line, font=font(96, 880, 92), fill=BLACK, anchor='ls')
-        y += 92
-    d.text((60, y - 26), span(), font=font(32, 600, 100), fill=BLACK, anchor='ls')
-    p = product(first, 430, 330)
-    im.paste(p, (930 - p.width // 2, 372 - p.height), p)
-    f = font(74, 860, 90)
-    w = d.textlength(first['f'], font=f)
-    d.rounded_rectangle((930 - w / 2 - 26, 396, 930 + w / 2 + 26, 490), 6, fill=BLACK)
-    d.text((930, 444), first['f'], font=f, fill=YELLOW, anchor='mm')
-    d.rectangle((0, 530, 1200, 630), fill=BLACK)
-    logo(d, 56, 596, 50, 'white')
-    d.text((1144, 594), 'savingsfor.me/week', font=font(32, 600, 100), fill='white', anchor='rs')
+        d.text((56, y), line, font=font(86, 880, 90), fill=BLACK, anchor='ls')
+        y += 88
+    d.text((60, y - 26), span(), font=font(31, 600, 100), fill=MUTE, anchor='ls')
+    logo(d, 56, 566, 46, BLACK)
+    name, rows = first['t'].split(), ['']
+    f = font(31, 720, 98)
+    for word in name:
+        if rows[-1] and d.textlength(rows[-1] + ' ' + word, font=f) > 280:
+            rows.append('')
+        rows[-1] = (rows[-1] + ' ' + word).strip()
+    for n, line in enumerate(rows[:3]):
+        d.text((664, 452 + n * 38), line, font=f, fill=BLACK, anchor='ls')
+    d.text((664, 452 + min(3, len(rows)) * 38), 'and nine more', font=font(27, 500, 100), fill=MUTE, anchor='ls')
+    tag(im, 962, 382, 190, first)
     card = im
     # the post: a list you can read without opening anything
-    im = Image.new('RGB', (1080, 1350), YELLOW)
+    im = Image.new('RGB', (1080, 1350), 'white')
     d = ImageDraw.Draw(im)
-    d.text((52, 116), 'Ten ways to', font=font(92, 880, 92), fill=BLACK, anchor='ls')
-    d.text((52, 202), 'spend less', font=font(92, 880, 92), fill=BLACK, anchor='ls')
-    d.text((56, 254), span(), font=font(33, 600, 100), fill=BLACK, anchor='ls')
-    p = product(first, 430, 262)
-    im.paste(p, (1028 - p.width, 292 - p.height), p)
-    y, rows = 308, (1350 - 96 - 308) / len(items)
+    d.rectangle((0, 0, 1080, 330), fill=SOFT)
+    d.rectangle((0, 282, 1080, 330), fill=FLOOR)
+    d.text((52, 122), 'Ten ways to', font=font(92, 880, 92), fill=BLACK, anchor='ls')
+    d.text((52, 208), 'spend less', font=font(92, 880, 92), fill=BLACK, anchor='ls')
+    d.text((56, 258), span(), font=font(33, 600, 100), fill=MUTE, anchor='ls')
+    p = product(first, 440, 282)
+    im.paste(p, (1040 - p.width, 314 - p.height), p)
+    d.rectangle((0, 330, 1080, 341), fill=BLACK)
+    y, top = 341, 184
+    rows = (1350 - 96 - y - top) / (len(items) - 1)
+    where = {'clearance': 'Home Depot clearance', 'clearance2': 'Home Depot clearance', 'drop': 'Home Depot, just marked down', 'gas': 'Gas, for new members', 'trial': 'Free trial', 'food': 'Average grocery ad price', 'card': 'Cash back card, no annual fee', 'day': 'Every week', 'free': 'Free for good'}
     for n, x in enumerate(items, 1):
-        d.line((52, y, 1028, y), fill=BLACK, width=3)
-        mid = y + rows / 2
-        d.text((52, mid), str(n), font=font(52, 880, 88), fill=BLACK, anchor='lm')
-        ff = fit(d, x['f'], 260, 52, 880, 88)
-        d.text((1028, mid - (0 if not x['s'] else 13)), x['f'], font=ff, fill=BLACK, anchor='rm')
-        d.text((1028, mid + 26), x['s'], font=fit(d, x['s'], 380, 23, 600, 96, 15), fill=BLACK, anchor='rm')
-        right = max(d.textlength(x['f'], font=ff), d.textlength(x['s'], font=fit(d, x['s'], 380, 23, 600, 96, 15)))
-        d.text((132, mid - 13), x['t'], font=fit(d, x['t'], 976 - 80 - 28 - right, 36), fill=BLACK, anchor='lm')
-        where = {'clearance': 'Home Depot clearance', 'clearance2': 'Home Depot clearance', 'drop': 'Home Depot, just marked down', 'gas': 'Gas, for new members', 'trial': 'Free trial', 'food': 'Average grocery ad price', 'card': 'Cash back card, no annual fee', 'online': x['n'].rstrip('.'), 'day': 'Every week', 'free': 'Free for good'}[x['k']]
-        d.text((132, mid + 24), where, font=font(24, 500, 100), fill=BLACK, anchor='lm')
-        y += rows
+        tall = top if n == 1 else rows
+        mid = y + tall / 2 + (6 if n == 1 else 0)
+        if n > 1:
+            d.line((52, y, 1028, y), fill=LINE, width=2)
+        d.text((52, mid), str(n), font=font(96 if n == 1 else 50, 880, 88), fill=BLACK, anchor='lm')
+        if n == 1:
+            right, ink = 240, 42
+        else:
+            ff = fit(d, x['f'], 260, 48, 880, 88)
+            sf = fit(d, x['s'], 380, 22, 600, 96, 15)
+            d.text((1028, mid - (0 if not x['s'] else 12)), x['f'], font=ff, fill=BLACK, anchor='rm')
+            d.text((1028, mid + 25), x['s'], font=sf, fill=MUTE, anchor='rm')
+            right, ink = max(d.textlength(x['f'], font=ff), d.textlength(x['s'], font=sf)), 35
+        d.text((132, mid - (18 if n == 1 else 13)), x['t'], font=fit(d, x['t'], 976 - 80 - 28 - right, ink), fill=BLACK, anchor='lm')
+        d.text((132, mid + (25 if n == 1 else 23)), where.get(x['k']) or x['n'].rstrip('.'), font=font(28 if n == 1 else 23, 500, 100), fill=MUTE, anchor='lm')
+        y += tall
+    tag(im, 862, 320, 164, first)
+    d = ImageDraw.Draw(im)
     d.rectangle((0, 1254, 1080, 1350), fill=BLACK)
     logo(d, 52, 1318, 46, 'white')
     d.text((1028, 1316), 'Links: savingsfor.me/week', font=font(30, 600, 100), fill='white', anchor='rs')

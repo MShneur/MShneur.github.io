@@ -18,10 +18,10 @@ NOW = dt.datetime.now(dt.timezone.utc)
 
 def read(code):
     """The newest week's price, the week before and a year before, in tenths of a cent."""
-    for wait in (0, 3, 10):
+    for wait in (0, 3, 8):
         time.sleep(wait)
         try:
-            s = urllib.request.urlopen(urllib.request.Request(FRED + code, headers={'User-Agent': 'Mozilla/5.0 (compatible; feed reader)'}), timeout=25).read().decode()
+            s = urllib.request.urlopen(FRED + code, timeout=20).read().decode()   # under Python's own name: FRED leaves made-up names waiting
             break
         except Exception as e:
             print('again:', code, type(e).__name__, file=sys.stderr)

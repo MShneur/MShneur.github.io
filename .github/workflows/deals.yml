@@ -98,7 +98,8 @@ jobs:
           git add $LISTS
           git commit -m 'Refresh deals'
           git push
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # a test run on another branch saves there and leaves the live site alone
+          if [ "$GITHUB_REF" = refs/heads/main ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
       - name: Say so if a list could not be refreshed
         if: steps.clearance.outcome == 'failure' || steps.drops.outcome == 'failure' || steps.recalls.outcome == 'failure' || steps.stores.outcome == 'failure' || steps.discounts.outcome == 'failure' || steps.gas.outcome == 'failure' || steps.week.outcome == 'failure' || steps.games.outcome == 'failure' || steps.groceries.outcome == 'failure' || steps.everyday.outcome == 'failure'
         run: echo "clearance ${{ steps.clearance.outcome }}, price drops ${{ steps.drops.outcome }}, recalls ${{ steps.recalls.outcome }}, online deals ${{ steps.stores.outcome }}, discounts ${{ steps.discounts.outcome }}, gas ${{ steps.gas.outcome }}, top ten ${{ steps.week.outcome }}, free games ${{ steps.games.outcome }}, grocery ads ${{ steps.groceries.outcome }}, everyday prices ${{ steps.everyday.outcome }}"; exit 1

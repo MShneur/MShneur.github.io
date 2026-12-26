@@ -141,3 +141,5 @@ Fanatical | An online shop that sells PC games as codes. | Building a game libra
 Dutch Bros | A drive-through coffee chain. | Coffee and cold drinks on the go
 Life is Good | T-shirts, hats and gifts with cheerful sayings. | Weekends, easy gifts
 Vera Bradley | Quilted bags, wallets and luggage in bright patterns. | Travel, gifts
+Humble Bundle | An online shop that sells packs of games and books. Part of the money goes to charity. | Game nights, filling a game library
+Chicken Salad Chick | A restaurant chain that serves chicken salad, sandwiches and soup. | A quick lunch
